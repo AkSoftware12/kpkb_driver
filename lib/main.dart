@@ -1,0 +1,209 @@
+import 'dart:async';
+
+import 'package:driver/Account/UI/account_page.dart';
+import 'package:driver/Auth/login_navigator.dart';
+import 'package:driver/Locale/locales.dart';
+import 'package:driver/Routes/routes.dart';
+import 'package:driver/Themes/colors.dart';
+import 'package:driver/Themes/style.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_phoenix/flutter_phoenix.dart';
+import 'package:flutter_ringtone_player/flutter_ringtone_player.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+Future<void> _backgroundHandler(RemoteMessage message) async {
+  FlutterRingtonePlayer.play(fromAsset: "images/12.mp3",asAlarm: true);
+}
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  setFirebase();
+  SharedPreferences prefs = await SharedPreferences.getInstance();
+  bool? result = prefs.getBool('islogin');
+  SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
+    statusBarColor: kMainTextColor.withOpacity(0.5),
+  ));
+
+  runApp(
+      MaterialApp(
+          debugShowCheckedModeBanner: false,
+          home: Home())
+  );
+}
+
+
+class Home extends StatefulWidget {
+
+
+  @override
+  State<Home> createState() => _HomeState();
+}
+
+class _HomeState extends State<Home> {
+  bool ? result;
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    getShared();
+   Timer(Duration(seconds: 2), () {
+     if(result != null && result!){
+      print("Condition running 1");
+    Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=> GomarketHome()));
+     }else{
+       Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=> Gomarket()));
+     }
+   });
+    super.initState();
+  }
+  void getShared()async{
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    result = prefs.getBool('islogin');
+  }
+/*
+  void navigator(){
+    Phoenix(child: (result != null && result) ? GomarketHome() : Gomarket());
+  }
+*/
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Center(
+        child: Image.asset(
+          "images/logos/logo_delivery.png",
+          height: 130.0,
+          width: 99.7,
+        ),
+      ),
+    );
+  }
+}
+
+
+FlutterLocalNotificationsPlugin ? flutterLocalNotificationsPlugin;
+
+void setFirebase() async {
+  await Firebase.initializeApp();
+
+  FirebaseMessaging messaging = FirebaseMessaging.instance;
+  iosPermission();
+
+  flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
+  var initializationSettingsAndroid =
+      AndroidInitializationSettings('logo_user');
+  var initializationSettingsIOS = DarwinInitializationSettings(
+      onDidReceiveLocalNotification: onDidReceiveLocalNotification);
+  var initializationSettings = InitializationSettings(
+      android: initializationSettingsAndroid, iOS: initializationSettingsIOS);
+  await flutterLocalNotificationsPlugin?.initialize(initializationSettings,
+      onDidReceiveNotificationResponse: selectNotification);
+  messaging.getToken().then((value) {
+  });
+
+  FirebaseMessaging.onMessage.listen((RemoteMessage message) {
+    RemoteNotification? notification = message.notification;
+    _showNotification(flutterLocalNotificationsPlugin!,
+        '${message.notification?.title}', '${message.notification?.body}');
+  });
+
+  FirebaseMessaging.onBackgroundMessage(_backgroundHandler);
+}
+
+Future<dynamic> onDidReceiveLocalNotification(
+    int? id, String? title, String? body, String? payload) async {
+  _showNotification(flutterLocalNotificationsPlugin!, '${title}', '${body}');
+}
+
+Future<void> _showNotification(
+    FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin,
+    dynamic title,
+    dynamic body) async {
+  FlutterRingtonePlayer.play(fromAsset: "images/12.mp3",asAlarm: true);
+  const AndroidNotificationDetails androidPlatformChannelSpecifics =
+      AndroidNotificationDetails('4579', 'Notify',
+          importance: Importance.max,
+          priority: Priority.high,
+          playSound: false,
+          ticker: 'ticker');
+  const DarwinNotificationDetails iOSPlatformChannelSpecifics =
+      DarwinNotificationDetails(presentSound: false);
+  DarwinNotificationDetails iosDetail =
+      DarwinNotificationDetails(presentAlert: true);
+
+  const NotificationDetails platformChannelSpecifics = NotificationDetails(
+      android: androidPlatformChannelSpecifics,
+      iOS: iOSPlatformChannelSpecifics);
+  await flutterLocalNotificationsPlugin.show(
+      0, '${title}', '${body}', platformChannelSpecifics,
+      payload: 'item x');
+}
+
+void selectNotification(var payload) async {
+  if (payload != null) {}
+}
+
+Future<dynamic> myBackgroundMessageHandler(Map<String, dynamic> message) async {
+  await Firebase.initializeApp();
+  _showNotification(
+      flutterLocalNotificationsPlugin!,
+      '${message['notification']['title']}',
+      '${message['notification']['body']}');
+}
+
+void iosPermission() async{
+  await FirebaseMessaging.instance
+      .setForegroundNotificationPresentationOptions(
+    alert: true, // Required to display a heads up notification
+    badge: true,
+    sound: true,
+  );
+}
+
+class Gomarket extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+     Firebase.initializeApp();
+    return MaterialApp(
+      localizationsDelegates: [
+        const AppLocalizationsDelegate(),
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ],
+      supportedLocales: [
+        const Locale('en'),
+        const Locale('hi'),
+      ],
+      debugShowCheckedModeBanner: false,
+      theme: appTheme,
+      home: LoginNavigator(),
+      routes: PageRoutes().routes(),
+    );
+  }
+}
+
+class GomarketHome extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      localizationsDelegates: [
+        const AppLocalizationsDelegate(),
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ],
+      supportedLocales: [
+        const Locale('en'),
+        const Locale('hi'),
+      ],
+      debugShowCheckedModeBanner: false,
+      theme: appTheme,
+      home: AccountPage(),
+      routes: PageRoutes().routes(),
+    );
+  }
+}
