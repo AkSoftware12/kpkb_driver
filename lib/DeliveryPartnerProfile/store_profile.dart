@@ -6,9 +6,9 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class ProfilePage extends StatelessWidget {
-  final String ? phoneNumber;
+  final String  phoneNumber;
 
-  ProfilePage({this.phoneNumber});
+  ProfilePage({required this.phoneNumber});
 
   @override
   Widget build(BuildContext context) {

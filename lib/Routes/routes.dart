@@ -61,7 +61,7 @@ class PageRoutes {
       loginNavigator: (context) => LoginNavigator(),
       deliverySuccessful: (context) => DeliverySuccessful(),
       insightPage: (context) => InsightPage(),
-      editProfile: (context) => ProfilePage(),
+      editProfile: (context) => ProfilePage(phoneNumber: '',),
       newDeliveryPage: (context) => NewDeliveryPage(),
       acceptedPage: (context) => AcceptedPage(),
       onWayPage: (context) => OnWayPage(),
