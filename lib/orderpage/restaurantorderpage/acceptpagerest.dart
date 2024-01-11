@@ -373,7 +373,7 @@ class _AcceptedRestBodyState extends State<AcceptedBodyRest> {
                               height: 5.0,
                             ),
                             Text(
-                              '${userAddress}',
+                              '${userAddress}',maxLines: 2,
                               style: Theme.of(context)
                                   .textTheme
                                   .caption

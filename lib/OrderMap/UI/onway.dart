@@ -307,14 +307,17 @@ class _OnWayBodyState extends State<OnWayBody> {
                                                   Container (
                                                     child: new Column (
                                                       children: <Widget>[
-                                                        new Text (
-                                                          '${orders[index].vendorAddress}'
-                                                          ,
-                                                          style: Theme
-                                                              .of(context)
-                                                              .textTheme
-                                                              .bodyLarge
-                                                              ?.copyWith(fontSize: 10.0, letterSpacing: 0.05),
+                                                        SizedBox(
+                                                          width: 200,
+                                                          child: new Text (
+                                                            '${orders[index].vendorAddress}'
+                                                            ,
+                                                            style: Theme
+                                                                .of(context)
+                                                                .textTheme
+                                                                .bodyLarge
+                                                                ?.copyWith(fontSize: 10.0, letterSpacing: 0.05),
+                                                          ),
                                                         ),
                                                       ],
                                                     ),
@@ -427,14 +430,17 @@ class _OnWayBodyState extends State<OnWayBody> {
                                               Container (
                                                 child: new Column (
                                                   children: <Widget>[
-                                                    new Text (
-                                                      '${userAddress}'
-                                                      ,
-                                                      style: Theme
-                                                          .of(context)
-                                                          .textTheme
-                                                          .bodyLarge
-                                                          ?.copyWith(fontSize: 10.0, letterSpacing: 0.05),
+                                                    SizedBox(
+                                                      width: 200,
+                                                      child: new Text (
+                                                        '${userAddress}'
+                                                        ,
+                                                        style: Theme
+                                                            .of(context)
+                                                            .textTheme
+                                                            .bodyLarge
+                                                            ?.copyWith(fontSize: 10.0, letterSpacing: 0.05),
+                                                      ),
                                                     ),
                                                   ],
                                                 ),

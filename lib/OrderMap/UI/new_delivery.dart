@@ -231,10 +231,13 @@ class _NewDeliveryBodyState extends State<NewDeliveryBody> {
                                       ),
                                       Expanded(
                                         child: ListTile(
-                                            title: Text(
-                                              '${orders[index].vendorName}',
-                                              style: orderMapAppBarTextStyle.copyWith(
-                                                  letterSpacing: 0.07),
+                                            title: Padding(
+                                              padding: const EdgeInsets.only(left: 5.0),
+                                              child: Text(
+                                                '${orders[index].vendorName}',
+                                                style: orderMapAppBarTextStyle.copyWith(
+                                                    letterSpacing: 0.07),
+                                              ),
                                             ),
                                             subtitle: Row(
                                                 children: <Widget>[
@@ -248,14 +251,17 @@ class _NewDeliveryBodyState extends State<NewDeliveryBody> {
                                                   Container (
                                                     child: new Column (
                                                       children: <Widget>[
-                                                        new Text (
-                                                          '${orders[index].vendorAddress}'
-                                                          ,
-                                                          style: Theme
-                                                              .of(context)
-                                                              .textTheme
-                                                              .bodyLarge
-                                                              ?.copyWith(fontSize: 10.0, letterSpacing: 0.05),
+                                                        SizedBox(
+                                                          width: 200,
+                                                          child: new Text (
+                                                            '${orders[index].vendorAddress}',maxLines: 2
+                                                            ,
+                                                            style: Theme
+                                                                .of(context)
+                                                                .textTheme
+                                                                .bodyLarge
+                                                                ?.copyWith(fontSize: 10.0, letterSpacing: 0.05),
+                                                          ),
                                                         ),
                                                       ],
                                                     ),
@@ -368,14 +374,17 @@ class _NewDeliveryBodyState extends State<NewDeliveryBody> {
                                               Container (
                                                 child: new Column (
                                                   children: <Widget>[
-                                                    new Text (
-                                                      '${userAddress}'
-                                                      ,
-                                                      style: Theme
-                                                          .of(context)
-                                                          .textTheme
-                                                          .bodyLarge
-                                                          ?.copyWith(fontSize: 10.0, letterSpacing: 0.05),
+                                                    SizedBox(
+                                                      width: 200,
+                                                      child: new Text (
+                                                        '${userAddress}'
+                                                        ,
+                                                        style: Theme
+                                                            .of(context)
+                                                            .textTheme
+                                                            .bodyLarge
+                                                            ?.copyWith(fontSize: 10.0, letterSpacing: 0.05),
+                                                      ),
                                                     ),
                                                   ],
                                                 ),
