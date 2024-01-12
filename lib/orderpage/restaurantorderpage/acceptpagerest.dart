@@ -372,13 +372,16 @@ class _AcceptedRestBodyState extends State<AcceptedBodyRest> {
                             SizedBox(
                               height: 5.0,
                             ),
-                            Text(
-                              '${userAddress}',maxLines: 2,
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .caption
-                                  ?.copyWith(
-                                      fontSize: 10.0, letterSpacing: 0.05),
+                            SizedBox(
+                              width: 200,
+                              child: Text(
+                                '${userAddress}',maxLines: 2,
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .caption
+                                    ?.copyWith(
+                                        fontSize: 10.0, letterSpacing: 0.05),
+                              ),
                             ),
                           ],
                         ),

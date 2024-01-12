@@ -211,12 +211,9 @@ class _OnWayBodyState extends State<OnWayBody> {
         if (snapshot.hasData) {
           if (_added) {
             mymap(snapshot);
-            latitude = snapshot.data?.docs.singleWhere(
-                    (element) =>
-                element.id == cart_id.toString())['latitude'];
-            longitude = snapshot.data?.docs.singleWhere(
-                    (element) =>
-                element.id == cart_id.toString())['longitude'];
+            latitude = snapshot.data?.docs.singleWhere((element) => element.id == cart_id)['latitude'] ?? 0.0;
+            longitude = snapshot.data?.docs.singleWhere((element) => element.id == cart_id)['longitude'] ?? 0.0;
+
 
             getDirections();
           }
@@ -225,19 +222,26 @@ class _OnWayBodyState extends State<OnWayBody> {
             markers: markers,
             polylines: Set<Polyline>.of(polylines.values),
             initialCameraPosition: CameraPosition(
-                target: LatLng(
-                  latitude!,
-                  longitude!,
-                ),
-                zoom: 12),
+              target: LatLng(
+                latitude ?? 0.0, // Replace 0.0 with a default value or handle appropriately
+                longitude ?? 0.0, // Replace 0.0 with a default value or handle appropriately
+              ),
+              zoom: 12,
+            ),
             onMapCreated: (GoogleMapController controller) async {
-              setState(() {
-                _controller = controller;
-                _added = true;
-              });
-              getDirections();
+              if (latitude != null && longitude != null) {
+                setState(() {
+                  _controller = controller;
+                  _added = true;
+                });
+                getDirections();
+              } else {
+                // Handle the case where latitude or longitude is null
+                print("Latitude or longitude is null.");
+              }
             },
           );
+
         }
         else {
           return GoogleMap(
@@ -592,9 +596,9 @@ class _OnWayBodyState extends State<OnWayBody> {
           ?.animateCamera(CameraUpdate.newCameraPosition(CameraPosition(
           target: LatLng(
             snapshot.data?.docs.singleWhere(
-                    (element) => element.id == cart_id)['latitude'],
+                    (element) => element.id == cart_id)['latitude'] ?? 0.0,
             snapshot.data?.docs.singleWhere(
-                    (element) => element.id == cart_id)['longitude'],
+                    (element) => element.id == cart_id)['longitude'] ?? 0.0,
           ),
           zoom: 12)));
 
@@ -602,9 +606,11 @@ class _OnWayBodyState extends State<OnWayBody> {
 
     markers.add(Marker( //add second marker
       markerId: MarkerId("driver"),
-      position: LatLng(   snapshot.data?.docs.singleWhere(
-    (element) => element.id == cart_id)['latitude'],snapshot.data?.docs.singleWhere(
-    (element) => element.id == cart_id)['longitude']), //position of marker
+        position: LatLng(
+          snapshot.data?.docs.singleWhere((element) => element.id == cart_id)['latitude'] ?? 0.0,
+          snapshot.data?.docs.singleWhere((element) => element.id == cart_id)['longitude'] ?? 0.0,
+        ),
+//position of marker
       infoWindow: InfoWindow( //popup info
         title: "driver",
       ),

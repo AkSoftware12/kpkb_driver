@@ -54,7 +54,7 @@ class _OnWayBodyRestState extends State<OnWayBodyRest> {
   dynamic currency;
   final loc.Location location = loc.Location();
   StreamSubscription<loc.LocationData>? _locationSubscription;
-  GoogleMapController? _controller;
+   GoogleMapController? _controller;
   List<LatLng> polylineCoordinates = [];
   Map<MarkerId, Marker> markers = {};
   Map<PolylineId, Polyline> polylines = {};
@@ -199,17 +199,17 @@ class _OnWayBodyRestState extends State<OnWayBodyRest> {
                         if(snapshot.data!.docs.length > 0) {
                           mymap(snapshot);
                           latitude = snapshot.data?.docs.singleWhere(
-                                  (element) =>
-                              element.id == user_id.toString())['latitude'];
+                                  (element) => element.id == user_id.toString())['latitude'] ?? 0.0;
                           longitude = snapshot.data?.docs.singleWhere(
                                   (element) =>
-                              element.id == user_id.toString())['longitude'];
+                              element.id == user_id.toString())['longitude'] ?? 0.0;
 
                           getDirections();
                         }
                         else{
-                          latitude = double.parse(vendorlat);
-                          longitude = double.parse(vendorlng);
+                          latitude = double.parse(vendorlat ?? '0.0') ?? 0.0;
+                          longitude = double.parse(vendorlng ?? '0.0') ?? 0.0;
+
                         }
                       }
 
@@ -219,11 +219,12 @@ class _OnWayBodyRestState extends State<OnWayBodyRest> {
                           markers: Set<Marker>.of(markers.values),
                           polylines: Set<Polyline>.of(polylines.values),
                           initialCameraPosition: CameraPosition(
-                              target: LatLng(
-                                latitude!,
-                                longitude!,
-                              ),
-                              zoom: 12),
+                            target: LatLng(
+                              latitude ?? 0.0,
+                              longitude ?? 0.0,
+                            ),
+                            zoom: 12,
+                          ),
                           onMapCreated: (GoogleMapController controller) async {
                             setState(() {
                               _controller = controller;
@@ -233,6 +234,7 @@ class _OnWayBodyRestState extends State<OnWayBodyRest> {
                           },
                         );
 
+
                       }
                       return GoogleMap(
                         mapType: MapType.normal,
@@ -240,8 +242,8 @@ class _OnWayBodyRestState extends State<OnWayBodyRest> {
                         polylines: Set<Polyline>.of(polylines.values),
                         initialCameraPosition: CameraPosition(
                             target: LatLng(
-                              latitude!,
-                              longitude!,
+                              latitude ?? 0.0,
+                              longitude ?? 0.0,
                             ),
                             zoom: 12),
                         onMapCreated: (GoogleMapController controller) async {
@@ -519,12 +521,12 @@ class _OnWayBodyRestState extends State<OnWayBodyRest> {
     try {
       final loc.LocationData _locationResult = await location.getLocation();
       await FirebaseFirestore.instance.collection('location').doc(user_id.toString()).set({
-        'latitude': _locationResult.latitude,
-        'longitude': _locationResult.longitude,
+        'latitude': _locationResult.latitude ?? 0.0,
+        'longitude': _locationResult.longitude ?? 0.0,
         'name': 'john'
       }, SetOptions(merge: true));
-      latitude = _locationResult.latitude;
-      longitude = _locationResult.longitude;
+      latitude = _locationResult.latitude ?? 0.0;
+      longitude = _locationResult.longitude ?? 0.0;
     } catch (e) {
       print(e);
     }
@@ -540,12 +542,12 @@ class _OnWayBodyRestState extends State<OnWayBodyRest> {
       });
     }).listen((loc.LocationData currentlocation) async {
       await FirebaseFirestore.instance.collection('location').doc(user_id.toString()).set({
-        'latitude': currentlocation.latitude,
-        'longitude': currentlocation.longitude,
+        'latitude': currentlocation.latitude ?? 0.0,
+        'longitude': currentlocation.longitude ?? 0.0,
         'name': 'john'
       }, SetOptions(merge: true));
-      latitude = currentlocation.latitude;
-      longitude = currentlocation.longitude;
+      latitude = currentlocation.latitude ?? 0.0;
+      longitude = currentlocation.longitude ?? 0.0;
     });
 
   }
@@ -564,8 +566,8 @@ class _OnWayBodyRestState extends State<OnWayBodyRest> {
       await _controller
           ?.animateCamera(CameraUpdate.newCameraPosition(CameraPosition(
           target: LatLng(
-            latitude!,
-            longitude!,
+            latitude ?? 0.0,
+            longitude ?? 0.0,
           ),
           zoom: 12)));
     });

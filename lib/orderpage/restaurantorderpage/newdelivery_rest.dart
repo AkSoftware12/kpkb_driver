@@ -266,12 +266,15 @@ class _NewDeliveryRestBodyState extends State<NewDeliveryRestBody> {
                         SizedBox(
                           height: 5.0,
                         ),
-                        Text(
-                          '${userAddress}',
-                          style: Theme.of(context)
-                              .textTheme
-                              .caption
-                              ?.copyWith(fontSize: 10.0, letterSpacing: 0.05),
+                        SizedBox(
+                          width: 250,
+                          child: Text(
+                            '${userAddress}',
+                            style: Theme.of(context)
+                                .textTheme
+                                .caption
+                                ?.copyWith(fontSize: 10.0, letterSpacing: 0.05),
+                          ),
                         ),
                       ],
                     ),
