@@ -232,7 +232,9 @@ class _OtpVerifyState extends State<OtpVerify> {
                     hitService("123456", context);
                   }else{
                     print("Second service hit");
-                    verifyOtp();}
+                    verifyOtp();
+
+                  }
                   /*verifyOtp();*/
                 },
                 child: Container(

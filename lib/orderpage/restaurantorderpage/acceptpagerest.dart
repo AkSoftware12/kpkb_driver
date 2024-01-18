@@ -373,7 +373,7 @@ class _AcceptedRestBodyState extends State<AcceptedBodyRest> {
                               height: 5.0,
                             ),
                             SizedBox(
-                              width: 200,
+                              width: 230,
                               child: Text(
                                 '${userAddress}',maxLines: 2,
                                 style: Theme.of(context)

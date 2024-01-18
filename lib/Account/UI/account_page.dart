@@ -1232,7 +1232,7 @@ class _AccountPageState extends State<AccountPage>
                                                                             TextAlign.center,
                                                                         style: TextStyle(
                                                                             fontSize:
-                                                                                16,
+                                                                                13,
                                                                             color:
                                                                                 kWhiteColor,
                                                                             fontWeight:
@@ -1241,7 +1241,7 @@ class _AccountPageState extends State<AccountPage>
                                                                     ),
                                                                   ),
                                                                   SizedBox(
-                                                                    width: 20,
+                                                                    width: 1,
                                                                   ),
                                                                   Padding(
                                                                     padding: EdgeInsets.symmetric(
@@ -1263,7 +1263,7 @@ class _AccountPageState extends State<AccountPage>
                                                                             TextAlign.center,
                                                                         style: TextStyle(
                                                                             fontSize:
-                                                                                16,
+                                                                                13,
                                                                             color:
                                                                                 kWhiteColor,
                                                                             fontWeight:
@@ -1876,12 +1876,12 @@ class _AccountPageState extends State<AccountPage>
                                                               Row(
                                                                 mainAxisAlignment:
                                                                     MainAxisAlignment
-                                                                        .center,
+                                                                        .spaceEvenly,
                                                                 children: [
                                                                   Padding(
                                                                     padding: EdgeInsets.symmetric(
                                                                         horizontal:
-                                                                            20,
+                                                                            5,
                                                                         vertical:
                                                                             15),
                                                                     child:
@@ -1910,21 +1910,21 @@ class _AccountPageState extends State<AccountPage>
                                                                             TextAlign.center,
                                                                         style: TextStyle(
                                                                             fontSize:
-                                                                                16,
+                                                                                10,
                                                                             color:
-                                                                                kWhiteColor,
+                                                                            kLightTextColor,
                                                                             fontWeight:
                                                                                 FontWeight.w600),
                                                                       ),
                                                                     ),
                                                                   ),
                                                                   SizedBox(
-                                                                    width: 20,
+                                                                    width: 5,
                                                                   ),
                                                                   Padding(
                                                                     padding: EdgeInsets.symmetric(
                                                                         horizontal:
-                                                                            20,
+                                                                            5,
                                                                         vertical:
                                                                             15),
                                                                     child:
@@ -1941,9 +1941,9 @@ class _AccountPageState extends State<AccountPage>
                                                                             TextAlign.center,
                                                                         style: TextStyle(
                                                                             fontSize:
-                                                                                16,
+                                                                                10,
                                                                             color:
-                                                                                kWhiteColor,
+                                                                                kLightTextColor,
                                                                             fontWeight:
                                                                                 FontWeight.w600),
                                                                       ),
@@ -2810,16 +2810,15 @@ class _AccountPageState extends State<AccountPage>
                                                                             TextAlign.center,
                                                                         style: TextStyle(
                                                                             fontSize:
-                                                                                16,
+                                                                                13,
                                                                             color:
                                                                                 kWhiteColor,
-                                                                            fontWeight:
-                                                                                FontWeight.w600),
+                                                                            ),
                                                                       ),
                                                                     ),
                                                                   ),
                                                                   SizedBox(
-                                                                    width: 20,
+                                                                    width: 5,
                                                                   ),
                                                                   Padding(
                                                                     padding: EdgeInsets.symmetric(
@@ -2841,7 +2840,7 @@ class _AccountPageState extends State<AccountPage>
                                                                             TextAlign.center,
                                                                         style: TextStyle(
                                                                             fontSize:
-                                                                                16,
+                                                                                13,
                                                                             color:
                                                                                 kWhiteColor,
                                                                             fontWeight:

@@ -312,7 +312,7 @@ class _OnWayBodyState extends State<OnWayBody> {
                                                     child: new Column (
                                                       children: <Widget>[
                                                         SizedBox(
-                                                          width: 200,
+                                                          width: 160,
                                                           child: new Text (
                                                             '${orders[index].vendorAddress}'
                                                             ,
@@ -435,7 +435,7 @@ class _OnWayBodyState extends State<OnWayBody> {
                                                 child: new Column (
                                                   children: <Widget>[
                                                     SizedBox(
-                                                      width: 200,
+                                                      width: 160,
                                                       child: new Text (
                                                         '${userAddress}'
                                                         ,

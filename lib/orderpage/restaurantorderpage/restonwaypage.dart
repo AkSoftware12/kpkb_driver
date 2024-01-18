@@ -54,7 +54,7 @@ class _OnWayBodyRestState extends State<OnWayBodyRest> {
   dynamic currency;
   final loc.Location location = loc.Location();
   StreamSubscription<loc.LocationData>? _locationSubscription;
-   GoogleMapController? _controller;
+   late GoogleMapController _controller;
   List<LatLng> polylineCoordinates = [];
   Map<MarkerId, Marker> markers = {};
   Map<PolylineId, Polyline> polylines = {};
@@ -199,10 +199,13 @@ class _OnWayBodyRestState extends State<OnWayBodyRest> {
                         if(snapshot.data!.docs.length > 0) {
                           mymap(snapshot);
                           latitude = snapshot.data?.docs.singleWhere(
-                                  (element) => element.id == user_id.toString())['latitude'] ?? 0.0;
+                                (element) => element.id == user_id.toString(),
+                          )['latitude'] ?? 0.0;
+
                           longitude = snapshot.data?.docs.singleWhere(
-                                  (element) =>
-                              element.id == user_id.toString())['longitude'] ?? 0.0;
+                                (element) => element.id == user_id.toString(),
+                          )['longitude'] ?? 0.0;
+
 
                           getDirections();
                         }
@@ -576,12 +579,18 @@ class _OnWayBodyRestState extends State<OnWayBodyRest> {
   }
 
 
-  getDirections() async {
+  Future<void> getDirections() async {
+    if (latitude == null || longitude == null || userlat == null || userlng == null) {
+      // Handle null values or show an error message
+      return;
+    }
+
     List<LatLng> polylineCoordinates = [];
+
     PolylineResult result = await polylinePoints.getRouteBetweenCoordinates(
-     apikey,
+      apikey,
       PointLatLng(latitude!, longitude!),
-      PointLatLng(double.parse(userlat), double.parse(userlng)),
+      PointLatLng(double.parse(userlat!), double.parse(userlng!)),
       travelMode: TravelMode.driving,
     );
 
@@ -592,8 +601,10 @@ class _OnWayBodyRestState extends State<OnWayBodyRest> {
     } else {
       print(result.errorMessage);
     }
+
     addPolyLine(polylineCoordinates);
   }
+
 
   addPolyLine(List<LatLng> polylineCoordinates) {
     PolylineId id = PolylineId("poly");

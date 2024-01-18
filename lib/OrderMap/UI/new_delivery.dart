@@ -252,7 +252,7 @@ class _NewDeliveryBodyState extends State<NewDeliveryBody> {
                                                     child: new Column (
                                                       children: <Widget>[
                                                         SizedBox(
-                                                          width: 200,
+                                                          width: 160,
                                                           child: new Text (
                                                             '${orders[index].vendorAddress}',maxLines: 2
                                                             ,
@@ -375,7 +375,7 @@ class _NewDeliveryBodyState extends State<NewDeliveryBody> {
                                                 child: new Column (
                                                   children: <Widget>[
                                                     SizedBox(
-                                                      width: 200,
+                                                      width: 160,
                                                       child: new Text (
                                                         '${userAddress}'
                                                         ,

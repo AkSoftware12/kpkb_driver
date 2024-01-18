@@ -259,7 +259,7 @@ class _AcceptedBodyState extends State<AcceptedBody> {
                                       child: new Column(
                                         children: <Widget>[
                                           SizedBox(
-                                            width: 200,
+                                            width: 160,
                                             child: new Text(
                                               '${orders[index].vendorAddress}',
                                               style: Theme.of(context)
@@ -378,7 +378,7 @@ class _AcceptedBodyState extends State<AcceptedBody> {
                                         child: new Column(
                                           children: <Widget>[
                                             SizedBox(
-                                              width: 200,
+                                              width: 160,
                                               child: new Text(
                                                 '${userAddress}',maxLines: 2,
                                                 style: Theme.of(context)
