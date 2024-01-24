@@ -113,13 +113,30 @@ class ItemDetails extends State<Item>
                               margin:EdgeInsets.all(10),
                               child: Row(
                                 children: [
-                                  Image.network(
-                                    '$imageBaseUrl${orderDeatisSub[indx]
-                                        .vendordetails?[ind]
-                                        .varientImage}',
-                                    height: 90.3,
-                                    width: 90.3,
+                                  Container(
+                                    height: 98.0,
+                                    width: 98.0,
+                                    child: Image.network(
+                                           '$imageBaseUrl${orderDeatisSub[indx]
+                                               .vendordetails?[ind]
+                                               .varientImage}',
+                                           height: 90.3,
+                                           width: 90.3,
+                                      errorBuilder: (BuildContext context, Object exception, StackTrace? stackTrace) {
+                                        // Return a placeholder/default image when the network image fails to load
+                                        return Image.network('https://img.freepik.com/premium-vector/default-image-icon-vector-missing-picture-page-website-design-mobile-app-no-photo-available_87543-11093.jpg?w=900', height: 93.3,
+                                          width: 93.3,); // Replace 'default_image.png' with your default image asset path
+                                      },
+                                    )
+
                                   ),
+                                  // Image.network(
+                                  //   '$imageBaseUrl${orderDeatisSub[indx]
+                                  //       .vendordetails?[ind]
+                                  //       .varientImage}',
+                                  //   height: 90.3,
+                                  //   width: 90.3,
+                                  // ),
                                   SizedBox(
                                     width: 10,
                                   ),

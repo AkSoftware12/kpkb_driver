@@ -163,8 +163,8 @@ class PhoneNumberState extends State<PhoneNumber> {
                               ),
                             ),
                             ElevatedButton(
-                              child: Text(
-                                AppLocalizations.of(context)!.continueText??"",
+                              child: Text('continue',
+                                // AppLocalizations.of(context)?.continueText ?? "",
                                 style: TextStyle(
                                     color: kWhiteColor,
                                     fontWeight: FontWeight.w400),

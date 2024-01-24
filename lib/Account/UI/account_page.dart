@@ -494,7 +494,7 @@ class _AccountPageState extends State<AccountPage>
           double lng = position.longitude;
           prefs.setString("lat", lat.toStringAsFixed(8));
           prefs.setString("lng", lng.toStringAsFixed(8));
-          setLocation(lat, lng);
+          // setLocation(lat, lng);
         });
         Geolocator.getPositionStream().listen((positionNew) {
           print(positionNew == null
@@ -506,7 +506,7 @@ class _AccountPageState extends State<AccountPage>
           double lng = positionNew.longitude;
           prefs.setString("lat", lat.toStringAsFixed(8));
           prefs.setString("lng", lng.toStringAsFixed(8));
-          setLocation(lat, lng);
+          // setLocation(lat, lng);
         });
       } else {
         await Geolocator.openLocationSettings().then((value) {
@@ -564,17 +564,17 @@ class _AccountPageState extends State<AccountPage>
     }
   }
 
-  setLocation(lats, lngs) {
-    print('state - ${scfoldKey.currentState}');
-    setState(() {
-      lat = lats;
-      lng = lngs;
-      kGooglePlex = CameraPosition(
-        target: LatLng(lats, lngs),
-        zoom: 12.151926,
-      );
-    });
-  }
+  // setLocation(lats, lngs) {
+  //   print('state - ${scfoldKey.currentState}');
+  //   setState(() {
+  //     lat = lats ?? "";
+  //     lng = lngs ?? "";
+  //     kGooglePlex = CameraPosition(
+  //       target: LatLng(lats, lngs),
+  //       zoom: 12.151926,
+  //     );
+  //   });
+  // }
 
   void getSharedPref() async {
     preferences = await SharedPreferences.getInstance();
@@ -3145,6 +3145,11 @@ class LogoutTile extends StatelessWidget {
                         SharedPreferences pref =
                             await SharedPreferences.getInstance();
                         pref.clear().then((value) {
+                          // Navigator.pushReplacement(
+                          //   context,
+                          //   MaterialPageRoute(builder: (context) => LoginNavigator()),
+                          // );
+
                           if (value) {
                             Navigator.pushAndRemoveUntil(context,
                                 MaterialPageRoute(builder: (context) {
