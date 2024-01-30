@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'package:geolocator/geolocator.dart';
 
 import 'package:animated_widgets/widgets/rotation_animated.dart';
 import 'package:animated_widgets/widgets/shake_animated_widget.dart';
@@ -22,6 +23,7 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:http/http.dart' as http;
+import 'package:permission_handler/permission_handler.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:url_launcher/url_launcher.dart';
@@ -29,6 +31,8 @@ import 'package:url_launcher/url_launcher.dart';
 var scfoldKey = GlobalKey<ScaffoldState>();
 
 class AccountPage extends StatefulWidget {
+
+
   @override
   _AccountPageState createState() => _AccountPageState();
 }
@@ -73,7 +77,8 @@ class _AccountPageState extends State<AccountPage>
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     getCurrency();
-    _getLocation();
+    _checkFirstLaunch();
+    // _getLocation();
     getSharedPref();
     hitStatusServiced();
     getAllApi();
@@ -95,6 +100,75 @@ class _AccountPageState extends State<AccountPage>
     });
   }
 
+  Future<void> _checkFirstLaunch() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    bool isFirstLaunch = prefs.getBool('firstLaunch') ?? true;
+
+    if (isFirstLaunch) {
+      await Future.delayed(Duration(seconds: 2));
+      showDisclosureDialog(context);
+      prefs.setBool('firstLaunch', false);
+    } else {
+      // Navigate to your home screen or any other screen as needed.
+      // Navigator.of(context).pushReplacement(MaterialPageRoute(
+      //   builder: (context) => HomeScreen(),
+      // ));
+    }
+  }
+
+  void _showDialog() {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: Text("Welcome!"),
+          content: Text("This is your first launch!"),
+          actions: [
+            ElevatedButton(
+              onPressed: () {
+                Navigator.of(context).pop();
+                // Navigate to your home screen or any other screen as needed.
+                // Navigator.of(context).pushReplacement(MaterialPageRoute(
+                //   builder: (context) => HomeScreen(),
+                // ));
+              },
+              child: Text("OK"),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+
+  void showDisclosureDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: Text('Location Permission Disclosure'),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                'This app requires access to your location to provide certain features. '
+                    'By clicking "Allow", you agree to share your device\'s location data.',
+              ),
+              SizedBox(height: 16.0),
+              ElevatedButton(
+                onPressed: () {
+                  Navigator.of(context).pop(); // Close the disclosure dialog
+                  _getLocation();
+                },
+                child: Text('Allow'),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     super.didChangeAppLifecycleState(state);
@@ -105,7 +179,7 @@ class _AccountPageState extends State<AccountPage>
         {
           print("REFRESH");
           getCurrency();
-          _getLocation();
+          // _getLocation();
           getSharedPref();
           hitStatusServiced();
           if (tabController!.index == 0) {
@@ -482,7 +556,9 @@ class _AccountPageState extends State<AccountPage>
   void _getLocation() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     LocationPermission permission = await Geolocator.checkPermission();
-    if (permission == LocationPermission.whileInUse ||
+
+
+      if (permission == LocationPermission.whileInUse ||
         permission == LocationPermission.always) {
       bool isLocationServiceEnableds =
           await Geolocator.isLocationServiceEnabled();
@@ -564,17 +640,34 @@ class _AccountPageState extends State<AccountPage>
     }
   }
 
-  // setLocation(lats, lngs) {
-  //   print('state - ${scfoldKey.currentState}');
-  //   setState(() {
-  //     lat = lats ?? "";
-  //     lng = lngs ?? "";
-  //     kGooglePlex = CameraPosition(
-  //       target: LatLng(lats, lngs),
-  //       zoom: 12.151926,
-  //     );
-  //   });
-  // }
+
+
+
+
+
+  void _showPermissionError() {
+    Fluttertoast.showToast(
+      msg: 'Location permission is required!',
+      toastLength: Toast.LENGTH_SHORT,
+      gravity: ToastGravity.BOTTOM,
+      timeInSecForIosWeb: 1,
+      backgroundColor: Colors.black26,
+      textColor: Colors.white,
+      fontSize: 14.0,
+    );
+  }
+
+  setLocation(lats, lngs) {
+    print('state - ${scfoldKey.currentState}');
+    setState(() {
+      lat = lats ?? "";
+      lng = lngs ?? "";
+      kGooglePlex = CameraPosition(
+        target: LatLng(lats, lngs),
+        zoom: 12.151926,
+      );
+    });
+  }
 
   void getSharedPref() async {
     preferences = await SharedPreferences.getInstance();

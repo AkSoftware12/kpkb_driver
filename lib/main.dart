@@ -14,6 +14,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_phoenix/flutter_phoenix.dart';
 import 'package:flutter_ringtone_player/flutter_ringtone_player.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 Future<void> _backgroundHandler(RemoteMessage message) async {
@@ -28,7 +29,6 @@ Future<void> main() async {
   SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
     statusBarColor: kMainTextColor.withOpacity(0.5),
   ));
-
   runApp(
       MaterialApp(
           debugShowCheckedModeBanner: false,
@@ -155,6 +155,8 @@ Future<dynamic> myBackgroundMessageHandler(Map<String, dynamic> message) async {
       '${message['notification']['title']}',
       '${message['notification']['body']}');
 }
+
+
 
 void iosPermission() async{
   await FirebaseMessaging.instance
