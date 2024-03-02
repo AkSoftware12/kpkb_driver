@@ -143,8 +143,8 @@ class _NewDeliveryRestBodyState extends State<NewDeliveryRestBody> {
                   target: LatLng(double.parse(vendorlat),double.parse(vendorlng)),
                   zoom: 14),
               onMapCreated: (GoogleMapController controller) async {
-                _addMarker(LatLng(double.parse(vendorlat), double.parse(vendorlng)), "source", BitmapDescriptor.defaultMarkerWithHue(90));
-                _addMarker(LatLng(double.parse(userlat), double.parse(userlng)), "dest", BitmapDescriptor.defaultMarkerWithHue(90));
+                _addMarker(LatLng(double.parse(vendorlat), double.parse(vendorlng)), "source", BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueRed));
+                _addMarker(LatLng(double.parse(userlat), double.parse(userlng)), "dest", BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueGreen));
 
                 setState(() {
                   _controller = controller;

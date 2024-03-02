@@ -621,8 +621,8 @@ class _OnWayBodyParcelState extends State<OnWayBodyParcel> {
           ),
           zoom: 12)));
     });
-    _addMarker(LatLng(latitude!, longitude!), "source", BitmapDescriptor.defaultMarkerWithHue(90));
-    _addMarker(LatLng(double.parse(orderDeatisSub?.destination_lat), double.parse(orderDeatisSub?.destination_lng)), "dest", BitmapDescriptor.defaultMarkerWithHue(90));
+    _addMarker(LatLng(latitude!, longitude!), "source", BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueRed));
+    _addMarker(LatLng(double.parse(orderDeatisSub?.destination_lat), double.parse(orderDeatisSub?.destination_lng)), "dest", BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueGreen));
   }
 
 

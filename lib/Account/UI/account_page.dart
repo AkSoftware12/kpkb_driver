@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'package:flutter/gestures.dart';
 import 'package:geolocator/geolocator.dart';
 
 import 'package:animated_widgets/widgets/rotation_animated.dart';
@@ -1070,26 +1071,50 @@ class _AccountPageState extends State<AccountPage>
                                                           Expanded(
                                                             child: ListTile(
                                                               title: Text(
-                                                                'Order Id - #${todayOrder[index].cart_id}',
+                                                                '${todayOrder[index].user_name}',
                                                                 style: orderMapAppBarTextStyle
                                                                     .copyWith(
                                                                         letterSpacing:
                                                                             0.07),
                                                               ),
-                                                              subtitle: Text(
-                                                                '${todayOrder[index].delivery_date} | ${todayOrder[index].time_slot}',
-                                                                style: Theme.of(
-                                                                        context)
-                                                                    .textTheme
-                                                                    .headline6
-                                                                    ?.copyWith(
-                                                                        fontSize:
-                                                                            11.7,
-                                                                        letterSpacing:
-                                                                            0.06,
-                                                                        color: Color(
-                                                                            0xffc1c1c1)),
-                                                              ),
+                                                              // subtitle: Text(
+                                                              //   '${todayOrder[index].delivery_date} | ${todayOrder[index].time_slot}',
+                                                              //   style: Theme.of(
+                                                              //           context)
+                                                              //       .textTheme
+                                                              //       .headline6
+                                                              //       ?.copyWith(
+                                                              //           fontSize:
+                                                              //               11.7,
+                                                              //           letterSpacing:
+                                                              //               0.06,
+                                                              //           color: Color(
+                                                              //               0xffc1c1c1)),
+                                                              // ),
+                                                              subtitle:Text.rich(TextSpan(
+                                                                text:'Order Id - #${todayOrder[index].cart_id} \n',
+                                                                style: orderMapAppBarTextStyle.copyWith(letterSpacing: 0.07),
+
+                                                                children: <TextSpan>[
+                                                                  TextSpan(
+                                                                      text:'${todayOrder[index].delivery_date} | ${todayOrder[index].time_slot}',
+                                                                      style: Theme.of(
+                                                                          context)
+                                                                          .textTheme
+                                                                          .headline6
+                                                                          ?.copyWith(
+                                                                          fontSize:
+                                                                          11.7,
+                                                                          letterSpacing:
+                                                                          0.06,
+                                                                          color: Color(
+                                                                              0xffc1c1c1)),
+                                                                      recognizer: TapGestureRecognizer()
+                                                                        ..onTap = () {
+                                                                        }),
+                                                                ],
+                                                              )),
+
                                                               trailing: Column(
                                                                 mainAxisAlignment:
                                                                     MainAxisAlignment
@@ -1652,27 +1677,51 @@ class _AccountPageState extends State<AccountPage>
                                                           Expanded(
                                                             child: ListTile(
                                                               title: Text(
-                                                                'Order Id - #${restOrder[index].cart_id}',
+                                                                '${restOrder[index].user_name}',
                                                                 style: orderMapAppBarTextStyle
                                                                     .copyWith(
                                                                         letterSpacing:
                                                                             0.07),
                                                               ),
-                                                              subtitle: Text(
-                                                                '${restOrder[index].delivery_date}',
-                                                                // | ${restOrder[index].time_slot}
-                                                                style: Theme.of(
-                                                                        context)
-                                                                    .textTheme
-                                                                    .headline6
-                                                                    ?.copyWith(
-                                                                        fontSize:
-                                                                            11.7,
-                                                                        letterSpacing:
-                                                                            0.06,
-                                                                        color: Color(
-                                                                            0xffc1c1c1)),
-                                                              ),
+                                                              // subtitle: Text(
+                                                              //   '${restOrder[index].delivery_date}',
+                                                              //   // | ${restOrder[index].time_slot}
+                                                              //   style: Theme.of(
+                                                              //           context)
+                                                              //       .textTheme
+                                                              //       .headline6
+                                                              //       ?.copyWith(
+                                                              //           fontSize:
+                                                              //               11.7,
+                                                              //           letterSpacing:
+                                                              //               0.06,
+                                                              //           color: Color(
+                                                              //               0xffc1c1c1)),
+                                                              // ),
+                                                              subtitle:Text.rich(TextSpan(
+                                                                text:'Order Id - #${restOrder[index].cart_id} \n ',
+                                                                style: orderMapAppBarTextStyle.copyWith(letterSpacing: 0.07),
+
+                                                                children: <TextSpan>[
+                                                                  TextSpan(
+                                                                      text:'${restOrder[index].delivery_date}',
+                                                                      style: Theme.of(
+                                                                          context)
+                                                                          .textTheme
+                                                                          .headline6
+                                                                          ?.copyWith(
+                                                                          fontSize:
+                                                                          11.7,
+                                                                          letterSpacing:
+                                                                          0.06,
+                                                                          color: Color(
+                                                                              0xffc1c1c1)),
+                                                                      recognizer: TapGestureRecognizer()
+                                                                        ..onTap = () {
+                                                                        }),
+                                                                ],
+                                                              )),
+
                                                               trailing: Column(
                                                                 mainAxisAlignment:
                                                                     MainAxisAlignment
@@ -2306,26 +2355,50 @@ class _AccountPageState extends State<AccountPage>
                                                           Expanded(
                                                             child: ListTile(
                                                               title: Text(
-                                                                'Order Id - #${parcelOrder[index].cart_id}',
-                                                                style: orderMapAppBarTextStyle
-                                                                    .copyWith(
-                                                                        letterSpacing:
-                                                                            0.07),
+                                                                parcelOrder[index].user_name,
+                                                                style: orderMapAppBarTextStyle.copyWith(letterSpacing: 0.07),
+                                                                textAlign: TextAlign.start, // Align text to start
                                                               ),
-                                                              subtitle: Text(
-                                                                '${parcelOrder[index].pickup_date}',
-                                                                style: Theme.of(
-                                                                        context)
-                                                                    .textTheme
-                                                                    .headline6
-                                                                    ?.copyWith(
-                                                                        fontSize:
-                                                                            11.7,
-                                                                        letterSpacing:
-                                                                            0.06,
-                                                                        color: Color(
-                                                                            0xffc1c1c1)),
-                                                              ),
+
+
+                                                              // subtitle: Text(
+                                                              //   '${parcelOrder[index].pickup_date}',
+                                                              //   style: Theme.of(
+                                                              //           context)
+                                                              //       .textTheme
+                                                              //       .headline6
+                                                              //       ?.copyWith(
+                                                              //           fontSize:
+                                                              //               11.7,
+                                                              //           letterSpacing:
+                                                              //               0.06,
+                                                              //           color: Color(
+                                                              //               0xffc1c1c1)),
+                                                              // ),
+                                                              subtitle:Text.rich(TextSpan(
+                                                                text:'Order Id - #${parcelOrder[index].cart_id} / ',
+                                                                  style: orderMapAppBarTextStyle.copyWith(letterSpacing: 0.07),
+
+                                                                children: <TextSpan>[
+                                                                  TextSpan(
+                                                                      text:' ${parcelOrder[index].pickup_date}',
+                                                                      style: Theme.of(
+                                                                          context)
+                                                                          .textTheme
+                                                                          .headline6
+                                                                          ?.copyWith(
+                                                                          fontSize:
+                                                                          11.7,
+                                                                          letterSpacing:
+                                                                          0.06,
+                                                                          color: Color(
+                                                                              0xffc1c1c1)),
+                                                                      recognizer: TapGestureRecognizer()
+                                                                        ..onTap = () {
+                                                                        }),
+                                                                ],
+                                                              )),
+
                                                               trailing: Column(
                                                                 mainAxisAlignment:
                                                                     MainAxisAlignment
