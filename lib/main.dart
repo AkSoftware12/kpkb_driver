@@ -18,7 +18,7 @@ import 'package:permission_handler/permission_handler.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 Future<void> _backgroundHandler(RemoteMessage message) async {
-  FlutterRingtonePlayer.play(fromAsset: "images/12.mp3",asAlarm: true);
+  FlutterRingtonePlayer.play(fromAsset: "images/quack-quack-23777.mp3",asAlarm: true);
 }
 
 Future<void> main() async {
@@ -124,7 +124,7 @@ Future<void> _showNotification(
     FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin,
     dynamic title,
     dynamic body) async {
-  FlutterRingtonePlayer.play(fromAsset: "images/12.mp3",asAlarm: true);
+  FlutterRingtonePlayer.play(fromAsset: "images/quack-quack-23777.mp3",asAlarm: true);
   const AndroidNotificationDetails androidPlatformChannelSpecifics =
       AndroidNotificationDetails('4579', 'Notify',
           importance: Importance.max,
