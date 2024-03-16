@@ -71,7 +71,6 @@ class _OnWayBodyRestState extends State<OnWayBodyRest> {
     _getLocation();
     _listenLocation();
     getDirections();
-
     super.initState();
   }
 
@@ -80,6 +79,9 @@ class _OnWayBodyRestState extends State<OnWayBodyRest> {
     super.dispose();
 
   }
+
+
+
 
   getCurrency() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
@@ -191,6 +193,25 @@ class _OnWayBodyRestState extends State<OnWayBodyRest> {
               children: <Widget>[
                 Expanded(
                   child:
+                  // GoogleMap(
+                  //   mapType: MapType.normal,
+                  //   markers: Set<Marker>.of(markers.values),
+                  //   polylines: Set<Polyline>.of(polylines.values),
+                  //   initialCameraPosition: CameraPosition(
+                  //       target: LatLng(double.parse(vendorlat),double.parse(vendorlng)),
+                  //       zoom: 14),
+                  //   onMapCreated: (GoogleMapController controller) async {
+                  //     // _addMarker(LatLng(double.parse(vendorlat), double.parse(vendorlng)), "source", BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueRed));
+                  //     // _addMarker(LatLng(double.parse(userlat), double.parse(userlng)), "dest", BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueGreen));
+                  //
+                  //     setState(() {
+                  //       _controller = controller;
+                  //       _added = true;
+                  //     });
+                  //
+                  //     getDirections();
+                  //   },
+                  // ),
 
                   StreamBuilder(
                     stream: FirebaseFirestore.instance.collection('location').snapshots(),
@@ -199,54 +220,34 @@ class _OnWayBodyRestState extends State<OnWayBodyRest> {
                         if(snapshot.data!.docs.length > 0) {
                           mymap(snapshot);
                           latitude = snapshot.data?.docs.singleWhere(
-                                (element) => element.id == user_id.toString(),
-                          )['latitude'] ?? 0.0;
-
+                                  (element) =>
+                              element.id == user_id.toString())['latitude'];
                           longitude = snapshot.data?.docs.singleWhere(
-                                (element) => element.id == user_id.toString(),
-                          )['longitude'] ?? 0.0;
-
+                                  (element) =>
+                              element.id == user_id.toString())['longitude'];
 
                           getDirections();
+
                         }
                         else{
-                          latitude = double.parse(vendorlat ?? '0.0') ?? 0.0;
-                          longitude = double.parse(vendorlng ?? '0.0') ?? 0.0;
-
+                          latitude = double.parse(vendorlat ?? '0.0');
+                          longitude = double.parse(vendorlng ?? '0.0');
                         }
                       }
 
                       else if (!snapshot.hasData) {
-                        return GoogleMap(
-                          mapType: MapType.normal,
-                          markers: Set<Marker>.of(markers.values),
-                          polylines: Set<Polyline>.of(polylines.values),
-                          initialCameraPosition: CameraPosition(
-                            target: LatLng(
-                              latitude ?? 0.0,
-                              longitude ?? 0.0,
-                            ),
-                            zoom: 12,
-                          ),
-                          onMapCreated: (GoogleMapController controller) async {
-                            setState(() {
-                              _controller = controller;
-                              _added = true;
-                            });
-                            getDirections();
-                          },
-                        );
-
-
+                        return Center(child: CircularProgressIndicator());
                       }
+
+
                       return GoogleMap(
                         mapType: MapType.normal,
                         markers: Set<Marker>.of(markers.values),
                         polylines: Set<Polyline>.of(polylines.values),
                         initialCameraPosition: CameraPosition(
                             target: LatLng(
-                              latitude ?? 0.0,
-                              longitude ?? 0.0,
+                              latitude ?? double.parse(vendorlat ?? '0.0'),
+                              longitude ?? double.parse(vendorlng ?? '0.0'),
                             ),
                             zoom: 12),
                         onMapCreated: (GoogleMapController controller) async {
@@ -259,6 +260,75 @@ class _OnWayBodyRestState extends State<OnWayBodyRest> {
                       );
                     },
                   ),
+
+                  // StreamBuilder(
+                  //   stream: FirebaseFirestore.instance.collection('location').snapshots(),
+                  //   builder: (context, AsyncSnapshot<QuerySnapshot> snapshot) {
+                  //     if (_added) {
+                  //       if(snapshot.data!.docs.length > 0) {
+                  //         mymap(snapshot);
+                  //         latitude = snapshot.data?.docs.singleWhere(
+                  //               (element) => element.id == user_id.toString(),
+                  //         )['latitude'] ?? 0.0;
+                  //
+                  //         longitude = snapshot.data?.docs.singleWhere(
+                  //               (element) => element.id == user_id.toString(),
+                  //         )['longitude'] ?? 0.0;
+                  //
+                  //
+                  //
+                  //         getDirections();
+                  //       }
+                  //       else{
+                  //         latitude = double.parse(vendorlat ?? '0.0');
+                  //         longitude = double.parse(vendorlng ?? '0.0');
+                  //
+                  //       }
+                  //     }
+                  //
+                  //     else if (!snapshot.hasData) {
+                  //       return GoogleMap(
+                  //         mapType: MapType.normal,
+                  //         markers: Set<Marker>.of(markers.values),
+                  //         polylines: Set<Polyline>.of(polylines.values),
+                  //         initialCameraPosition: CameraPosition(
+                  //             target: LatLng(
+                  //               latitude ?? double.parse(vendorlat ?? '0.0'),
+                  //               longitude ?? double.parse(vendorlng ?? '0.0'),
+                  //             ),
+                  //             zoom: 12),
+                  //         onMapCreated: (GoogleMapController controller) async {
+                  //           setState(() {
+                  //             _controller = controller;
+                  //             _added = true;
+                  //           });
+                  //           getDirections();
+                  //         },
+                  //       );
+                  //
+                  //
+                  //     }
+                  //     return  GoogleMap(
+                  //       mapType: MapType.normal,
+                  //       markers: Set<Marker>.of(markers.values),
+                  //       polylines: Set<Polyline>.of(polylines.values),
+                  //       initialCameraPosition: CameraPosition(
+                  //           target: LatLng(
+                  //             latitude ?? double.parse(vendorlat ?? '0.0'),
+                  //             longitude ?? double.parse(vendorlng ?? '0.0'),
+                  //           ),
+                  //           zoom: 12),
+                  //       onMapCreated: (GoogleMapController controller) async {
+                  //         setState(() {
+                  //           _controller = controller;
+                  //           _added = true;
+                  //         });
+                  //         getDirections();
+                  //       },
+                  //     );
+                  //
+                  //   },
+                  // ),
                 ),
                 Align(
                   alignment: Alignment.bottomCenter,
@@ -584,6 +654,7 @@ class _OnWayBodyRestState extends State<OnWayBodyRest> {
       // Handle null values or show an error message
       return;
     }
+
 
     List<LatLng> polylineCoordinates = [];
 
