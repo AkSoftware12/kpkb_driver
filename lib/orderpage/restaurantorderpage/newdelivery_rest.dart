@@ -14,6 +14,8 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:http/http.dart' as http;
 import 'package:progress_dialog_null_safe/progress_dialog_null_safe.dart';
 
+import '../../TextNumber/textfield.dart';
+
 
 class NewDeliveryRestPage extends StatelessWidget {
   @override
@@ -230,13 +232,24 @@ class _NewDeliveryRestBodyState extends State<NewDeliveryRestBody> {
                         SizedBox(
                           height: 5.0,
                         ),
-                        Text(
-                          '${vendorAddress}',
-                          style: Theme.of(context)
-                              .textTheme
-                              .caption
-                              ?.copyWith(fontSize: 10.0, letterSpacing: 0.05),
+
+                        SizedBox(
+                          width: 250,
+                          child: Text(
+                            '${vendorAddress}',
+                            style: Theme.of(context)
+                                .textTheme
+                                .caption
+                                ?.copyWith(fontSize: 10.0, letterSpacing: 0.05),
+                          ),
                         ),
+                        // Text(
+                        //   '${vendorAddress}',
+                        //   style: Theme.of(context)
+                        //       .textTheme
+                        //       .caption
+                        //       ?.copyWith(fontSize: 10.0, letterSpacing: 0.05),
+                        // ),
                       ],
                     ),
                   ],
