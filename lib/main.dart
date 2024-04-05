@@ -14,6 +14,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_phoenix/flutter_phoenix.dart';
 import 'package:flutter_ringtone_player/flutter_ringtone_player.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -46,10 +47,17 @@ class Home extends StatefulWidget {
 
 class _HomeState extends State<Home> {
   bool ? result;
+  bool _locationPermissionGranted = false;
+
+  String _locationStatus = 'Permission not granted';
+
 
   @override
   void initState() {
     // TODO: implement initState
+
+    _checkLocationPermission();
+
     getShared();
    Timer(Duration(seconds: 2), () {
      if(result != null && result!){
@@ -70,6 +78,47 @@ class _HomeState extends State<Home> {
     Phoenix(child: (result != null && result) ? GomarketHome() : Gomarket());
   }
 */
+
+
+  Future<void> _checkLocationPermission() async {
+    LocationPermission permission;
+    bool serviceEnabled;
+
+    serviceEnabled = await Geolocator.isLocationServiceEnabled();
+    if (!serviceEnabled) {
+      setState(() {
+        _locationStatus = 'Location services are disabled.';
+      });
+      return;
+    }
+
+    permission = await Geolocator.checkPermission();
+    if (permission == LocationPermission.denied) {
+      permission = await Geolocator.requestPermission();
+      if (permission == LocationPermission.denied) {
+        setState(() {
+          _locationStatus = 'Location permission denied.';
+        });
+        return;
+      }
+    }
+
+    if (permission == LocationPermission.deniedForever) {
+      setState(() {
+        _locationStatus = 'Location permission permanently denied.';
+      });
+      return;
+    }
+
+    if (permission == LocationPermission.whileInUse ||
+        permission == LocationPermission.always) {
+      setState(() {
+        _locationPermissionGranted = true;
+        _locationStatus = 'Location permission granted.';
+      });
+    }
+  }
+
 
   @override
   Widget build(BuildContext context) {
@@ -168,6 +217,8 @@ void iosPermission() async{
 }
 
 class Gomarket extends StatelessWidget {
+
+
   @override
   Widget build(BuildContext context) {
      Firebase.initializeApp();
