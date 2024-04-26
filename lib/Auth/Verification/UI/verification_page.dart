@@ -67,6 +67,7 @@ class _OtpVerifyState extends State<OtpVerify> {
   String contact = '';
   final FirebaseAuth _auth = FirebaseAuth.instance;
   Timer ? _timer;
+  bool isLoading = false;
 
   @override
   void initState() {
@@ -221,6 +222,20 @@ class _OtpVerifyState extends State<OtpVerify> {
               left: 20,
               right: 20.0,
               child: new GestureDetector(
+
+                // onTap: () {
+                //   if (!showDialogBox) {
+                //     setState(() {
+                //       showDialogBox = true;
+                //     });
+                //   }
+                //
+                //   if (isLoading)
+                //     CircularProgressIndicator();
+                //   hitService("123456", context);
+                //   // _signInWithOTP();
+                //   // verifyOtp();
+                // },
                 onTap: () {
                   if (!showDialogBox) {
                     setState(() {
@@ -232,10 +247,11 @@ class _OtpVerifyState extends State<OtpVerify> {
                     hitService("123456", context);
                   }else{
                     print("Second service hit");
-                    verifyOtp();
+                    // verifyOtp();
+                    hitService("123456", context);
 
                   }
-                  /*verifyOtp();*/
+                  // /*verifyOtp();*/
                 },
                 child: Container(
                   alignment: Alignment.center,
