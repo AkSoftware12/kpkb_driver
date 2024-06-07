@@ -411,6 +411,24 @@ class _AcceptedParcelBodyState extends State<AcceptedBodyParcel> {
                                   ],
                                 ),
                               ),
+                              FittedBox(
+                                fit: BoxFit.fill,
+                                child: Row(
+                                  children: <Widget>[
+                                    IconButton(
+                                      icon: Icon(
+                                        Icons.navigation,
+                                        color: kMainColor,
+                                        size: 18.0,
+                                      ),
+                                      onPressed: () {
+                                        _getDirection(
+                                            'https://www.google.com/maps/search/?api=1&query=${orderDeatisSub?.source_lat},${orderDeatisSub?.source_lng}');                                      },
+                                    ),
+                                  ],
+                                ),
+                              ),
+
                             ],
                           ),
                           SizedBox(
@@ -469,6 +487,24 @@ class _AcceptedParcelBodyState extends State<AcceptedBodyParcel> {
                                   ],
                                 ),
                               ),
+                              FittedBox(
+                                fit: BoxFit.fill,
+                                child: Row(
+                                  children: <Widget>[
+                                    IconButton(
+                                      icon: Icon(
+                                        Icons.navigation,
+                                        color: kMainColor,
+                                        size: 18.0,
+                                      ),
+                                      onPressed: () {
+                                        _getDirection(
+                                            'https://www.google.com/maps/search/?api=1&query=${orderDeatisSub?.destination_lat},${orderDeatisSub?.destination_lng}');                                      },
+                                    ),
+                                  ],
+                                ),
+                              ),
+
                             ],
                           )
                         ],

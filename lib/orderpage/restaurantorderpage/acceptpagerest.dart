@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:math';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:location/location.dart' as loc;
 import 'package:driver/Components/bottom_bar.dart';
@@ -361,30 +362,52 @@ class _AcceptedRestBodyState extends State<AcceptedBodyRest> {
                             color: kMainColor,
                           ),
                         ),
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: <Widget>[
-                            Text(
-                              '${userName}',
-                              style: orderMapAppBarTextStyle.copyWith(
-                                  fontSize: 10.0, letterSpacing: 0.05),
-                            ),
-                            SizedBox(
-                              height: 5.0,
-                            ),
-                            SizedBox(
-                              width: 230,
-                              child: Text(
-                                '${userAddress}',maxLines: 2,
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .caption
-                                    ?.copyWith(
-                                        fontSize: 10.0, letterSpacing: 0.05),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: <Widget>[
+                              Text(
+                                '${userName}',
+                                style: orderMapAppBarTextStyle.copyWith(
+                                    fontSize: 10.0, letterSpacing: 0.05),
                               ),
-                            ),
-                          ],
+                              SizedBox(
+                                height: 5.0,
+                              ),
+                              SizedBox(
+                                width: 230,
+                                child: Text(
+                                  '${userAddress}',maxLines: 2,
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .caption
+                                      ?.copyWith(
+                                          fontSize: 10.0, letterSpacing: 0.05),
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
+                        Spacer(),
+                        FittedBox(
+                          fit: BoxFit.fill,
+                          child: Row(
+                            children: <Widget>[
+                              IconButton(
+                                icon: Icon(
+                                  Icons.navigation,
+                                  color: kMainColor,
+                                  size: 18.0,
+                                ),
+                                onPressed: () {
+                                  _getDirection(
+                                      'https://www.google.com/maps/search/?api=1&query=${userlat},${userlng}');                                },
+                              ),
+                            ],
+                          ),
+                        ),
+
+
                       ],
                     ),
                     BottomBar(
