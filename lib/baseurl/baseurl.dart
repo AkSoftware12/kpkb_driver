@@ -15,8 +15,7 @@ var ordersfornextday = baseUrl + "ordersfornextday";
 var dboy_status = baseUrl + "dboy_status";
 var delivery_out = baseUrl + "delivery_out"; //cart_id
 var delivery_accepted = baseUrl + "delivery_accepted"; //cart_id,user_signature
-var delivery_completed =
-    baseUrl + "delivery_completed"; //cart_id,user_signature
+var delivery_completed = baseUrl + "delivery_completed"; //cart_id,user_signature
 var termcondition = baseUrl + "termcondition";
 var aboutus = baseUrl + "aboutus";
 var support = baseUrl + "support";
@@ -29,12 +28,10 @@ var delivery_accepted_by_dboy =
 var dboy_nextday_order =
     baseUrl + "dboy_nextday_order"; //cart_id,user_signature
 var dboy_today_order = baseUrl + "dboy_today_order"; //cart_id,user_signature
-var dboy_completed_order =
-    baseUrl + "dboy_completed_order"; //cart_id,user_signature
+var dboy_completed_order = baseUrl + "dboy_completed_order"; //cart_id,user_signature
 var resturant_delivery_out =
     baseUrl + "resturant_delivery_out"; //cart_id,user_signature
-var resturant_delivery_completed =
-    baseUrl + "resturant_delivery_completed"; //cart_id,user_signature
+var resturant_delivery_completed = baseUrl + "resturant_delivery_completed"; //cart_id,user_signature
 
 //pharmancy
 
