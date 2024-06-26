@@ -37,14 +37,14 @@ class _OrderInfoContainerParcelState extends State<OrderInfoContainerParcel> {
               color: Colors.white,
               child: ListTile(
                 title: Text(
-                  widget.orderDeatisSub.parcel_id,
+                  widget.orderDeatisSub.parcel_id.toString(),
                   style: Theme.of(context)
                       .textTheme
                       .headline4
                       ?.copyWith(fontWeight: FontWeight.w500, fontSize: 15.0),
                 ),
                 subtitle: Text(
-                  'Parcel Weight :- ${widget.orderDeatisSub.weight} KG \nDimession :- ${widget.orderDeatisSub.length} x ${widget.orderDeatisSub.width} x ${widget.orderDeatisSub.height}',
+                  'Parcel Weight :- ${widget.orderDeatisSub.weight.toString()} KG \nDimession :- ${widget.orderDeatisSub.length.toString()} x ${widget.orderDeatisSub.width.toString()} x ${widget.orderDeatisSub.height.toString()}',
                   style: Theme.of(context)
                       .textTheme
                       .caption

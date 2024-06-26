@@ -863,242 +863,276 @@ class _AccountPageState extends State<AccountPage>
           body: TabBarView(
             controller: tabController,
             children: [
-              Column(
-                children: [
-                  SizedBox(
-                    height: 10,
-                  ),
-                  (todayOrder != null)
-                      ? Visibility(
-                          visible: (todayOrder != null && todayOrder.length > 0)
-                              ? true
-                              : false,
-                          child: Column(
-                            children: [
-                              Text(
-                                'Grocery Orders',
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .headline6
-                                    ?.copyWith(
-                                        fontWeight: FontWeight.w500,
-                                        color: Color(0xff6a6c74),
-                                        fontSize: 16),
-                              ),
-                              SizedBox(
-                                height: 10,
-                              ),
-                              ListView.separated(
-                                primary: false,
-                                shrinkWrap: true,
-                                itemCount: todayOrder.length,
-                                itemBuilder: (context, index) {
-                                  return GestureDetector(
-                                    onTap: () {
-                                      print('${lat} - ${lng}');
-                                      if (todayOrder[index].order_status == "Pending" ||
-                                          todayOrder[index].order_status ==
-                                              "pending" ||
-                                          todayOrder[index].order_status ==
-                                              "Confirmed" ||
-                                          todayOrder[index].order_status ==
-                                              "Confirm") {
-                                        Navigator.pushNamed(
-                                            context, PageRoutes.newDeliveryPage,
-                                            arguments: {
-                                              "cart_id":
-                                                  todayOrder[index].cart_id,
-                                              "vendorName":
-                                                  todayOrder[index].vendor_name,
-                                              "vendorAddress": todayOrder[index]
-                                                  .vendor_address,
-                                              "vendorlat":
-                                                  todayOrder[index].vendor_lat,
-                                              "vendorlng":
-                                                  todayOrder[index].vendor_lng,
-                                              "vendor_phone": todayOrder[index]
-                                                  .vendor_phone,
-                                              "dlat": lat,
-                                              "dlng": lng,
-                                              "userlat":
-                                                  todayOrder[index].user_lat,
-                                              "userlng":
-                                                  todayOrder[index].user_lng,
-                                              "userName":
-                                                  todayOrder[index].user_name,
-                                              "userAddress": todayOrder[index]
-                                                  .user_address,
-                                              "userphone":
-                                                  todayOrder[index].user_phone,
-                                              "itemDetails": todayOrder[index]
-                                                  .order_details,
-                                              "remprice": todayOrder[index]
-                                                  .remaining_price,
-                                              "paymentstatus": todayOrder[index]
-                                                  .payment_status,
-                                              "paymentMethod": todayOrder[index]
-                                                  .payment_method,
-                                              "order_id":
-                                                  todayOrder[index].order_id,
-                                              "ui_type": "1"
-                                            }).then((value) {
-                                          getAllApi();
-                                          getAllApi2();
-                                        });
-                                      } else if (todayOrder[index]
-                                              .order_status ==
-                                          "Delivery Accepted") {
-                                        Navigator.pushNamed(
-                                            context, PageRoutes.acceptedPage,
-                                            arguments: {
-                                              "cart_id":
-                                                  todayOrder[index].cart_id,
-                                              "vendorName":
-                                                  todayOrder[index].vendor_name,
-                                              "vendorAddress": todayOrder[index]
-                                                  .vendor_address,
-                                              "vendorlat":
-                                                  todayOrder[index].vendor_lat,
-                                              "vendorlng":
-                                                  todayOrder[index].vendor_lng,
-                                              "vendor_phone": todayOrder[index]
-                                                  .vendor_phone,
-                                              "dlat": lat,
-                                              "dlng": lng,
-                                              "userlat":
-                                                  todayOrder[index].user_lat,
-                                              "userlng":
-                                                  todayOrder[index].user_lng,
-                                              "userName":
-                                                  todayOrder[index].user_name,
-                                              "userAddress": todayOrder[index]
-                                                  .user_address,
-                                              "userphone":
-                                                  todayOrder[index].user_phone,
-                                              "itemDetails": todayOrder[index]
-                                                  .order_details,
-                                              "remprice": todayOrder[index]
-                                                  .remaining_price,
-                                              "paymentstatus": todayOrder[index]
-                                                  .payment_status,
-                                              "paymentMethod": todayOrder[index]
-                                                  .payment_method,
-                                              "order_id":
-                                                  todayOrder[index].order_id,
-                                              "ui_type": "1"
-                                            }).then((value) {
-                                          getAllApi();
-                                          getAllApi2();
-                                        });
-                                      } else if (todayOrder[index]
-                                              .order_status ==
-                                          "Out For Delivery") {
-                                        Navigator.pushNamed(
-                                            context, PageRoutes.onWayPage,
-                                            arguments: {
-                                              "cart_id":
-                                                  todayOrder[index].cart_id,
-                                              "vendorName":
-                                                  todayOrder[index].vendor_name,
-                                              "vendorAddress": todayOrder[index]
-                                                  .vendor_address,
-                                              "vendorlat":
-                                                  todayOrder[index].vendor_lat,
-                                              "vendorlng":
-                                                  todayOrder[index].vendor_lng,
-                                              "vendor_phone": todayOrder[index]
-                                                  .vendor_phone,
-                                              "dlat": lat,
-                                              "dlng": lng,
-                                              "userlat":
-                                                  todayOrder[index].user_lat,
-                                              "userlng":
-                                                  todayOrder[index].user_lng,
-                                              "userName":
-                                                  todayOrder[index].user_name,
-                                              "userAddress": todayOrder[index]
-                                                  .user_address,
-                                              "userphone":
-                                                  todayOrder[index].user_phone,
-                                              "itemDetails": todayOrder[index]
-                                                  .order_details,
-                                              "remprice": todayOrder[index]
-                                                  .remaining_price,
-                                              "paymentstatus": todayOrder[index]
-                                                  .payment_status,
-                                              "paymentMethod": todayOrder[index]
-                                                  .payment_method,
-                                              "order_id":
-                                                  todayOrder[index].order_id,
-                                              "ui_type": "1"
-                                            }).then((value) {
-                                          getAllApi();
-                                          getAllApi2();
-                                        });
-                                      }
-                                    },
-                                    behavior: HitTestBehavior.opaque,
-                                    child: Card(
-                                      elevation: 5,
-                                      color: kWhiteColor,
-                                      margin:
-                                          EdgeInsets.symmetric(horizontal: 10),
-                                      child: Container(
-                                        // margin: EdgeInsets.symmetric(horizontal: 10),
-                                        padding:
-                                            EdgeInsets.symmetric(vertical: 5),
+              SingleChildScrollView(
+                child: Column(
+                  children: [
+                    SizedBox(
+                      height: 10,
+                    ),
+                    (todayOrder != null)
+                        ? Visibility(
+                            visible: (todayOrder != null && todayOrder.length > 0)
+                                ? true
+                                : false,
+                            child: Column(
+                              children: [
+                                Text(
+                                  'Grocery Orders',
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .headline6
+                                      ?.copyWith(
+                                          fontWeight: FontWeight.w500,
+                                          color: Color(0xff6a6c74),
+                                          fontSize: 16),
+                                ),
+                                SizedBox(
+                                  height: 10,
+                                ),
+                                ListView.separated(
+                                  primary: false,
+                                  shrinkWrap: true,
+                                  itemCount: todayOrder.length,
+                                  itemBuilder: (context, index) {
+                                    return GestureDetector(
+                                      onTap: () {
+                                        print('${lat} - ${lng}');
+                                        if (todayOrder[index].order_status == "Pending" ||
+                                            todayOrder[index].order_status ==
+                                                "pending" ||
+                                            todayOrder[index].order_status ==
+                                                "Confirmed" ||
+                                            todayOrder[index].order_status ==
+                                                "Confirm") {
+                                          Navigator.pushNamed(
+                                              context, PageRoutes.newDeliveryPage,
+                                              arguments: {
+                                                "cart_id":
+                                                    todayOrder[index].cart_id,
+                                                "vendorName":
+                                                    todayOrder[index].vendor_name,
+                                                "vendorAddress": todayOrder[index]
+                                                    .vendor_address,
+                                                "vendorlat":
+                                                    todayOrder[index].vendor_lat,
+                                                "vendorlng":
+                                                    todayOrder[index].vendor_lng,
+                                                "vendor_phone": todayOrder[index]
+                                                    .vendor_phone,
+                                                "dlat": lat,
+                                                "dlng": lng,
+                                                "userlat":
+                                                    todayOrder[index].user_lat,
+                                                "userlng":
+                                                    todayOrder[index].user_lng,
+                                                "userName":
+                                                    todayOrder[index].user_name,
+                                                "userAddress": todayOrder[index]
+                                                    .user_address,
+                                                "userphone":
+                                                    todayOrder[index].user_phone,
+                                                "itemDetails": todayOrder[index]
+                                                    .order_details,
+                                                "remprice": todayOrder[index]
+                                                    .remaining_price,
+                                                "paymentstatus": todayOrder[index]
+                                                    .payment_status,
+                                                "paymentMethod": todayOrder[index]
+                                                    .payment_method,
+                                                "order_id":
+                                                    todayOrder[index].order_id,
+                                                "ui_type": "1"
+                                              }).then((value) {
+                                            getAllApi();
+                                            getAllApi2();
+                                          });
+                                        } else if (todayOrder[index]
+                                                .order_status ==
+                                            "Delivery Accepted") {
+                                          Navigator.pushNamed(
+                                              context, PageRoutes.acceptedPage,
+                                              arguments: {
+                                                "cart_id":
+                                                    todayOrder[index].cart_id,
+                                                "vendorName":
+                                                    todayOrder[index].vendor_name,
+                                                "vendorAddress": todayOrder[index]
+                                                    .vendor_address,
+                                                "vendorlat":
+                                                    todayOrder[index].vendor_lat,
+                                                "vendorlng":
+                                                    todayOrder[index].vendor_lng,
+                                                "vendor_phone": todayOrder[index]
+                                                    .vendor_phone,
+                                                "dlat": lat,
+                                                "dlng": lng,
+                                                "userlat":
+                                                    todayOrder[index].user_lat,
+                                                "userlng":
+                                                    todayOrder[index].user_lng,
+                                                "userName":
+                                                    todayOrder[index].user_name,
+                                                "userAddress": todayOrder[index]
+                                                    .user_address,
+                                                "userphone":
+                                                    todayOrder[index].user_phone,
+                                                "itemDetails": todayOrder[index]
+                                                    .order_details,
+                                                "remprice": todayOrder[index]
+                                                    .remaining_price,
+                                                "paymentstatus": todayOrder[index]
+                                                    .payment_status,
+                                                "paymentMethod": todayOrder[index]
+                                                    .payment_method,
+                                                "order_id":
+                                                    todayOrder[index].order_id,
+                                                "ui_type": "1"
+                                              }).then((value) {
+                                            getAllApi();
+                                            getAllApi2();
+                                          });
+                                        } else if (todayOrder[index]
+                                                .order_status ==
+                                            "Out For Delivery") {
+                                          Navigator.pushNamed(
+                                              context, PageRoutes.onWayPage,
+                                              arguments: {
+                                                "cart_id":
+                                                    todayOrder[index].cart_id,
+                                                "vendorName":
+                                                    todayOrder[index].vendor_name,
+                                                "vendorAddress": todayOrder[index]
+                                                    .vendor_address,
+                                                "vendorlat":
+                                                    todayOrder[index].vendor_lat,
+                                                "vendorlng":
+                                                    todayOrder[index].vendor_lng,
+                                                "vendor_phone": todayOrder[index]
+                                                    .vendor_phone,
+                                                "dlat": lat,
+                                                "dlng": lng,
+                                                "userlat":
+                                                    todayOrder[index].user_lat,
+                                                "userlng":
+                                                    todayOrder[index].user_lng,
+                                                "userName":
+                                                    todayOrder[index].user_name,
+                                                "userAddress": todayOrder[index]
+                                                    .user_address,
+                                                "userphone":
+                                                    todayOrder[index].user_phone,
+                                                "itemDetails": todayOrder[index]
+                                                    .order_details,
+                                                "remprice": todayOrder[index]
+                                                    .remaining_price,
+                                                "paymentstatus": todayOrder[index]
+                                                    .payment_status,
+                                                "paymentMethod": todayOrder[index]
+                                                    .payment_method,
+                                                "order_id":
+                                                    todayOrder[index].order_id,
+                                                "ui_type": "1"
+                                              }).then((value) {
+                                            getAllApi();
+                                            getAllApi2();
+                                          });
+                                        }
+                                      },
+                                      behavior: HitTestBehavior.opaque,
+                                      child: Card(
+                                        elevation: 5,
                                         color: kWhiteColor,
-                                        child: Column(
-                                          children: [
-                                            Row(
-                                              children: <Widget>[
-                                                Padding(
-                                                  padding:
-                                                      const EdgeInsets.only(
-                                                          left: 16.3),
-                                                  child: Image.asset(
-                                                    'images/vegetables_fruitsact.png',
-                                                    height: 42.3,
-                                                    width: 33.7,
-                                                  ),
-                                                ),
-                                                Expanded(
-                                                  child: ListTile(
-                                                    title: Text(
-                                                      '${todayOrder[index].user_name}',
-                                                      style:
-                                                          orderMapAppBarTextStyle
-                                                              .copyWith(
-                                                                  letterSpacing:
-                                                                      0.07),
+                                        margin:
+                                            EdgeInsets.symmetric(horizontal: 10),
+                                        child: Container(
+                                          // margin: EdgeInsets.symmetric(horizontal: 10),
+                                          padding:
+                                              EdgeInsets.symmetric(vertical: 5),
+                                          color: kWhiteColor,
+                                          child: Column(
+                                            children: [
+                                              Row(
+                                                children: <Widget>[
+                                                  Padding(
+                                                    padding:
+                                                        const EdgeInsets.only(
+                                                            left: 16.3),
+                                                    child: Image.asset(
+                                                      'images/vegetables_fruitsact.png',
+                                                      height: 42.3,
+                                                      width: 33.7,
                                                     ),
-                                                    // subtitle: Text(
-                                                    //   '${todayOrder[index].delivery_date} | ${todayOrder[index].time_slot}',
-                                                    //   style: Theme.of(
-                                                    //           context)
-                                                    //       .textTheme
-                                                    //       .headline6
-                                                    //       ?.copyWith(
-                                                    //           fontSize:
-                                                    //               11.7,
-                                                    //           letterSpacing:
-                                                    //               0.06,
-                                                    //           color: Color(
-                                                    //               0xffc1c1c1)),
-                                                    // ),
-                                                    subtitle:
-                                                        Text.rich(TextSpan(
-                                                      text:
-                                                          'Order Id - #${todayOrder[index].cart_id} \n',
-                                                      style:
-                                                          orderMapAppBarTextStyle
-                                                              .copyWith(
-                                                                  letterSpacing:
-                                                                      0.07),
-                                                      children: <TextSpan>[
-                                                        TextSpan(
-                                                            text:
-                                                                '${todayOrder[index].delivery_date} | ${todayOrder[index].time_slot}',
+                                                  ),
+                                                  Expanded(
+                                                    child: ListTile(
+                                                      title: Text(
+                                                        '${todayOrder[index].user_name}',
+                                                        style:
+                                                            orderMapAppBarTextStyle
+                                                                .copyWith(
+                                                                    letterSpacing:
+                                                                        0.07),
+                                                      ),
+                                                      // subtitle: Text(
+                                                      //   '${todayOrder[index].delivery_date} | ${todayOrder[index].time_slot}',
+                                                      //   style: Theme.of(
+                                                      //           context)
+                                                      //       .textTheme
+                                                      //       .headline6
+                                                      //       ?.copyWith(
+                                                      //           fontSize:
+                                                      //               11.7,
+                                                      //           letterSpacing:
+                                                      //               0.06,
+                                                      //           color: Color(
+                                                      //               0xffc1c1c1)),
+                                                      // ),
+                                                      subtitle:
+                                                          Text.rich(TextSpan(
+                                                        text:
+                                                            'Order Id - #${todayOrder[index].cart_id} \n',
+                                                        style:
+                                                            orderMapAppBarTextStyle
+                                                                .copyWith(
+                                                                    letterSpacing:
+                                                                        0.07),
+                                                        children: <TextSpan>[
+                                                          TextSpan(
+                                                              text:
+                                                                  '${todayOrder[index].delivery_date} | ${todayOrder[index].time_slot}',
+                                                              style: Theme.of(
+                                                                      context)
+                                                                  .textTheme
+                                                                  .headline6
+                                                                  ?.copyWith(
+                                                                      fontSize:
+                                                                          11.7,
+                                                                      letterSpacing:
+                                                                          0.06,
+                                                                      color: Color(
+                                                                          0xffc1c1c1)),
+                                                              recognizer:
+                                                                  TapGestureRecognizer()
+                                                                    ..onTap =
+                                                                        () {}),
+                                                        ],
+                                                      )),
+
+                                                      trailing: Column(
+                                                        mainAxisAlignment:
+                                                            MainAxisAlignment
+                                                                .center,
+                                                        children: <Widget>[
+                                                          Text(
+                                                            '${todayOrder[index].order_status}',
+                                                            style: orderMapAppBarTextStyle
+                                                                .copyWith(
+                                                                    color:
+                                                                        kMainColor),
+                                                          ),
+                                                          SizedBox(height: 7.0),
+                                                          Text(
+                                                            '${todayOrder[index].total_items} items | $currency ${todayOrder[index].remaining_price}',
                                                             style: Theme.of(
                                                                     context)
                                                                 .textTheme
@@ -1110,561 +1144,561 @@ class _AccountPageState extends State<AccountPage>
                                                                         0.06,
                                                                     color: Color(
                                                                         0xffc1c1c1)),
-                                                            recognizer:
-                                                                TapGestureRecognizer()
-                                                                  ..onTap =
-                                                                      () {}),
-                                                      ],
-                                                    )),
-
-                                                    trailing: Column(
-                                                      mainAxisAlignment:
-                                                          MainAxisAlignment
-                                                              .center,
-                                                      children: <Widget>[
-                                                        Text(
-                                                          '${todayOrder[index].order_status}',
-                                                          style: orderMapAppBarTextStyle
-                                                              .copyWith(
-                                                                  color:
-                                                                      kMainColor),
-                                                        ),
-                                                        SizedBox(height: 7.0),
-                                                        Text(
-                                                          '${todayOrder[index].total_items} items | $currency ${todayOrder[index].remaining_price}',
-                                                          style: Theme.of(
-                                                                  context)
-                                                              .textTheme
-                                                              .headline6
-                                                              ?.copyWith(
-                                                                  fontSize:
-                                                                      11.7,
-                                                                  letterSpacing:
-                                                                      0.06,
-                                                                  color: Color(
-                                                                      0xffc1c1c1)),
-                                                        )
-                                                      ],
-                                                    ),
-                                                  ),
-                                                )
-                                              ],
-                                            ),
-                                            Visibility(
-                                                visible: (todayOrder[index]
-                                                            .order_status ==
-                                                        'Out for delivery')
-                                                    ? true
-                                                    : false,
-                                                child: Column(
-                                                  crossAxisAlignment:
-                                                      CrossAxisAlignment.start,
-                                                  children: [
-                                                    Container(
-                                                      width:
-                                                          MediaQuery.of(context)
-                                                              .size
-                                                              .width,
-                                                      alignment:
-                                                          Alignment.centerLeft,
-                                                      padding: EdgeInsets.only(
-                                                          left: 20),
-                                                      color:
-                                                          kCardBackgroundColor,
-                                                      child: Column(
-                                                        crossAxisAlignment:
-                                                            CrossAxisAlignment
-                                                                .start,
-                                                        children: [
-                                                          SizedBox(
-                                                            height: 5,
-                                                          ),
-                                                          Text(
-                                                            'Delivery Contact',
-                                                            style: TextStyle(
-                                                                fontSize: 14),
-                                                          ),
-                                                          SizedBox(
-                                                            height: 5,
-                                                          ),
+                                                          )
                                                         ],
                                                       ),
                                                     ),
-                                                    Row(
-                                                      mainAxisAlignment:
-                                                          MainAxisAlignment
-                                                              .spaceBetween,
-                                                      children: [
-                                                        Column(
+                                                  )
+                                                ],
+                                              ),
+                                              Visibility(
+                                                  visible: (todayOrder[index]
+                                                              .order_status ==
+                                                          'Out for delivery')
+                                                      ? true
+                                                      : false,
+                                                  child: Column(
+                                                    crossAxisAlignment:
+                                                        CrossAxisAlignment.start,
+                                                    children: [
+                                                      Container(
+                                                        width:
+                                                            MediaQuery.of(context)
+                                                                .size
+                                                                .width,
+                                                        alignment:
+                                                            Alignment.centerLeft,
+                                                        padding: EdgeInsets.only(
+                                                            left: 20),
+                                                        color:
+                                                            kCardBackgroundColor,
+                                                        child: Column(
                                                           crossAxisAlignment:
                                                               CrossAxisAlignment
                                                                   .start,
                                                           children: [
-                                                            Row(
-                                                              children: <Widget>[
-                                                                Padding(
-                                                                  padding: EdgeInsets.only(
-                                                                      left:
-                                                                          36.0,
-                                                                      bottom:
-                                                                          6.0,
-                                                                      top: 12.0,
-                                                                      right:
-                                                                          12.0),
-                                                                  child:
-                                                                      ImageIcon(
-                                                                    AssetImage(
-                                                                        'images/icons/ic_name.png'),
-                                                                    size: 13.3,
-                                                                    color:
-                                                                        kMainColor,
-                                                                  ),
-                                                                ),
-                                                                Text(
-                                                                  '${todayOrder[index].user_name}',
-                                                                  style: Theme.of(
-                                                                          context)
-                                                                      .textTheme
-                                                                      .caption
-                                                                      ?.copyWith(
-                                                                          fontSize:
-                                                                              13.0,
-                                                                          letterSpacing:
-                                                                              0.05),
-                                                                ),
-                                                              ],
+                                                            SizedBox(
+                                                              height: 5,
                                                             ),
-                                                            Row(
-                                                              children: <Widget>[
-                                                                Padding(
-                                                                  padding: EdgeInsets.only(
-                                                                      left:
-                                                                          36.0,
-                                                                      bottom:
-                                                                          12.0,
-                                                                      top: 12.0,
-                                                                      right:
-                                                                          12.0),
-                                                                  child:
-                                                                      ImageIcon(
-                                                                    AssetImage(
-                                                                        'images/icons/ic_phone.png'),
-                                                                    size: 13.3,
-                                                                    color:
-                                                                        kMainColor,
-                                                                  ),
-                                                                ),
-                                                                Text(
-                                                                  '${todayOrder[index].user_phone}',
-                                                                  style: Theme.of(
-                                                                          context)
-                                                                      .textTheme
-                                                                      .caption
-                                                                      ?.copyWith(
-                                                                          fontSize:
-                                                                              13.0,
-                                                                          letterSpacing:
-                                                                              0.05),
-                                                                ),
-                                                              ],
+                                                            Text(
+                                                              'Delivery Contact',
+                                                              style: TextStyle(
+                                                                  fontSize: 14),
+                                                            ),
+                                                            SizedBox(
+                                                              height: 5,
                                                             ),
                                                           ],
                                                         ),
-                                                        Padding(
-                                                          padding:
-                                                              EdgeInsets.only(
-                                                                  right: 10),
-                                                          child:
-                                                              GestureDetector(
-                                                            onTap: () {
-                                                              _launchURL(
-                                                                  "tel://${todayOrder[index].user_phone}");
-                                                            },
-                                                            behavior:
-                                                                HitTestBehavior
-                                                                    .opaque,
-                                                            child: Card(
-                                                              elevation: 8,
-                                                              clipBehavior:
-                                                                  Clip.hardEdge,
-                                                              shape: RoundedRectangleBorder(
-                                                                  borderRadius:
-                                                                      BorderRadius
-                                                                          .circular(
-                                                                              50)),
-                                                              child:
-                                                                  CircleAvatar(
-                                                                backgroundColor:
-                                                                    kMainTextColor
-                                                                        .withOpacity(
-                                                                            0.2),
-                                                                child: Icon(
-                                                                  Icons.call,
-                                                                  color: kGreen,
+                                                      ),
+                                                      Row(
+                                                        mainAxisAlignment:
+                                                            MainAxisAlignment
+                                                                .spaceBetween,
+                                                        children: [
+                                                          Column(
+                                                            crossAxisAlignment:
+                                                                CrossAxisAlignment
+                                                                    .start,
+                                                            children: [
+                                                              Row(
+                                                                children: <Widget>[
+                                                                  Padding(
+                                                                    padding: EdgeInsets.only(
+                                                                        left:
+                                                                            36.0,
+                                                                        bottom:
+                                                                            6.0,
+                                                                        top: 12.0,
+                                                                        right:
+                                                                            12.0),
+                                                                    child:
+                                                                        ImageIcon(
+                                                                      AssetImage(
+                                                                          'images/icons/ic_name.png'),
+                                                                      size: 13.3,
+                                                                      color:
+                                                                          kMainColor,
+                                                                    ),
+                                                                  ),
+                                                                  Text(
+                                                                    '${todayOrder[index].user_name}',
+                                                                    style: Theme.of(
+                                                                            context)
+                                                                        .textTheme
+                                                                        .caption
+                                                                        ?.copyWith(
+                                                                            fontSize:
+                                                                                13.0,
+                                                                            letterSpacing:
+                                                                                0.05),
+                                                                  ),
+                                                                ],
+                                                              ),
+                                                              Row(
+                                                                children: <Widget>[
+                                                                  Padding(
+                                                                    padding: EdgeInsets.only(
+                                                                        left:
+                                                                            36.0,
+                                                                        bottom:
+                                                                            12.0,
+                                                                        top: 12.0,
+                                                                        right:
+                                                                            12.0),
+                                                                    child:
+                                                                        ImageIcon(
+                                                                      AssetImage(
+                                                                          'images/icons/ic_phone.png'),
+                                                                      size: 13.3,
+                                                                      color:
+                                                                          kMainColor,
+                                                                    ),
+                                                                  ),
+                                                                  Text(
+                                                                    '${todayOrder[index].user_phone}',
+                                                                    style: Theme.of(
+                                                                            context)
+                                                                        .textTheme
+                                                                        .caption
+                                                                        ?.copyWith(
+                                                                            fontSize:
+                                                                                13.0,
+                                                                            letterSpacing:
+                                                                                0.05),
+                                                                  ),
+                                                                ],
+                                                              ),
+                                                            ],
+                                                          ),
+                                                          Padding(
+                                                            padding:
+                                                                EdgeInsets.only(
+                                                                    right: 10),
+                                                            child:
+                                                                GestureDetector(
+                                                              onTap: () {
+                                                                _launchURL(
+                                                                    "tel://${todayOrder[index].user_phone}");
+                                                              },
+                                                              behavior:
+                                                                  HitTestBehavior
+                                                                      .opaque,
+                                                              child: Card(
+                                                                elevation: 8,
+                                                                clipBehavior:
+                                                                    Clip.hardEdge,
+                                                                shape: RoundedRectangleBorder(
+                                                                    borderRadius:
+                                                                        BorderRadius
+                                                                            .circular(
+                                                                                50)),
+                                                                child:
+                                                                    CircleAvatar(
+                                                                  backgroundColor:
+                                                                      kMainTextColor
+                                                                          .withOpacity(
+                                                                              0.2),
+                                                                  child: Icon(
+                                                                    Icons.call,
+                                                                    color: kGreen,
+                                                                  ),
                                                                 ),
                                                               ),
                                                             ),
-                                                          ),
-                                                        )
-                                                      ],
-                                                    )
-                                                  ],
-                                                )),
-                                            Visibility(
-                                                visible: (todayOrder[index]
-                                                                .order_status ==
-                                                            'Out for delivery' ||
-                                                        todayOrder[index]
-                                                                .order_status ==
-                                                            'Out For Delivery')
-                                                    ? true
-                                                    : false,
-                                                // visible:true,
-                                                child: Column(
-                                                  children: [
-                                                    SizedBox(
-                                                      height: 5,
-                                                    ),
-                                                    Row(
-                                                      mainAxisAlignment:
-                                                          MainAxisAlignment
-                                                              .center,
-                                                      children: [
-                                                        Padding(
-                                                          padding: EdgeInsets
-                                                              .symmetric(
-                                                                  horizontal:
-                                                                      20,
-                                                                  vertical: 15),
-                                                          child: ElevatedButton(
-                                                            onPressed: () {
-                                                              if (orders
-                                                                  .isEmpty) {
-                                                                getorders(todayOrder[
-                                                                        index]
-                                                                    .order_id);
-                                                              }
-                                                              sleep(Duration(
-                                                                  seconds: 2));
-                                                              Navigator.pushNamed(
-                                                                  context,
-                                                                  PageRoutes
-                                                                      .itemDetails,
-                                                                  arguments: {
-                                                                    "cart_id":
-                                                                        '${todayOrder[index].cart_id}',
-                                                                    "itemDetails":
-                                                                        orders,
-                                                                    "currency":
-                                                                        currency
-                                                                  });
-                                                            },
-                                                            child: Text(
-                                                              'Item Detail\'s',
-                                                              textAlign:
-                                                                  TextAlign
-                                                                      .center,
-                                                              style: TextStyle(
-                                                                  fontSize: 13,
-                                                                  color:
-                                                                      kWhiteColor,
-                                                                  fontWeight:
-                                                                      FontWeight
-                                                                          .w600),
+                                                          )
+                                                        ],
+                                                      )
+                                                    ],
+                                                  )),
+                                              Visibility(
+                                                  visible: (todayOrder[index]
+                                                                  .order_status ==
+                                                              'Out for delivery' ||
+                                                          todayOrder[index]
+                                                                  .order_status ==
+                                                              'Out For Delivery')
+                                                      ? true
+                                                      : false,
+                                                  // visible:true,
+                                                  child: Column(
+                                                    children: [
+                                                      SizedBox(
+                                                        height: 5,
+                                                      ),
+                                                      Row(
+                                                        mainAxisAlignment:
+                                                            MainAxisAlignment
+                                                                .center,
+                                                        children: [
+                                                          Padding(
+                                                            padding: EdgeInsets
+                                                                .symmetric(
+                                                                    horizontal:
+                                                                        20,
+                                                                    vertical: 15),
+                                                            child: ElevatedButton(
+                                                              onPressed: () {
+                                                                if (orders
+                                                                    .isEmpty) {
+                                                                  getorders(todayOrder[
+                                                                          index]
+                                                                      .order_id);
+                                                                }
+                                                                sleep(Duration(
+                                                                    seconds: 2));
+                                                                Navigator.pushNamed(
+                                                                    context,
+                                                                    PageRoutes
+                                                                        .itemDetails,
+                                                                    arguments: {
+                                                                      "cart_id":
+                                                                          '${todayOrder[index].cart_id}',
+                                                                      "itemDetails":
+                                                                          orders,
+                                                                      "currency":
+                                                                          currency
+                                                                    });
+                                                              },
+                                                              child: Text(
+                                                                'Item Detail\'s',
+                                                                textAlign:
+                                                                    TextAlign
+                                                                        .center,
+                                                                style: TextStyle(
+                                                                    fontSize: 13,
+                                                                    color:
+                                                                        kWhiteColor,
+                                                                    fontWeight:
+                                                                        FontWeight
+                                                                            .w600),
+                                                              ),
                                                             ),
                                                           ),
-                                                        ),
-                                                        SizedBox(
-                                                          width: 1,
-                                                        ),
-                                                        Padding(
-                                                          padding: EdgeInsets
-                                                              .symmetric(
-                                                                  horizontal:
-                                                                      20,
-                                                                  vertical: 15),
-                                                          child: ElevatedButton(
-                                                            onPressed: () {
-                                                              _getDirection(
-                                                                  'https://www.google.com/maps/search/?api=1&query=${todayOrder[index].user_lat},${todayOrder[index].user_lng}');
-                                                            },
-                                                            child: Text(
-                                                              'Get Direction',
-                                                              textAlign:
-                                                                  TextAlign
-                                                                      .center,
-                                                              style: TextStyle(
-                                                                  fontSize: 13,
-                                                                  color:
-                                                                      kWhiteColor,
-                                                                  fontWeight:
-                                                                      FontWeight
-                                                                          .w600),
-                                                            ),
+                                                          SizedBox(
+                                                            width: 1,
                                                           ),
-                                                        )
-                                                      ],
-                                                    ),
-                                                    SizedBox(
-                                                      height: 5,
-                                                    ),
-                                                  ],
-                                                ))
-                                          ],
+                                                          Padding(
+                                                            padding: EdgeInsets
+                                                                .symmetric(
+                                                                    horizontal:
+                                                                        20,
+                                                                    vertical: 15),
+                                                            child: ElevatedButton(
+                                                              onPressed: () {
+                                                                _getDirection(
+                                                                    'https://www.google.com/maps/search/?api=1&query=${todayOrder[index].user_lat},${todayOrder[index].user_lng}');
+                                                              },
+                                                              child: Text(
+                                                                'Get Direction',
+                                                                textAlign:
+                                                                    TextAlign
+                                                                        .center,
+                                                                style: TextStyle(
+                                                                    fontSize: 13,
+                                                                    color:
+                                                                        kWhiteColor,
+                                                                    fontWeight:
+                                                                        FontWeight
+                                                                            .w600),
+                                                              ),
+                                                            ),
+                                                          )
+                                                        ],
+                                                      ),
+                                                      SizedBox(
+                                                        height: 5,
+                                                      ),
+                                                    ],
+                                                  ))
+                                            ],
+                                          ),
                                         ),
                                       ),
-                                    ),
-                                  );
-                                },
-                                separatorBuilder: (context, index) {
-                                  return Divider(
-                                    height: 8,
-                                    color: Colors.transparent,
-                                  );
-                                },
-                              ),
-                              SizedBox(
-                                height: 10,
-                              ),
-                            ],
-                          ),
-                        )
-                      : Container(),
-                  (restOrder != null)
-                      ? Visibility(
-                          visible: (restOrder != null && restOrder.length > 0)
-                              ? true
-                              : false,
-                          child: Column(
-                            children: [
-                              Text(
-                                'Restaurant Orders',
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .headline6
-                                    ?.copyWith(
-                                        fontWeight: FontWeight.w500,
-                                        color: Color(0xff6a6c74),
-                                        fontSize: 16),
-                              ),
-                              SizedBox(
-                                height: 10,
-                              ),
-                              ListView.separated(
-                                primary: false,
-                                shrinkWrap: true,
-                                itemCount: restOrder.length,
-                                itemBuilder: (context, index) {
-                                  return GestureDetector(
-                                    onTap: () {
-                                      print('${lat} - ${lng}');
-                                      if (restOrder[index].order_status == "Pending" ||
-                                          restOrder[index].order_status ==
-                                              "pending" ||
-                                          restOrder[index].order_status ==
-                                              "Confirmed" ||
-                                          restOrder[index].order_status ==
-                                              "Confirm") {
-                                        Navigator.pushNamed(
-                                            context, PageRoutes.newdeliveryrest,
-                                            arguments: {
-                                              "cart_id":
-                                                  restOrder[index].cart_id,
-                                              "vendorName":
-                                                  restOrder[index].vendor_name,
-                                              "vendorAddress": restOrder[index]
-                                                  .vendor_address,
-                                              "vendorlat":
-                                                  restOrder[index].vendor_lat,
-                                              "vendorlng":
-                                                  restOrder[index].vendor_lng,
-                                              "vendor_phone":
-                                                  restOrder[index].vendor_phone,
-                                              "dlat": lat,
-                                              "dlng": lng,
-                                              "userlat":
-                                                  restOrder[index].user_lat,
-                                              "userlng":
-                                                  restOrder[index].user_lng,
-                                              "userName":
-                                                  restOrder[index].user_name,
-                                              "userAddress":
-                                                  restOrder[index].user_address,
-                                              "userphone":
-                                                  restOrder[index].user_phone,
-                                              "itemDetails": restOrder[index]
-                                                  .order_details,
-                                              "remprice": restOrder[index]
-                                                  .remaining_price,
-                                              "paymentstatus": restOrder[index]
-                                                  .payment_status,
-                                              "paymentMethod": restOrder[index]
-                                                  .payment_method,
-                                              "user_id":
-                                                  restOrder[index].cart_id,
-                                              "ui_type": "2",
-                                              "addons": restOrder[index].addons
-                                            }).then((value) {
-                                          getAllApi();
-                                          getAllApi2();
-                                        });
-                                      } else if (restOrder[index]
-                                              .order_status ==
-                                          "Delivery Accepted") {
-                                        Navigator.pushNamed(
-                                            context, PageRoutes.restacceptpage,
-                                            arguments: {
-                                              "cart_id":
-                                                  restOrder[index].cart_id,
-                                              "vendorName":
-                                                  restOrder[index].vendor_name,
-                                              "vendorAddress": restOrder[index]
-                                                  .vendor_address,
-                                              "vendorlat":
-                                                  restOrder[index].vendor_lat,
-                                              "vendorlng":
-                                                  restOrder[index].vendor_lng,
-                                              "vendor_phone":
-                                                  restOrder[index].vendor_phone,
-                                              "dlat": lat,
-                                              "dlng": lng,
-                                              "userlat":
-                                                  restOrder[index].user_lat,
-                                              "userlng":
-                                                  restOrder[index].user_lng,
-                                              "userName":
-                                                  restOrder[index].user_name,
-                                              "userAddress":
-                                                  restOrder[index].user_address,
-                                              "userphone":
-                                                  restOrder[index].user_phone,
-                                              "itemDetails": restOrder[index]
-                                                  .order_details,
-                                              "remprice": restOrder[index]
-                                                  .remaining_price,
-                                              "paymentstatus": restOrder[index]
-                                                  .payment_status,
-                                              "paymentMethod": restOrder[index]
-                                                  .payment_method,
-                                              "user_id":
-                                                  restOrder[index].cart_id,
-                                              "ui_type": "2",
-                                              "addons": restOrder[index].addons
-                                            }).then((value) {
-                                          /*  getAllApi();
-                                                    getAllApi2();*/
-                                        });
-                                      } else if (restOrder[index]
-                                              .order_status ==
-                                          "Out For Delivery") {
-                                        Navigator.pushNamed(
-                                            context, PageRoutes.restonway,
-                                            arguments: {
-                                              "cart_id":
-                                                  restOrder[index].cart_id,
-                                              "vendorName":
-                                                  restOrder[index].vendor_name,
-                                              "vendorAddress": restOrder[index]
-                                                  .vendor_address,
-                                              "vendorlat":
-                                                  restOrder[index].vendor_lat,
-                                              "vendorlng":
-                                                  restOrder[index].vendor_lng,
-                                              "vendor_phone":
-                                                  restOrder[index].vendor_phone,
-                                              "dlat": lat,
-                                              "dlng": lng,
-                                              "userlat":
-                                                  restOrder[index].user_lat,
-                                              "userlng":
-                                                  restOrder[index].user_lng,
-                                              "userName":
-                                                  restOrder[index].user_name,
-                                              "userAddress":
-                                                  restOrder[index].user_address,
-                                              "userphone":
-                                                  restOrder[index].user_phone,
-                                              "itemDetails": restOrder[index]
-                                                  .order_details,
-                                              "remprice": restOrder[index]
-                                                  .remaining_price,
-                                              "paymentstatus": restOrder[index]
-                                                  .payment_status,
-                                              "paymentMethod": restOrder[index]
-                                                  .payment_method,
-                                              "user_id":
-                                                  restOrder[index].cart_id,
-                                              "ui_type": "2",
-                                              "addons": restOrder[index].addons
-                                            }).then((value) {
-                                          getAllApi();
-                                          getAllApi2();
-                                        });
-                                      }
-                                    },
-                                    behavior: HitTestBehavior.opaque,
-                                    child: Card(
-                                      elevation: 5,
-                                      color: kWhiteColor,
-                                      margin:
-                                          EdgeInsets.symmetric(horizontal: 10),
-                                      child: Container(
-                                        // margin: EdgeInsets.symmetric(horizontal: 10),
-                                        padding:
-                                            EdgeInsets.symmetric(vertical: 5),
+                                    );
+                                  },
+                                  separatorBuilder: (context, index) {
+                                    return Divider(
+                                      height: 8,
+                                      color: Colors.transparent,
+                                    );
+                                  },
+                                ),
+                                SizedBox(
+                                  height: 10,
+                                ),
+                              ],
+                            ),
+                          )
+                        : Container(),
+                    (restOrder != null)
+                        ? Visibility(
+                            visible: (restOrder != null && restOrder.length > 0)
+                                ? true
+                                : false,
+                            child: Column(
+                              children: [
+                                Text(
+                                  'Restaurant Orders',
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .headline6
+                                      ?.copyWith(
+                                          fontWeight: FontWeight.w500,
+                                          color: Color(0xff6a6c74),
+                                          fontSize: 16),
+                                ),
+                                SizedBox(
+                                  height: 10,
+                                ),
+                                ListView.separated(
+                                  primary: false,
+                                  shrinkWrap: true,
+                                  itemCount: restOrder.length,
+                                  itemBuilder: (context, index) {
+                                    return GestureDetector(
+                                      onTap: () {
+                                        print('${lat} - ${lng}');
+                                        if (restOrder[index].order_status == "Pending" ||
+                                            restOrder[index].order_status ==
+                                                "pending" ||
+                                            restOrder[index].order_status ==
+                                                "Confirmed" ||
+                                            restOrder[index].order_status ==
+                                                "Confirm") {
+                                          Navigator.pushNamed(
+                                              context, PageRoutes.newdeliveryrest,
+                                              arguments: {
+                                                "cart_id":
+                                                    restOrder[index].cart_id,
+                                                "vendorName":
+                                                    restOrder[index].vendor_name,
+                                                "vendorAddress": restOrder[index]
+                                                    .vendor_address,
+                                                "vendorlat":
+                                                    restOrder[index].vendor_lat,
+                                                "vendorlng":
+                                                    restOrder[index].vendor_lng,
+                                                "vendor_phone":
+                                                    restOrder[index].vendor_phone,
+                                                "dlat": lat,
+                                                "dlng": lng,
+                                                "userlat":
+                                                    restOrder[index].user_lat,
+                                                "userlng":
+                                                    restOrder[index].user_lng,
+                                                "userName":
+                                                    restOrder[index].user_name,
+                                                "userAddress":
+                                                    restOrder[index].user_address,
+                                                "userphone":
+                                                    restOrder[index].user_phone,
+                                                "itemDetails": restOrder[index]
+                                                    .order_details,
+                                                "remprice": restOrder[index]
+                                                    .remaining_price,
+                                                "paymentstatus": restOrder[index]
+                                                    .payment_status,
+                                                "paymentMethod": restOrder[index]
+                                                    .payment_method,
+                                                "user_id":
+                                                    restOrder[index].cart_id,
+                                                "ui_type": "2",
+                                                "addons": restOrder[index].addons
+                                              }).then((value) {
+                                            getAllApi();
+                                            getAllApi2();
+                                          });
+                                        } else if (restOrder[index]
+                                                .order_status ==
+                                            "Delivery Accepted") {
+                                          Navigator.pushNamed(
+                                              context, PageRoutes.restacceptpage,
+                                              arguments: {
+                                                "cart_id":
+                                                    restOrder[index].cart_id,
+                                                "vendorName":
+                                                    restOrder[index].vendor_name,
+                                                "vendorAddress": restOrder[index]
+                                                    .vendor_address,
+                                                "vendorlat":
+                                                    restOrder[index].vendor_lat,
+                                                "vendorlng":
+                                                    restOrder[index].vendor_lng,
+                                                "vendor_phone":
+                                                    restOrder[index].vendor_phone,
+                                                "dlat": lat,
+                                                "dlng": lng,
+                                                "userlat":
+                                                    restOrder[index].user_lat,
+                                                "userlng":
+                                                    restOrder[index].user_lng,
+                                                "userName":
+                                                    restOrder[index].user_name,
+                                                "userAddress":
+                                                    restOrder[index].user_address,
+                                                "userphone":
+                                                    restOrder[index].user_phone,
+                                                "itemDetails": restOrder[index]
+                                                    .order_details,
+                                                "remprice": restOrder[index]
+                                                    .remaining_price,
+                                                "paymentstatus": restOrder[index]
+                                                    .payment_status,
+                                                "paymentMethod": restOrder[index]
+                                                    .payment_method,
+                                                "user_id":
+                                                    restOrder[index].cart_id,
+                                                "ui_type": "2",
+                                                "addons": restOrder[index].addons
+                                              }).then((value) {
+                                            /*  getAllApi();
+                                                      getAllApi2();*/
+                                          });
+                                        } else if (restOrder[index]
+                                                .order_status ==
+                                            "Out For Delivery") {
+                                          Navigator.pushNamed(
+                                              context, PageRoutes.restonway,
+                                              arguments: {
+                                                "cart_id":
+                                                    restOrder[index].cart_id,
+                                                "vendorName":
+                                                    restOrder[index].vendor_name,
+                                                "vendorAddress": restOrder[index]
+                                                    .vendor_address,
+                                                "vendorlat":
+                                                    restOrder[index].vendor_lat,
+                                                "vendorlng":
+                                                    restOrder[index].vendor_lng,
+                                                "vendor_phone":
+                                                    restOrder[index].vendor_phone,
+                                                "dlat": lat,
+                                                "dlng": lng,
+                                                "userlat":
+                                                    restOrder[index].user_lat,
+                                                "userlng":
+                                                    restOrder[index].user_lng,
+                                                "userName":
+                                                    restOrder[index].user_name,
+                                                "userAddress":
+                                                    restOrder[index].user_address,
+                                                "userphone":
+                                                    restOrder[index].user_phone,
+                                                "itemDetails": restOrder[index]
+                                                    .order_details,
+                                                "remprice": restOrder[index]
+                                                    .remaining_price,
+                                                "paymentstatus": restOrder[index]
+                                                    .payment_status,
+                                                "paymentMethod": restOrder[index]
+                                                    .payment_method,
+                                                "user_id":
+                                                    restOrder[index].cart_id,
+                                                "ui_type": "2",
+                                                "addons": restOrder[index].addons
+                                              }).then((value) {
+                                            getAllApi();
+                                            getAllApi2();
+                                          });
+                                        }
+                                      },
+                                      behavior: HitTestBehavior.opaque,
+                                      child: Card(
+                                        elevation: 5,
                                         color: kWhiteColor,
-                                        child: Column(
-                                          children: [
-                                            Row(
-                                              children: <Widget>[
-                                                Padding(
-                                                  padding:
-                                                      const EdgeInsets.only(
-                                                          left: 16.3),
-                                                  child: Image.asset(
-                                                    'images/vegetables_fruitsact.png',
-                                                    height: 42.3,
-                                                    width: 33.7,
-                                                  ),
-                                                ),
-                                                Expanded(
-                                                  child: ListTile(
-                                                    title: Text(
-                                                      '${restOrder[index].user_name}',
-                                                      style:
-                                                          orderMapAppBarTextStyle
-                                                              .copyWith(
-                                                                  letterSpacing:
-                                                                      0.07),
+                                        margin:
+                                            EdgeInsets.symmetric(horizontal: 10),
+                                        child: Container(
+                                          // margin: EdgeInsets.symmetric(horizontal: 10),
+                                          padding:
+                                              EdgeInsets.symmetric(vertical: 5),
+                                          color: kWhiteColor,
+                                          child: Column(
+                                            children: [
+                                              Row(
+                                                children: <Widget>[
+                                                  Padding(
+                                                    padding:
+                                                        const EdgeInsets.only(
+                                                            left: 16.3),
+                                                    child: Image.asset(
+                                                      'images/vegetables_fruitsact.png',
+                                                      height: 42.3,
+                                                      width: 33.7,
                                                     ),
-                                                    // subtitle: Text(
-                                                    //   '${restOrder[index].delivery_date}',
-                                                    //   // | ${restOrder[index].time_slot}
-                                                    //   style: Theme.of(
-                                                    //           context)
-                                                    //       .textTheme
-                                                    //       .headline6
-                                                    //       ?.copyWith(
-                                                    //           fontSize:
-                                                    //               11.7,
-                                                    //           letterSpacing:
-                                                    //               0.06,
-                                                    //           color: Color(
-                                                    //               0xffc1c1c1)),
-                                                    // ),
-                                                    subtitle:
-                                                        Text.rich(TextSpan(
-                                                      text:
-                                                          'Order Id - #${restOrder[index].cart_id} \n ',
-                                                      style:
-                                                          orderMapAppBarTextStyle
-                                                              .copyWith(
-                                                                  letterSpacing:
-                                                                      0.07),
-                                                      children: <TextSpan>[
-                                                        TextSpan(
-                                                            text:
-                                                                '${restOrder[index].delivery_date}',
+                                                  ),
+                                                  Expanded(
+                                                    child: ListTile(
+                                                      title: Text(
+                                                        '${restOrder[index].user_name}',
+                                                        style:
+                                                            orderMapAppBarTextStyle
+                                                                .copyWith(
+                                                                    letterSpacing:
+                                                                        0.07),
+                                                      ),
+                                                      // subtitle: Text(
+                                                      //   '${restOrder[index].delivery_date}',
+                                                      //   // | ${restOrder[index].time_slot}
+                                                      //   style: Theme.of(
+                                                      //           context)
+                                                      //       .textTheme
+                                                      //       .headline6
+                                                      //       ?.copyWith(
+                                                      //           fontSize:
+                                                      //               11.7,
+                                                      //           letterSpacing:
+                                                      //               0.06,
+                                                      //           color: Color(
+                                                      //               0xffc1c1c1)),
+                                                      // ),
+                                                      subtitle:
+                                                          Text.rich(TextSpan(
+                                                        text:
+                                                            'Order Id - #${restOrder[index].cart_id} \n ',
+                                                        style:
+                                                            orderMapAppBarTextStyle
+                                                                .copyWith(
+                                                                    letterSpacing:
+                                                                        0.07),
+                                                        children: <TextSpan>[
+                                                          TextSpan(
+                                                              text:
+                                                                  '${restOrder[index].delivery_date}',
+                                                              style: Theme.of(
+                                                                      context)
+                                                                  .textTheme
+                                                                  .headline6
+                                                                  ?.copyWith(
+                                                                      fontSize:
+                                                                          11.7,
+                                                                      letterSpacing:
+                                                                          0.06,
+                                                                      color: Color(
+                                                                          0xffc1c1c1)),
+                                                              recognizer:
+                                                                  TapGestureRecognizer()
+                                                                    ..onTap =
+                                                                        () {}),
+                                                        ],
+                                                      )),
+
+                                                      trailing: Column(
+                                                        mainAxisAlignment:
+                                                            MainAxisAlignment
+                                                                .center,
+                                                        children: <Widget>[
+                                                          Text(
+                                                            '${restOrder[index].order_status}',
+                                                            style: orderMapAppBarTextStyle
+                                                                .copyWith(
+                                                                    color:
+                                                                        kMainColor),
+                                                          ),
+                                                          SizedBox(height: 7.0),
+                                                          Text(
+                                                            '${restOrder[index].order_details.length} items | $currency ${restOrder[index].remaining_price}',
                                                             style: Theme.of(
                                                                     context)
                                                                 .textTheme
@@ -1676,1263 +1710,1231 @@ class _AccountPageState extends State<AccountPage>
                                                                         0.06,
                                                                     color: Color(
                                                                         0xffc1c1c1)),
-                                                            recognizer:
-                                                                TapGestureRecognizer()
-                                                                  ..onTap =
-                                                                      () {}),
-                                                      ],
-                                                    )),
-
-                                                    trailing: Column(
-                                                      mainAxisAlignment:
-                                                          MainAxisAlignment
-                                                              .center,
-                                                      children: <Widget>[
-                                                        Text(
-                                                          '${restOrder[index].order_status}',
-                                                          style: orderMapAppBarTextStyle
-                                                              .copyWith(
-                                                                  color:
-                                                                      kMainColor),
-                                                        ),
-                                                        SizedBox(height: 7.0),
-                                                        Text(
-                                                          '${restOrder[index].order_details.length} items | $currency ${restOrder[index].remaining_price}',
-                                                          style: Theme.of(
-                                                                  context)
-                                                              .textTheme
-                                                              .headline6
-                                                              ?.copyWith(
-                                                                  fontSize:
-                                                                      11.7,
-                                                                  letterSpacing:
-                                                                      0.06,
-                                                                  color: Color(
-                                                                      0xffc1c1c1)),
-                                                        )
-                                                      ],
+                                                          )
+                                                        ],
+                                                      ),
                                                     ),
-                                                  ),
-                                                )
-                                              ],
-                                            ),
-                                            Container(
-                                              width: MediaQuery.of(context)
-                                                  .size
-                                                  .width,
-                                              alignment: Alignment.centerLeft,
-                                              padding:
-                                                  EdgeInsets.only(left: 20),
-                                              color: kCardBackgroundColor,
-                                              child: Column(
-                                                crossAxisAlignment:
-                                                    CrossAxisAlignment.start,
-                                                children: [
-                                                  SizedBox(
-                                                    height: 5,
-                                                  ),
-                                                  Text('Pickup and Destination',
-                                                      style: TextStyle(
-                                                          fontSize: 14)),
-                                                  SizedBox(
-                                                    height: 5,
-                                                  ),
+                                                  )
                                                 ],
                                               ),
-                                            ),
-                                            Row(
-                                              children: <Widget>[
-                                                Padding(
-                                                  padding: EdgeInsets.only(
-                                                      left: 36.0,
-                                                      bottom: 6.0,
-                                                      top: 12.0,
-                                                      right: 12.0),
-                                                  child: ImageIcon(
-                                                    AssetImage(
-                                                        'images/custom/ic_pickup_pointact.png'),
-                                                    size: 13.3,
-                                                    color: kMainColor,
-                                                  ),
-                                                ),
-                                                Expanded(
-                                                  child: Text(
-                                                    '${restOrder[index].vendor_name}\n${restOrder[index].vendor_address}',
-                                                    style: Theme.of(context)
-                                                        .textTheme
-                                                        .caption
-                                                        ?.copyWith(
-                                                            fontSize: 10.0,
-                                                            letterSpacing:
-                                                                0.05),
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
-                                            Row(
-                                              children: <Widget>[
-                                                Padding(
-                                                  padding: EdgeInsets.only(
-                                                      left: 36.0,
-                                                      bottom: 12.0,
-                                                      top: 12.0,
-                                                      right: 12.0),
-                                                  child: ImageIcon(
-                                                    AssetImage(
-                                                        'images/custom/ic_droppointact.png'),
-                                                    size: 13.3,
-                                                    color: kMainColor,
-                                                  ),
-                                                ),
-                                                Expanded(
-                                                  child: Text(
-                                                    '${restOrder[index].user_address}',
-                                                    style: Theme.of(context)
-                                                        .textTheme
-                                                        .caption
-                                                        ?.copyWith(
-                                                            fontSize: 10.0,
-                                                            letterSpacing:
-                                                                0.05),
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
-                                            Visibility(
-                                                visible: (restOrder[index]
-                                                            .order_status ==
-                                                        'Out for delivery')
-                                                    ? true
-                                                    : false,
+                                              Container(
+                                                width: MediaQuery.of(context)
+                                                    .size
+                                                    .width,
+                                                alignment: Alignment.centerLeft,
+                                                padding:
+                                                    EdgeInsets.only(left: 20),
+                                                color: kCardBackgroundColor,
                                                 child: Column(
                                                   crossAxisAlignment:
                                                       CrossAxisAlignment.start,
                                                   children: [
-                                                    Container(
-                                                      width:
-                                                          MediaQuery.of(context)
-                                                              .size
-                                                              .width,
-                                                      alignment:
-                                                          Alignment.centerLeft,
-                                                      padding: EdgeInsets.only(
-                                                          left: 20),
-                                                      color:
-                                                          kCardBackgroundColor,
-                                                      child: Column(
-                                                        crossAxisAlignment:
-                                                            CrossAxisAlignment
-                                                                .start,
-                                                        children: [
-                                                          SizedBox(
-                                                            height: 5,
-                                                          ),
-                                                          Text(
-                                                            'Delivery Contact',
-                                                            style: TextStyle(
-                                                                fontSize: 14),
-                                                          ),
-                                                          SizedBox(
-                                                            height: 5,
-                                                          ),
-                                                        ],
-                                                      ),
+                                                    SizedBox(
+                                                      height: 5,
                                                     ),
-                                                    Row(
-                                                      mainAxisAlignment:
-                                                          MainAxisAlignment
-                                                              .spaceBetween,
-                                                      children: [
-                                                        Column(
+                                                    Text('Pickup and Destination',
+                                                        style: TextStyle(
+                                                            fontSize: 14)),
+                                                    SizedBox(
+                                                      height: 5,
+                                                    ),
+                                                  ],
+                                                ),
+                                              ),
+                                              Row(
+                                                children: <Widget>[
+                                                  Padding(
+                                                    padding: EdgeInsets.only(
+                                                        left: 36.0,
+                                                        bottom: 6.0,
+                                                        top: 12.0,
+                                                        right: 12.0),
+                                                    child: ImageIcon(
+                                                      AssetImage(
+                                                          'images/custom/ic_pickup_pointact.png'),
+                                                      size: 13.3,
+                                                      color: kMainColor,
+                                                    ),
+                                                  ),
+                                                  Expanded(
+                                                    child: Text(
+                                                      '${restOrder[index].vendor_name}\n${restOrder[index].vendor_address}',
+                                                      style: Theme.of(context)
+                                                          .textTheme
+                                                          .caption
+                                                          ?.copyWith(
+                                                              fontSize: 10.0,
+                                                              letterSpacing:
+                                                                  0.05),
+                                                    ),
+                                                  ),
+                                                ],
+                                              ),
+                                              Row(
+                                                children: <Widget>[
+                                                  Padding(
+                                                    padding: EdgeInsets.only(
+                                                        left: 36.0,
+                                                        bottom: 12.0,
+                                                        top: 12.0,
+                                                        right: 12.0),
+                                                    child: ImageIcon(
+                                                      AssetImage(
+                                                          'images/custom/ic_droppointact.png'),
+                                                      size: 13.3,
+                                                      color: kMainColor,
+                                                    ),
+                                                  ),
+                                                  Expanded(
+                                                    child: Text(
+                                                      '${restOrder[index].user_address}',
+                                                      style: Theme.of(context)
+                                                          .textTheme
+                                                          .caption
+                                                          ?.copyWith(
+                                                              fontSize: 10.0,
+                                                              letterSpacing:
+                                                                  0.05),
+                                                    ),
+                                                  ),
+                                                ],
+                                              ),
+                                              Visibility(
+                                                  visible: (restOrder[index]
+                                                              .order_status ==
+                                                          'Out for delivery')
+                                                      ? true
+                                                      : false,
+                                                  child: Column(
+                                                    crossAxisAlignment:
+                                                        CrossAxisAlignment.start,
+                                                    children: [
+                                                      Container(
+                                                        width:
+                                                            MediaQuery.of(context)
+                                                                .size
+                                                                .width,
+                                                        alignment:
+                                                            Alignment.centerLeft,
+                                                        padding: EdgeInsets.only(
+                                                            left: 20),
+                                                        color:
+                                                            kCardBackgroundColor,
+                                                        child: Column(
                                                           crossAxisAlignment:
                                                               CrossAxisAlignment
                                                                   .start,
                                                           children: [
-                                                            Row(
-                                                              children: <Widget>[
-                                                                Padding(
-                                                                  padding: EdgeInsets.only(
-                                                                      left:
-                                                                          36.0,
-                                                                      bottom:
-                                                                          6.0,
-                                                                      top: 12.0,
-                                                                      right:
-                                                                          12.0),
-                                                                  child:
-                                                                      ImageIcon(
-                                                                    AssetImage(
-                                                                        'images/icons/ic_name.png'),
-                                                                    size: 13.3,
-                                                                    color:
-                                                                        kMainColor,
-                                                                  ),
-                                                                ),
-                                                                Text(
-                                                                  '${restOrder[index].user_name}',
-                                                                  style: Theme.of(
-                                                                          context)
-                                                                      .textTheme
-                                                                      .caption
-                                                                      ?.copyWith(
-                                                                          fontSize:
-                                                                              13.0,
-                                                                          letterSpacing:
-                                                                              0.05),
-                                                                ),
-                                                              ],
+                                                            SizedBox(
+                                                              height: 5,
                                                             ),
-                                                            Row(
-                                                              children: <Widget>[
-                                                                Padding(
-                                                                  padding: EdgeInsets.only(
-                                                                      left:
-                                                                          36.0,
-                                                                      bottom:
-                                                                          12.0,
-                                                                      top: 12.0,
-                                                                      right:
-                                                                          12.0),
-                                                                  child:
-                                                                      ImageIcon(
-                                                                    AssetImage(
-                                                                        'images/icons/ic_phone.png'),
-                                                                    size: 13.3,
-                                                                    color:
-                                                                        kMainColor,
-                                                                  ),
-                                                                ),
-                                                                Text(
-                                                                  '${restOrder[index].user_phone}',
-                                                                  style: Theme.of(
-                                                                          context)
-                                                                      .textTheme
-                                                                      .caption
-                                                                      ?.copyWith(
-                                                                          fontSize:
-                                                                              13.0,
-                                                                          letterSpacing:
-                                                                              0.05),
-                                                                ),
-                                                              ],
+                                                            Text(
+                                                              'Delivery Contact',
+                                                              style: TextStyle(
+                                                                  fontSize: 14),
+                                                            ),
+                                                            SizedBox(
+                                                              height: 5,
                                                             ),
                                                           ],
                                                         ),
-                                                        Padding(
-                                                          padding:
-                                                              EdgeInsets.only(
-                                                                  right: 10),
-                                                          child:
-                                                              GestureDetector(
-                                                            onTap: () {
-                                                              _launchURL(
-                                                                  "tel://${restOrder[index].user_phone}");
-                                                            },
-                                                            behavior:
-                                                                HitTestBehavior
-                                                                    .opaque,
-                                                            child: Card(
-                                                              elevation: 8,
-                                                              clipBehavior:
-                                                                  Clip.hardEdge,
-                                                              shape: RoundedRectangleBorder(
-                                                                  borderRadius:
-                                                                      BorderRadius
-                                                                          .circular(
-                                                                              50)),
-                                                              child:
-                                                                  CircleAvatar(
-                                                                backgroundColor:
-                                                                    kMainTextColor
-                                                                        .withOpacity(
-                                                                            0.2),
-                                                                child: Icon(
-                                                                  Icons.call,
-                                                                  color: kGreen,
+                                                      ),
+                                                      Row(
+                                                        mainAxisAlignment:
+                                                            MainAxisAlignment
+                                                                .spaceBetween,
+                                                        children: [
+                                                          Column(
+                                                            crossAxisAlignment:
+                                                                CrossAxisAlignment
+                                                                    .start,
+                                                            children: [
+                                                              Row(
+                                                                children: <Widget>[
+                                                                  Padding(
+                                                                    padding: EdgeInsets.only(
+                                                                        left:
+                                                                            36.0,
+                                                                        bottom:
+                                                                            6.0,
+                                                                        top: 12.0,
+                                                                        right:
+                                                                            12.0),
+                                                                    child:
+                                                                        ImageIcon(
+                                                                      AssetImage(
+                                                                          'images/icons/ic_name.png'),
+                                                                      size: 13.3,
+                                                                      color:
+                                                                          kMainColor,
+                                                                    ),
+                                                                  ),
+                                                                  Text(
+                                                                    '${restOrder[index].user_name}',
+                                                                    style: Theme.of(
+                                                                            context)
+                                                                        .textTheme
+                                                                        .caption
+                                                                        ?.copyWith(
+                                                                            fontSize:
+                                                                                13.0,
+                                                                            letterSpacing:
+                                                                                0.05),
+                                                                  ),
+                                                                ],
+                                                              ),
+                                                              Row(
+                                                                children: <Widget>[
+                                                                  Padding(
+                                                                    padding: EdgeInsets.only(
+                                                                        left:
+                                                                            36.0,
+                                                                        bottom:
+                                                                            12.0,
+                                                                        top: 12.0,
+                                                                        right:
+                                                                            12.0),
+                                                                    child:
+                                                                        ImageIcon(
+                                                                      AssetImage(
+                                                                          'images/icons/ic_phone.png'),
+                                                                      size: 13.3,
+                                                                      color:
+                                                                          kMainColor,
+                                                                    ),
+                                                                  ),
+                                                                  Text(
+                                                                    '${restOrder[index].user_phone}',
+                                                                    style: Theme.of(
+                                                                            context)
+                                                                        .textTheme
+                                                                        .caption
+                                                                        ?.copyWith(
+                                                                            fontSize:
+                                                                                13.0,
+                                                                            letterSpacing:
+                                                                                0.05),
+                                                                  ),
+                                                                ],
+                                                              ),
+                                                            ],
+                                                          ),
+                                                          Padding(
+                                                            padding:
+                                                                EdgeInsets.only(
+                                                                    right: 10),
+                                                            child:
+                                                                GestureDetector(
+                                                              onTap: () {
+                                                                _launchURL(
+                                                                    "tel://${restOrder[index].user_phone}");
+                                                              },
+                                                              behavior:
+                                                                  HitTestBehavior
+                                                                      .opaque,
+                                                              child: Card(
+                                                                elevation: 8,
+                                                                clipBehavior:
+                                                                    Clip.hardEdge,
+                                                                shape: RoundedRectangleBorder(
+                                                                    borderRadius:
+                                                                        BorderRadius
+                                                                            .circular(
+                                                                                50)),
+                                                                child:
+                                                                    CircleAvatar(
+                                                                  backgroundColor:
+                                                                      kMainTextColor
+                                                                          .withOpacity(
+                                                                              0.2),
+                                                                  child: Icon(
+                                                                    Icons.call,
+                                                                    color: kGreen,
+                                                                  ),
                                                                 ),
                                                               ),
                                                             ),
-                                                          ),
-                                                        )
-                                                      ],
-                                                    )
-                                                  ],
-                                                )),
-                                            Visibility(
-                                                visible: (restOrder[index]
-                                                                .order_status ==
-                                                            'Out for delivery' ||
-                                                        restOrder[index]
-                                                                .order_status ==
-                                                            'Out For Delivery')
-                                                    ? true
-                                                    : false,
-                                                // visible:true,
-                                                child: Column(
-                                                  children: [
-                                                    SizedBox(
-                                                      height: 5,
-                                                    ),
-                                                    Row(
-                                                      mainAxisAlignment:
-                                                          MainAxisAlignment
-                                                              .spaceEvenly,
-                                                      children: [
-                                                        Padding(
-                                                          padding: EdgeInsets
-                                                              .symmetric(
-                                                                  horizontal: 5,
-                                                                  vertical: 15),
-                                                          child: ElevatedButton(
-                                                            onPressed: () {
-                                                              Navigator.pushNamed(
-                                                                  context,
-                                                                  PageRoutes
-                                                                      .itemDetailsPh,
-                                                                  arguments: {
-                                                                    "cart_id":
-                                                                        '${restOrder[index].cart_id}',
-                                                                    "itemDetails":
-                                                                        restOrder[index]
-                                                                            .order_details,
-                                                                    "currency":
-                                                                        currency,
-                                                                    'addons': restOrder[
-                                                                            index]
-                                                                        .addons,
-                                                                    "itemDetails":
-                                                                        restOrder[index]
-                                                                            .order_details,
-                                                                    "remprice":
-                                                                        restOrder[index]
-                                                                            .remaining_price,
-                                                                    "paymentstatus":
-                                                                        restOrder[index]
-                                                                            .payment_status,
-                                                                    "paymentMethod":
-                                                                        restOrder[index]
-                                                                            .payment_method,
-                                                                    "user_id": restOrder[
-                                                                            index]
-                                                                        .cart_id,
-                                                                  });
-                                                            },
-                                                            child: Text(
-                                                              'Item Detail\'s',
-                                                              textAlign:
-                                                                  TextAlign
-                                                                      .center,
-                                                              style: TextStyle(
-                                                                  fontSize: 10,
-                                                                  color:
-                                                                      kLightTextColor,
-                                                                  fontWeight:
-                                                                      FontWeight
-                                                                          .w600),
+                                                          )
+                                                        ],
+                                                      )
+                                                    ],
+                                                  )),
+                                              Visibility(
+                                                  visible: (restOrder[index]
+                                                                  .order_status ==
+                                                              'Out for delivery' ||
+                                                          restOrder[index]
+                                                                  .order_status ==
+                                                              'Out For Delivery')
+                                                      ? true
+                                                      : false,
+                                                  // visible:true,
+                                                  child: Column(
+                                                    children: [
+                                                      SizedBox(
+                                                        height: 5,
+                                                      ),
+                                                      Row(
+                                                        mainAxisAlignment:
+                                                            MainAxisAlignment
+                                                                .spaceEvenly,
+                                                        children: [
+                                                          Padding(
+                                                            padding: EdgeInsets
+                                                                .symmetric(
+                                                                    horizontal: 5,
+                                                                    vertical: 15),
+                                                            child: ElevatedButton(
+                                                              onPressed: () {
+                                                                Navigator.pushNamed(
+                                                                    context,
+                                                                    PageRoutes
+                                                                        .itemDetailsPh,
+                                                                    arguments: {
+                                                                      "cart_id":
+                                                                          '${restOrder[index].cart_id}',
+                                                                      "itemDetails":
+                                                                          restOrder[index]
+                                                                              .order_details,
+                                                                      "currency":
+                                                                          currency,
+                                                                      'addons': restOrder[
+                                                                              index]
+                                                                          .addons,
+                                                                      "itemDetails":
+                                                                          restOrder[index]
+                                                                              .order_details,
+                                                                      "remprice":
+                                                                          restOrder[index]
+                                                                              .remaining_price,
+                                                                      "paymentstatus":
+                                                                          restOrder[index]
+                                                                              .payment_status,
+                                                                      "paymentMethod":
+                                                                          restOrder[index]
+                                                                              .payment_method,
+                                                                      "user_id": restOrder[
+                                                                              index]
+                                                                          .cart_id,
+                                                                    });
+                                                              },
+                                                              child: Text(
+                                                                'Item Detail\'s',
+                                                                textAlign:
+                                                                    TextAlign
+                                                                        .center,
+                                                                style: TextStyle(
+                                                                    fontSize: 10,
+                                                                    color:
+                                                                        kLightTextColor,
+                                                                    fontWeight:
+                                                                        FontWeight
+                                                                            .w600),
+                                                              ),
                                                             ),
                                                           ),
-                                                        ),
-                                                        SizedBox(
-                                                          width: 5,
-                                                        ),
-                                                        Padding(
-                                                          padding: EdgeInsets
-                                                              .symmetric(
-                                                                  horizontal: 5,
-                                                                  vertical: 15),
-                                                          child: ElevatedButton(
-                                                            onPressed: () {
-                                                              _getDirection(
-                                                                  'https://www.google.com/maps/search/?api=1&query=${restOrder[index].user_lat},${restOrder[index].user_lng}');
-                                                            },
-                                                            child: Text(
-                                                              'Get Direction',
-                                                              textAlign:
-                                                                  TextAlign
-                                                                      .center,
-                                                              style: TextStyle(
-                                                                  fontSize: 10,
-                                                                  color:
-                                                                      kLightTextColor,
-                                                                  fontWeight:
-                                                                      FontWeight
-                                                                          .w600),
-                                                            ),
+                                                          SizedBox(
+                                                            width: 5,
                                                           ),
-                                                        )
-                                                      ],
-                                                    ),
-                                                    SizedBox(
-                                                      height: 5,
-                                                    ),
-                                                  ],
-                                                ))
-                                          ],
+                                                          Padding(
+                                                            padding: EdgeInsets
+                                                                .symmetric(
+                                                                    horizontal: 5,
+                                                                    vertical: 15),
+                                                            child: ElevatedButton(
+                                                              onPressed: () {
+                                                                _getDirection(
+                                                                    'https://www.google.com/maps/search/?api=1&query=${restOrder[index].user_lat},${restOrder[index].user_lng}');
+                                                              },
+                                                              child: Text(
+                                                                'Get Direction',
+                                                                textAlign:
+                                                                    TextAlign
+                                                                        .center,
+                                                                style: TextStyle(
+                                                                    fontSize: 10,
+                                                                    color:
+                                                                        kLightTextColor,
+                                                                    fontWeight:
+                                                                        FontWeight
+                                                                            .w600),
+                                                              ),
+                                                            ),
+                                                          )
+                                                        ],
+                                                      ),
+                                                      SizedBox(
+                                                        height: 5,
+                                                      ),
+                                                    ],
+                                                  ))
+                                            ],
+                                          ),
                                         ),
                                       ),
-                                    ),
-                                  );
-                                },
-                                separatorBuilder: (context, index) {
-                                  return Divider(
-                                    height: 8,
-                                    color: Colors.transparent,
-                                  );
-                                },
-                              ),
-                              SizedBox(
-                                height: 10,
-                              ),
-                            ],
-                          ),
-                        )
-                      : Container(),
-                  (parcelOrder != null)
-                      ? Visibility(
-                          visible:
-                              (parcelOrder != null && parcelOrder.length > 0)
-                                  ? true
-                                  : false,
-                          child: Column(
-                            children: [
-                              Text(
-                                'Parcel Orders',
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .headline6
-                                    ?.copyWith(
-                                        fontWeight: FontWeight.w500,
-                                        color: Color(0xff6a6c74),
-                                        fontSize: 16),
-                              ),
-                              SizedBox(
-                                height: 10,
-                              ),
-                              ListView.separated(
-                                primary: false,
-                                shrinkWrap: true,
-                                itemCount: parcelOrder.length,
-                                itemBuilder: (context, index) {
-                                  return GestureDetector(
-                                    onTap: () {
-                                      print('${lat} - ${lng}');
-                                      if (parcelOrder[index].order_status == "Pending" ||
-                                          parcelOrder[index].order_status ==
-                                              "pending" ||
-                                          parcelOrder[index].order_status ==
-                                              "Confirmed") {
-                                        Navigator.pushNamed(context,
-                                            PageRoutes.newdeliveryparcel,
-                                            arguments: {
-                                              "cart_id":
-                                                  parcelOrder[index].cart_id,
-                                              "vendorName": parcelOrder[index]
-                                                  .vendor_name,
-                                              "vendorAddress":
-                                                  parcelOrder[index].vendor_loc,
-                                              "vendorlat":
-                                                  parcelOrder[index].source_lat,
-                                              "vendorlng":
-                                                  parcelOrder[index].source_lng,
-                                              "vendor_phone": parcelOrder[index]
-                                                  .vendor_phone,
-                                              "dlat": lat,
-                                              "dlng": lng,
-                                              "userlat": parcelOrder[index]
-                                                  .destination_lat,
-                                              "userlng": parcelOrder[index]
-                                                  .destination_lng,
-                                              "userName":
-                                                  parcelOrder[index].user_name,
-                                              "userAddress":
-                                                  '${parcelOrder[index].source_houseno}${parcelOrder[index].source_add}${parcelOrder[index].source_landmark}${parcelOrder[index].source_city}${parcelOrder[index].source_state}(${parcelOrder[index].source_pincode})',
-                                              "userphone":
-                                                  parcelOrder[index].user_phone,
-                                              "itemDetails": parcelOrder[index],
-                                              "remprice":
-                                                  '${(double.parse('${double.parse('${parcelOrder[index].distance}').toStringAsFixed(2)}') > 1) ? (double.parse('${parcelOrder[index].charges}') * double.parse('${double.parse('${parcelOrder[index].distance}').toStringAsFixed(2)}')) : double.parse('${parcelOrder[index].charges}')}',
-                                              "paymentstatus":
-                                                  parcelOrder[index]
-                                                      .payment_status,
-                                              "paymentMethod":
-                                                  parcelOrder[index]
-                                                      .payment_method,
-                                              "user_id":
-                                                  parcelOrder[index].cart_id,
-                                              "ui_type": "4",
-                                            }).then((value) {
-                                          getAllApi();
-                                          getAllApi2();
-                                        });
-                                      } else if (parcelOrder[index]
-                                              .order_status ==
-                                          "Delivery Accepted") {
-                                        print(
-                                            "vendor : ${parcelOrder[index].lat}");
-                                        print(
-                                            "vendor : ${parcelOrder[index].lng}");
+                                    );
+                                  },
+                                  separatorBuilder: (context, index) {
+                                    return Divider(
+                                      height: 8,
+                                      color: Colors.transparent,
+                                    );
+                                  },
+                                ),
+                                SizedBox(
+                                  height: 10,
+                                ),
+                              ],
+                            ),
+                          )
+                        : Container(),
+                    (parcelOrder != null)
+                        ? Visibility(
+                            visible:
+                                (parcelOrder != null && parcelOrder.length > 0)
+                                    ? true
+                                    : false,
+                            child: Column(
+                              children: [
+                                Text(
+                                  'Parcel Orders',
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .headline6
+                                      ?.copyWith(
+                                          fontWeight: FontWeight.w500,
+                                          color: Color(0xff6a6c74),
+                                          fontSize: 16),
+                                ),
+                                SizedBox(
+                                  height: 10,
+                                ),
+                                ListView.separated(
+                                  primary: false,
+                                  shrinkWrap: true,
+                                  itemCount: parcelOrder.length,
+                                  itemBuilder: (context, index) {
+                                    return GestureDetector(
+                                      onTap: () {
+                                        print('${lat} - ${lng}');
+                                        if (parcelOrder[index].order_status == "Pending" ||
+                                            parcelOrder[index].order_status ==
+                                                "pending" ||
+                                            parcelOrder[index].order_status ==
+                                                "Confirmed") {
+                                          Navigator.pushNamed(context,
+                                              PageRoutes.newdeliveryparcel,
+                                              arguments: {
+                                                "cart_id":
+                                                    parcelOrder[index].cart_id,
+                                                "vendorName": parcelOrder[index]
+                                                    .vendor_name,
+                                                "vendorAddress":
+                                                    parcelOrder[index].vendor_loc,
+                                                "vendorlat":
+                                                    parcelOrder[index].source_lat,
+                                                "vendorlng":
+                                                    parcelOrder[index].source_lng,
+                                                "vendor_phone": parcelOrder[index]
+                                                    .vendor_phone,
+                                                "dlat": lat,
+                                                "dlng": lng,
+                                                "userlat": parcelOrder[index]
+                                                    .destination_lat,
+                                                "userlng": parcelOrder[index]
+                                                    .destination_lng,
+                                                "userName":
+                                                    parcelOrder[index].user_name,
+                                                "userAddress":
+                                                    '${parcelOrder[index].source_houseno}${parcelOrder[index].source_add}${parcelOrder[index].source_landmark}${parcelOrder[index].source_city}${parcelOrder[index].source_state}(${parcelOrder[index].source_pincode})',
+                                                "userphone":
+                                                    parcelOrder[index].user_phone,
+                                                "itemDetails": parcelOrder[index],
+                                                "remprice":
+                                                    '${(double.parse('${double.parse('${parcelOrder[index].distance}').toStringAsFixed(2)}') > 1) ? (double.parse('${parcelOrder[index].charges}') * double.parse('${double.parse('${parcelOrder[index].distance}').toStringAsFixed(2)}')) : double.parse('${parcelOrder[index].charges}')}',
+                                                "paymentstatus":
+                                                    parcelOrder[index]
+                                                        .payment_status,
+                                                "paymentMethod":
+                                                    parcelOrder[index]
+                                                        .payment_method,
+                                                "user_id":
+                                                    parcelOrder[index].cart_id,
+                                                "ui_type": "4",
+                                              }).then((value) {
+                                            getAllApi();
+                                            getAllApi2();
+                                          });
+                                        } else if (parcelOrder[index]
+                                                .order_status ==
+                                            "Delivery Accepted") {
+                                          print(
+                                              "vendor : ${parcelOrder[index].lat}");
+                                          print(
+                                              "vendor : ${parcelOrder[index].lng}");
 
-                                        Navigator.pushNamed(context,
-                                            PageRoutes.parcelacceptpage,
-                                            arguments: {
-                                              "cart_id":
-                                                  parcelOrder[index].cart_id,
-                                              "vendorName": parcelOrder[index]
-                                                  .vendor_name,
-                                              "vendorAddress":
-                                                  parcelOrder[index].vendor_loc,
-                                              "vendorlat":
-                                                  parcelOrder[index].lat,
-                                              "vendorlng":
-                                                  parcelOrder[index].lng,
-                                              "vendor_phone": parcelOrder[index]
-                                                  .vendor_phone,
-                                              "dlat": lat,
-                                              "dlng": lng,
-                                              "userlat":
-                                                  parcelOrder[index].source_lat,
-                                              "userlng":
-                                                  parcelOrder[index].source_lng,
-                                              "userName":
-                                                  parcelOrder[index].user_name,
-                                              "userAddress":
-                                                  '${parcelOrder[index].source_houseno}${parcelOrder[index].source_add}${parcelOrder[index].source_landmark}${parcelOrder[index].source_city}${parcelOrder[index].source_state}(${parcelOrder[index].source_pincode})',
-                                              "userphone":
-                                                  parcelOrder[index].user_phone,
-                                              "itemDetails": parcelOrder[index],
-                                              "remprice":
-                                                  '${(double.parse('${double.parse('${parcelOrder[index].distance}').toStringAsFixed(2)}') > 1) ? (double.parse('${parcelOrder[index].charges}') * double.parse('${double.parse('${parcelOrder[index].distance}').toStringAsFixed(2)}')) : double.parse('${parcelOrder[index].charges}')}',
-                                              "paymentstatus":
-                                                  parcelOrder[index]
-                                                      .payment_status,
-                                              "paymentMethod":
-                                                  parcelOrder[index]
-                                                      .payment_method,
-                                              "user_id":
-                                                  parcelOrder[index].cart_id,
-                                              "ui_type": "4",
-                                            }).then((value) {
-                                          getAllApi();
-                                          getAllApi2();
-                                        });
-                                      } else if (parcelOrder[index]
-                                              .order_status ==
-                                          "Out For Delivery") {
-                                        Navigator.pushNamed(
-                                            context, PageRoutes.parcelonway,
-                                            arguments: {
-                                              "cart_id":
-                                                  parcelOrder[index].cart_id,
-                                              "vendorName": parcelOrder[index]
-                                                  .vendor_name,
-                                              "vendorAddress":
-                                                  parcelOrder[index].vendor_loc,
-                                              "vendorlat":
-                                                  parcelOrder[index].lat,
-                                              "vendorlng":
-                                                  parcelOrder[index].lng,
-                                              "vendor_phone": parcelOrder[index]
-                                                  .vendor_phone,
-                                              "dlat": lat,
-                                              "dlng": lng,
-                                              "userlat": '',
-                                              "userlng": '',
-                                              "userName":
-                                                  parcelOrder[index].user_name,
-                                              "userAddress":
-                                                  '${parcelOrder[index].source_houseno}${parcelOrder[index].source_add}${parcelOrder[index].source_landmark}${parcelOrder[index].source_city}${parcelOrder[index].source_state}(${parcelOrder[index].source_pincode})',
-                                              "userphone":
-                                                  parcelOrder[index].user_phone,
-                                              "itemDetails": parcelOrder[index],
-                                              "remprice":
-                                                  '${(double.parse('${double.parse('${parcelOrder[index].distance}').toStringAsFixed(2)}') > 1) ? (double.parse('${parcelOrder[index].charges}') * double.parse('${double.parse('${parcelOrder[index].distance}').toStringAsFixed(2)}')) : double.parse('${parcelOrder[index].charges}')}',
-                                              "paymentstatus":
-                                                  parcelOrder[index]
-                                                      .payment_status,
-                                              "paymentMethod":
-                                                  parcelOrder[index]
-                                                      .payment_method,
-                                              "user_id":
-                                                  parcelOrder[index].cart_id,
-                                              "ui_type": "4",
-                                            }).then((value) {
-                                          getAllApi();
-                                          getAllApi2();
-                                        });
-                                      }
-                                    },
-                                    behavior: HitTestBehavior.opaque,
-                                    child: Card(
-                                      elevation: 5,
-                                      color: kWhiteColor,
-                                      margin:
-                                          EdgeInsets.symmetric(horizontal: 10),
-                                      child: Container(
-                                        // margin: EdgeInsets.symmetric(horizontal: 10),
-                                        padding:
-                                            EdgeInsets.only(top: 5, bottom: 5),
+                                          Navigator.pushNamed(context,
+                                              PageRoutes.parcelacceptpage,
+                                              arguments: {
+                                                "cart_id":
+                                                    parcelOrder[index].cart_id,
+                                                "vendorName": parcelOrder[index]
+                                                    .vendor_name,
+                                                "vendorAddress":
+                                                    parcelOrder[index].vendor_loc,
+                                                "vendorlat":
+                                                    parcelOrder[index].lat,
+                                                "vendorlng":
+                                                    parcelOrder[index].lng,
+                                                "vendor_phone": parcelOrder[index]
+                                                    .vendor_phone,
+                                                "dlat": lat,
+                                                "dlng": lng,
+                                                "userlat":
+                                                    parcelOrder[index].source_lat,
+                                                "userlng":
+                                                    parcelOrder[index].source_lng,
+                                                "userName":
+                                                    parcelOrder[index].user_name,
+                                                "userAddress":
+                                                    '${parcelOrder[index].source_houseno}${parcelOrder[index].source_add}${parcelOrder[index].source_landmark}${parcelOrder[index].source_city}${parcelOrder[index].source_state}(${parcelOrder[index].source_pincode})',
+                                                "userphone":
+                                                    parcelOrder[index].user_phone,
+                                                "itemDetails": parcelOrder[index],
+                                                "remprice":
+                                                    '${(double.parse('${double.parse('${parcelOrder[index].distance}').toStringAsFixed(2)}') > 1) ? (double.parse('${parcelOrder[index].charges}') * double.parse('${double.parse('${parcelOrder[index].distance}').toStringAsFixed(2)}')) : double.parse('${parcelOrder[index].charges}')}',
+                                                "paymentstatus":
+                                                    parcelOrder[index]
+                                                        .payment_status,
+                                                "paymentMethod":
+                                                    parcelOrder[index]
+                                                        .payment_method,
+                                                "user_id":
+                                                    parcelOrder[index].cart_id,
+                                                "ui_type": "4",
+                                              }).then((value) {
+                                            getAllApi();
+                                            getAllApi2();
+                                          });
+                                        } else if (parcelOrder[index]
+                                                .order_status ==
+                                            "Out For Delivery") {
+                                          Navigator.pushNamed(
+                                              context, PageRoutes.parcelonway,
+                                              arguments: {
+                                                "cart_id":
+                                                    parcelOrder[index].cart_id,
+                                                "vendorName": parcelOrder[index]
+                                                    .vendor_name,
+                                                "vendorAddress":
+                                                    parcelOrder[index].vendor_loc,
+                                                "vendorlat":
+                                                    parcelOrder[index].lat,
+                                                "vendorlng":
+                                                    parcelOrder[index].lng,
+                                                "vendor_phone": parcelOrder[index]
+                                                    .vendor_phone,
+                                                "dlat": lat,
+                                                "dlng": lng,
+                                                "userlat": '',
+                                                "userlng": '',
+                                                "userName":
+                                                    parcelOrder[index].user_name,
+                                                "userAddress":
+                                                    '${parcelOrder[index].source_houseno}${parcelOrder[index].source_add}${parcelOrder[index].source_landmark}${parcelOrder[index].source_city}${parcelOrder[index].source_state}(${parcelOrder[index].source_pincode})',
+                                                "userphone":
+                                                    parcelOrder[index].user_phone,
+                                                "itemDetails": parcelOrder[index],
+                                                "remprice":
+                                                    '${(double.parse('${double.parse('${parcelOrder[index].distance}').toStringAsFixed(2)}') > 1) ? (double.parse('${parcelOrder[index].charges}') * double.parse('${double.parse('${parcelOrder[index].distance}').toStringAsFixed(2)}')) : double.parse('${parcelOrder[index].charges}')}',
+                                                "paymentstatus":
+                                                    parcelOrder[index]
+                                                        .payment_status,
+                                                "paymentMethod":
+                                                    parcelOrder[index]
+                                                        .payment_method,
+                                                "user_id":
+                                                    parcelOrder[index].cart_id,
+                                                "ui_type": "4",
+                                              }).then((value) {
+                                            getAllApi();
+                                            getAllApi2();
+                                          });
+                                        }
+                                      },
+                                      behavior: HitTestBehavior.opaque,
+                                      child: Card(
+                                        elevation: 5,
                                         color: kWhiteColor,
-                                        child: Column(
-                                          children: [
-                                            Row(
-                                              children: <Widget>[
-                                                Padding(
-                                                  padding:
-                                                      const EdgeInsets.only(
-                                                          left: 16.3),
-                                                  child: Image.asset(
-                                                    'images/vegetables_fruitsact.png',
-                                                    height: 42.3,
-                                                    width: 33.7,
-                                                  ),
-                                                ),
-                                                Expanded(
-                                                  child: ListTile(
-                                                    title: Text(
-                                                      parcelOrder[index]
-                                                          .user_name,
-                                                      style:
-                                                          orderMapAppBarTextStyle
-                                                              .copyWith(
-                                                                  letterSpacing:
-                                                                      0.07),
-                                                      textAlign: TextAlign
-                                                          .start, // Align text to start
-                                                    ),
-
-                                                    // subtitle: Text(
-                                                    //   '${parcelOrder[index].pickup_date}',
-                                                    //   style: Theme.of(
-                                                    //           context)
-                                                    //       .textTheme
-                                                    //       .headline6
-                                                    //       ?.copyWith(
-                                                    //           fontSize:
-                                                    //               11.7,
-                                                    //           letterSpacing:
-                                                    //               0.06,
-                                                    //           color: Color(
-                                                    //               0xffc1c1c1)),
-                                                    // ),
-                                                    subtitle:
-                                                        Text.rich(TextSpan(
-                                                      text:
-                                                          'Order Id - #${parcelOrder[index].cart_id} / ',
-                                                      style:
-                                                          orderMapAppBarTextStyle
-                                                              .copyWith(
-                                                                  letterSpacing:
-                                                                      0.07),
-                                                      children: <TextSpan>[
-                                                        TextSpan(
-                                                            text:
-                                                                ' ${parcelOrder[index].pickup_date}',
-                                                            style: Theme.of(
-                                                                    context)
-                                                                .textTheme
-                                                                .headline6
-                                                                ?.copyWith(
-                                                                    fontSize:
-                                                                        11.7,
-                                                                    letterSpacing:
-                                                                        0.06,
-                                                                    color: Color(
-                                                                        0xffc1c1c1)),
-                                                            recognizer:
-                                                                TapGestureRecognizer()
-                                                                  ..onTap =
-                                                                      () {}),
-                                                      ],
-                                                    )),
-
-                                                    trailing: Column(
-                                                      mainAxisAlignment:
-                                                          MainAxisAlignment
-                                                              .center,
-                                                      children: <Widget>[
-                                                        Text(
-                                                          '${parcelOrder[index].order_status}',
-                                                          style: orderMapAppBarTextStyle
-                                                              .copyWith(
-                                                                  color:
-                                                                      kMainColor),
-                                                        ),
-                                                        SizedBox(height: 7.0),
-                                                        Text(
-                                                          '$currency ${(double.parse('${double.parse('${parcelOrder[index].distance}').toStringAsFixed(2)}') > 1) ? (double.parse('${parcelOrder[index].charges}') * double.parse('${double.parse('${parcelOrder[index].distance}').toStringAsFixed(2)}')) : double.parse('${parcelOrder[index].charges}')}',
-                                                          style: Theme.of(
-                                                                  context)
-                                                              .textTheme
-                                                              .headline6
-                                                              ?.copyWith(
-                                                                  fontSize:
-                                                                      11.7,
-                                                                  letterSpacing:
-                                                                      0.06,
-                                                                  color: Color(
-                                                                      0xffc1c1c1)),
-                                                        )
-                                                      ],
-                                                    ),
-                                                  ),
-                                                )
-                                              ],
-                                            ),
-                                            Container(
-                                              width: MediaQuery.of(context)
-                                                  .size
-                                                  .width,
-                                              alignment: Alignment.centerLeft,
-                                              padding:
-                                                  EdgeInsets.only(left: 20),
-                                              color: kCardBackgroundColor,
-                                              child: Column(
-                                                crossAxisAlignment:
-                                                    CrossAxisAlignment.start,
-                                                children: [
-                                                  SizedBox(
-                                                    height: 5,
-                                                  ),
-                                                  Text('Pickup and Destination',
-                                                      style: TextStyle(
-                                                          fontSize: 14)),
-                                                  SizedBox(
-                                                    height: 5,
-                                                  ),
-                                                ],
-                                              ),
-                                            ),
-                                            Container(
-                                              width: MediaQuery.of(context)
-                                                  .size
-                                                  .width,
-                                              padding: const EdgeInsets.only(
-                                                  left: 20, top: 5, bottom: 5),
-                                              child: Text('Vendor Address',
-                                                  style: Theme.of(context)
-                                                      .textTheme
-                                                      .caption
-                                                      ?.copyWith(
-                                                          fontSize: 14,
-                                                          fontWeight:
-                                                              FontWeight.w500,
-                                                          letterSpacing: 0.06,
-                                                          color: kMainColor)),
-                                            ),
-                                            Padding(
-                                              padding: const EdgeInsets.only(
-                                                  right: 10.0, left: 20),
-                                              child: Row(
+                                        margin:
+                                            EdgeInsets.symmetric(horizontal: 10),
+                                        child: Container(
+                                          // margin: EdgeInsets.symmetric(horizontal: 10),
+                                          padding:
+                                              EdgeInsets.only(top: 5, bottom: 5),
+                                          color: kWhiteColor,
+                                          child: Column(
+                                            children: [
+                                              Row(
                                                 children: <Widget>[
-                                                  Icon(
-                                                    Icons.location_city,
-                                                    size: 30,
-                                                  ),
-                                                  SizedBox(
-                                                    width: 20,
+                                                  Padding(
+                                                    padding:
+                                                        const EdgeInsets.only(
+                                                            left: 16.3),
+                                                    child: Image.asset(
+                                                      'images/vegetables_fruitsact.png',
+                                                      height: 42.3,
+                                                      width: 33.7,
+                                                    ),
                                                   ),
                                                   Expanded(
-                                                    child: Column(
-                                                      crossAxisAlignment:
-                                                          CrossAxisAlignment
-                                                              .start,
-                                                      children: <Widget>[
-                                                        Text(
-                                                          '${parcelOrder[index].vendor_name}',
-                                                          style: orderMapAppBarTextStyle
-                                                              .copyWith(
-                                                                  fontSize:
-                                                                      10.0,
-                                                                  letterSpacing:
-                                                                      0.05),
-                                                        ),
-                                                        SizedBox(
-                                                          height: 5.0,
-                                                        ),
-                                                        Text(
-                                                          '${parcelOrder[index].vendor_loc}',
-                                                          style: Theme.of(
-                                                                  context)
-                                                              .textTheme
-                                                              .caption
-                                                              ?.copyWith(
-                                                                  fontSize:
-                                                                      10.0,
-                                                                  letterSpacing:
-                                                                      0.05),
-                                                        ),
-                                                      ],
-                                                    ),
-                                                  ),
-                                                  FittedBox(
-                                                    fit: BoxFit.fill,
-                                                    child: Row(
-                                                      children: <Widget>[
-                                                        IconButton(
-                                                          icon: Icon(
-                                                            Icons.phone,
-                                                            color: kMainColor,
-                                                            size: 15.0,
-                                                          ),
-                                                          onPressed: () {
-                                                            _launchURL(
-                                                                "tel://${parcelOrder[index].vendor_phone}");
-                                                          },
-                                                        ),
-                                                      ],
-                                                    ),
-                                                  ),
-                                                ],
-                                              ),
-                                            ),
-                                            SizedBox(
-                                              height: 5.0,
-                                            ),
-                                            Container(
-                                              width: MediaQuery.of(context)
-                                                  .size
-                                                  .width,
-                                              padding: const EdgeInsets.only(
-                                                  left: 20, top: 5, bottom: 5),
-                                              child: Text('Pickup Address',
-                                                  style: Theme.of(context)
-                                                      .textTheme
-                                                      .caption
-                                                      ?.copyWith(
-                                                          fontSize: 14,
-                                                          fontWeight:
-                                                              FontWeight.w500,
-                                                          letterSpacing: 0.06,
-                                                          color: kMainColor)),
-                                            ),
-                                            Padding(
-                                              padding: const EdgeInsets.only(
-                                                  right: 10.0, left: 20),
-                                              child: Row(
-                                                children: <Widget>[
-                                                  Icon(
-                                                    Icons.location_city,
-                                                    size: 30,
-                                                  ),
-                                                  SizedBox(
-                                                    width: 20,
-                                                  ),
-                                                  Expanded(
-                                                    child: Column(
-                                                      crossAxisAlignment:
-                                                          CrossAxisAlignment
-                                                              .start,
-                                                      children: <Widget>[
-                                                        Text(
-                                                          '${parcelOrder[index].source_name}',
-                                                          style: orderMapAppBarTextStyle
-                                                              .copyWith(
-                                                                  fontSize:
-                                                                      10.0,
-                                                                  letterSpacing:
-                                                                      0.05),
-                                                        ),
-                                                        SizedBox(
-                                                          height: 5.0,
-                                                        ),
-                                                        Text(
-                                                          '${parcelOrder[index].source_add}',
-                                                          style: Theme.of(
-                                                                  context)
-                                                              .textTheme
-                                                              .caption
-                                                              ?.copyWith(
-                                                                  fontSize:
-                                                                      10.5,
-                                                                  letterSpacing:
-                                                                      0.05),
-                                                        ),
-                                                      ],
-                                                    ),
-                                                  ),
-                                                  FittedBox(
-                                                    fit: BoxFit.fill,
-                                                    child: Row(
-                                                      children: <Widget>[
-                                                        IconButton(
-                                                          icon: Icon(
-                                                            Icons.phone,
-                                                            color: kMainColor,
-                                                            size: 15.0,
-                                                          ),
-                                                          onPressed: () {
-                                                            _launchURL(
-                                                                "tel://${parcelOrder[index].source_phone}");
-                                                          },
-                                                        ),
-                                                      ],
-                                                    ),
-                                                  ),
-                                                ],
-                                              ),
-                                            ),
-                                            Container(
-                                              width: MediaQuery.of(context)
-                                                  .size
-                                                  .width,
-                                              padding: const EdgeInsets.only(
-                                                  left: 20, top: 5, bottom: 5),
-                                              child: Text('Destination Address',
-                                                  style: Theme.of(context)
-                                                      .textTheme
-                                                      .caption
-                                                      ?.copyWith(
-                                                          fontSize: 14,
-                                                          fontWeight:
-                                                              FontWeight.w500,
-                                                          letterSpacing: 0.06,
-                                                          color: kMainColor)),
-                                            ),
-                                            Padding(
-                                              padding: const EdgeInsets.only(
-                                                  right: 10.0, left: 20),
-                                              child: Row(
-                                                // mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                                children: <Widget>[
-                                                  Icon(
-                                                    Icons.location_city,
-                                                    size: 30,
-                                                  ),
-                                                  SizedBox(
-                                                    width: 20,
-                                                  ),
-                                                  Expanded(
-                                                    child: Column(
-                                                      crossAxisAlignment:
-                                                          CrossAxisAlignment
-                                                              .start,
-                                                      children: <Widget>[
-                                                        Text(
-                                                          '${parcelOrder[index].destination_name}',
-                                                          style: orderMapAppBarTextStyle
-                                                              .copyWith(
-                                                                  fontSize:
-                                                                      10.0,
-                                                                  letterSpacing:
-                                                                      0.05),
-                                                        ),
-                                                        SizedBox(
-                                                          height: 5.0,
-                                                        ),
-                                                        Text(
-                                                          '${parcelOrder[index].destination_add}',
-                                                          style: Theme.of(
-                                                                  context)
-                                                              .textTheme
-                                                              .caption
-                                                              ?.copyWith(
-                                                                  fontSize:
-                                                                      10.5,
-                                                                  letterSpacing:
-                                                                      0.05),
-                                                        ),
-                                                      ],
-                                                    ),
-                                                  ),
-                                                  FittedBox(
-                                                    fit: BoxFit.fill,
-                                                    child: Row(
-                                                      children: <Widget>[
-                                                        IconButton(
-                                                          icon: Icon(
-                                                            Icons.phone,
-                                                            color: kMainColor,
-                                                            size: 15.0,
-                                                          ),
-                                                          onPressed: () {
-                                                            _launchURL(
-                                                                "tel://${parcelOrder[index].destination_phone}");
-                                                          },
-                                                        ),
-                                                      ],
-                                                    ),
-                                                  ),
-                                                ],
-                                              ),
-                                            ),
-                                            SizedBox(
-                                              height: 10,
-                                            ),
-                                            Visibility(
-                                                visible: (parcelOrder[index]
-                                                                .order_status ==
-                                                            'Out for delivery' ||
+                                                    child: ListTile(
+                                                      title: Text(
                                                         parcelOrder[index]
-                                                                .order_status ==
-                                                            'Out For Delivery')
-                                                    ? true
-                                                    : false,
+                                                            .user_name,
+                                                        style:
+                                                            orderMapAppBarTextStyle
+                                                                .copyWith(
+                                                                    letterSpacing:
+                                                                        0.07),
+                                                        textAlign: TextAlign
+                                                            .start, // Align text to start
+                                                      ),
+
+                                                      // subtitle: Text(
+                                                      //   '${parcelOrder[index].pickup_date}',
+                                                      //   style: Theme.of(
+                                                      //           context)
+                                                      //       .textTheme
+                                                      //       .headline6
+                                                      //       ?.copyWith(
+                                                      //           fontSize:
+                                                      //               11.7,
+                                                      //           letterSpacing:
+                                                      //               0.06,
+                                                      //           color: Color(
+                                                      //               0xffc1c1c1)),
+                                                      // ),
+                                                      subtitle:
+                                                          Text.rich(TextSpan(
+                                                        text:
+                                                            'Order Id - #${parcelOrder[index].cart_id} / ',
+                                                        style:
+                                                            orderMapAppBarTextStyle
+                                                                .copyWith(
+                                                                    letterSpacing:
+                                                                        0.07),
+                                                        children: <TextSpan>[
+                                                          TextSpan(
+                                                              text:
+                                                                  ' ${parcelOrder[index].pickup_date}',
+                                                              style: Theme.of(
+                                                                      context)
+                                                                  .textTheme
+                                                                  .headline6
+                                                                  ?.copyWith(
+                                                                      fontSize:
+                                                                          11.7,
+                                                                      letterSpacing:
+                                                                          0.06,
+                                                                      color: Color(
+                                                                          0xffc1c1c1)),
+                                                              recognizer:
+                                                                  TapGestureRecognizer()
+                                                                    ..onTap =
+                                                                        () {}),
+                                                        ],
+                                                      )),
+
+                                                      trailing: Column(
+                                                        mainAxisAlignment:
+                                                            MainAxisAlignment
+                                                                .center,
+                                                        children: <Widget>[
+                                                          Text(
+                                                            '${parcelOrder[index].order_status}',
+                                                            style: orderMapAppBarTextStyle
+                                                                .copyWith(
+                                                                    color:
+                                                                        kMainColor),
+                                                          ),
+                                                          SizedBox(height: 7.0),
+                                                          Text(
+                                                            '$currency ${(double.parse('${double.parse('${parcelOrder[index].distance}').toStringAsFixed(2)}') > 1) ? (double.parse('${parcelOrder[index].charges}') * double.parse('${double.parse('${parcelOrder[index].distance}').toStringAsFixed(2)}')) : double.parse('${parcelOrder[index].charges}')}',
+                                                            style: Theme.of(
+                                                                    context)
+                                                                .textTheme
+                                                                .headline6
+                                                                ?.copyWith(
+                                                                    fontSize:
+                                                                        11.7,
+                                                                    letterSpacing:
+                                                                        0.06,
+                                                                    color: Color(
+                                                                        0xffc1c1c1)),
+                                                          )
+                                                        ],
+                                                      ),
+                                                    ),
+                                                  )
+                                                ],
+                                              ),
+                                              Container(
+                                                width: MediaQuery.of(context)
+                                                    .size
+                                                    .width,
+                                                alignment: Alignment.centerLeft,
+                                                padding:
+                                                    EdgeInsets.only(left: 20),
+                                                color: kCardBackgroundColor,
                                                 child: Column(
                                                   crossAxisAlignment:
                                                       CrossAxisAlignment.start,
                                                   children: [
-                                                    Container(
-                                                      width:
-                                                          MediaQuery.of(context)
-                                                              .size
-                                                              .width,
-                                                      alignment:
-                                                          Alignment.centerLeft,
-                                                      padding: EdgeInsets.only(
-                                                          left: 20),
-                                                      color:
-                                                          kCardBackgroundColor,
+                                                    SizedBox(
+                                                      height: 5,
+                                                    ),
+                                                    Text('Pickup and Destination',
+                                                        style: TextStyle(
+                                                            fontSize: 14)),
+                                                    SizedBox(
+                                                      height: 5,
+                                                    ),
+                                                  ],
+                                                ),
+                                              ),
+                                              Container(
+                                                width: MediaQuery.of(context)
+                                                    .size
+                                                    .width,
+                                                padding: const EdgeInsets.only(
+                                                    left: 20, top: 5, bottom: 5),
+                                                child: Text('Vendor Address',
+                                                    style: Theme.of(context)
+                                                        .textTheme
+                                                        .caption
+                                                        ?.copyWith(
+                                                            fontSize: 14,
+                                                            fontWeight:
+                                                                FontWeight.w500,
+                                                            letterSpacing: 0.06,
+                                                            color: kMainColor)),
+                                              ),
+                                              Padding(
+                                                padding: const EdgeInsets.only(
+                                                    right: 10.0, left: 20),
+                                                child: Row(
+                                                  children: <Widget>[
+                                                    Icon(
+                                                      Icons.location_city,
+                                                      size: 30,
+                                                    ),
+                                                    SizedBox(
+                                                      width: 20,
+                                                    ),
+                                                    Expanded(
                                                       child: Column(
                                                         crossAxisAlignment:
                                                             CrossAxisAlignment
                                                                 .start,
-                                                        children: [
+                                                        children: <Widget>[
+                                                          Text(
+                                                            '${parcelOrder[index].vendor_name}',
+                                                            style: orderMapAppBarTextStyle
+                                                                .copyWith(
+                                                                    fontSize:
+                                                                        10.0,
+                                                                    letterSpacing:
+                                                                        0.05),
+                                                          ),
                                                           SizedBox(
-                                                            height: 5,
+                                                            height: 5.0,
                                                           ),
                                                           Text(
-                                                            'Delivery Contact',
-                                                            style: TextStyle(
-                                                                fontSize: 14),
-                                                          ),
-                                                          SizedBox(
-                                                            height: 5,
+                                                            '${parcelOrder[index].vendor_loc}',
+                                                            style: Theme.of(
+                                                                    context)
+                                                                .textTheme
+                                                                .caption
+                                                                ?.copyWith(
+                                                                    fontSize:
+                                                                        10.0,
+                                                                    letterSpacing:
+                                                                        0.05),
                                                           ),
                                                         ],
                                                       ),
                                                     ),
-                                                    Row(
-                                                      mainAxisAlignment:
-                                                          MainAxisAlignment
-                                                              .spaceBetween,
-                                                      children: [
-                                                        Column(
-                                                          crossAxisAlignment:
-                                                              CrossAxisAlignment
-                                                                  .start,
-                                                          children: [
-                                                            Row(
-                                                              children: <Widget>[
-                                                                Padding(
-                                                                  padding: EdgeInsets.only(
-                                                                      left:
-                                                                          36.0,
-                                                                      bottom:
-                                                                          6.0,
-                                                                      top: 12.0,
-                                                                      right:
-                                                                          12.0),
-                                                                  child:
-                                                                      ImageIcon(
-                                                                    AssetImage(
-                                                                        'images/icons/ic_name.png'),
-                                                                    size: 13.3,
-                                                                    color:
-                                                                        kMainColor,
-                                                                  ),
-                                                                ),
-                                                                Text(
-                                                                  '${parcelOrder[index].destination_name}',
-                                                                  style: Theme.of(
-                                                                          context)
-                                                                      .textTheme
-                                                                      .caption
-                                                                      ?.copyWith(
-                                                                          fontSize:
-                                                                              13.0,
-                                                                          letterSpacing:
-                                                                              0.05),
-                                                                ),
-                                                              ],
+                                                    FittedBox(
+                                                      fit: BoxFit.fill,
+                                                      child: Row(
+                                                        children: <Widget>[
+                                                          IconButton(
+                                                            icon: Icon(
+                                                              Icons.phone,
+                                                              color: kMainColor,
+                                                              size: 15.0,
                                                             ),
-                                                            Row(
-                                                              children: <Widget>[
-                                                                Padding(
-                                                                  padding: EdgeInsets.only(
-                                                                      left:
-                                                                          36.0,
-                                                                      bottom:
-                                                                          12.0,
-                                                                      top: 12.0,
-                                                                      right:
-                                                                          12.0),
-                                                                  child:
-                                                                      ImageIcon(
-                                                                    AssetImage(
-                                                                        'images/icons/ic_phone.png'),
-                                                                    size: 13.3,
-                                                                    color:
-                                                                        kMainColor,
-                                                                  ),
-                                                                ),
-                                                                Text(
-                                                                  '${parcelOrder[index].destination_phone}',
-                                                                  style: Theme.of(
-                                                                          context)
-                                                                      .textTheme
-                                                                      .caption
-                                                                      ?.copyWith(
-                                                                          fontSize:
-                                                                              13.0,
-                                                                          letterSpacing:
-                                                                              0.05),
-                                                                ),
-                                                              ],
+                                                            onPressed: () {
+                                                              _launchURL(
+                                                                  "tel://${parcelOrder[index].vendor_phone}");
+                                                            },
+                                                          ),
+                                                        ],
+                                                      ),
+                                                    ),
+                                                  ],
+                                                ),
+                                              ),
+                                              SizedBox(
+                                                height: 5.0,
+                                              ),
+                                              Container(
+                                                width: MediaQuery.of(context)
+                                                    .size
+                                                    .width,
+                                                padding: const EdgeInsets.only(
+                                                    left: 20, top: 5, bottom: 5),
+                                                child: Text('Pickup Address',
+                                                    style: Theme.of(context)
+                                                        .textTheme
+                                                        .caption
+                                                        ?.copyWith(
+                                                            fontSize: 14,
+                                                            fontWeight:
+                                                                FontWeight.w500,
+                                                            letterSpacing: 0.06,
+                                                            color: kMainColor)),
+                                              ),
+                                              Padding(
+                                                padding: const EdgeInsets.only(
+                                                    right: 10.0, left: 20),
+                                                child: Row(
+                                                  children: <Widget>[
+                                                    Icon(
+                                                      Icons.location_city,
+                                                      size: 30,
+                                                    ),
+                                                    SizedBox(
+                                                      width: 20,
+                                                    ),
+                                                    Expanded(
+                                                      child: Column(
+                                                        crossAxisAlignment:
+                                                            CrossAxisAlignment
+                                                                .start,
+                                                        children: <Widget>[
+                                                          Text(
+                                                            '${parcelOrder[index].source_name}',
+                                                            style: orderMapAppBarTextStyle
+                                                                .copyWith(
+                                                                    fontSize:
+                                                                        10.0,
+                                                                    letterSpacing:
+                                                                        0.05),
+                                                          ),
+                                                          SizedBox(
+                                                            height: 5.0,
+                                                          ),
+                                                          Text(
+                                                            '${parcelOrder[index].source_add}',
+                                                            style: Theme.of(
+                                                                    context)
+                                                                .textTheme
+                                                                .caption
+                                                                ?.copyWith(
+                                                                    fontSize:
+                                                                        10.5,
+                                                                    letterSpacing:
+                                                                        0.05),
+                                                          ),
+                                                        ],
+                                                      ),
+                                                    ),
+                                                    FittedBox(
+                                                      fit: BoxFit.fill,
+                                                      child: Row(
+                                                        children: <Widget>[
+                                                          IconButton(
+                                                            icon: Icon(
+                                                              Icons.phone,
+                                                              color: kMainColor,
+                                                              size: 15.0,
                                                             ),
-                                                          ],
-                                                        ),
-                                                        Padding(
-                                                          padding:
-                                                              EdgeInsets.only(
-                                                                  right: 10),
-                                                          child:
-                                                              GestureDetector(
-                                                            onTap: () {
+                                                            onPressed: () {
+                                                              _launchURL(
+                                                                  "tel://${parcelOrder[index].source_phone}");
+                                                            },
+                                                          ),
+                                                        ],
+                                                      ),
+                                                    ),
+                                                  ],
+                                                ),
+                                              ),
+                                              Container(
+                                                width: MediaQuery.of(context)
+                                                    .size
+                                                    .width,
+                                                padding: const EdgeInsets.only(
+                                                    left: 20, top: 5, bottom: 5),
+                                                child: Text('Destination Address',
+                                                    style: Theme.of(context)
+                                                        .textTheme
+                                                        .caption
+                                                        ?.copyWith(
+                                                            fontSize: 14,
+                                                            fontWeight:
+                                                                FontWeight.w500,
+                                                            letterSpacing: 0.06,
+                                                            color: kMainColor)),
+                                              ),
+                                              Padding(
+                                                padding: const EdgeInsets.only(
+                                                    right: 10.0, left: 20),
+                                                child: Row(
+                                                  // mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                  children: <Widget>[
+                                                    Icon(
+                                                      Icons.location_city,
+                                                      size: 30,
+                                                    ),
+                                                    SizedBox(
+                                                      width: 20,
+                                                    ),
+                                                    Expanded(
+                                                      child: Column(
+                                                        crossAxisAlignment:
+                                                            CrossAxisAlignment
+                                                                .start,
+                                                        children: <Widget>[
+                                                          Text(
+                                                            '${parcelOrder[index].destination_name}',
+                                                            style: orderMapAppBarTextStyle
+                                                                .copyWith(
+                                                                    fontSize:
+                                                                        10.0,
+                                                                    letterSpacing:
+                                                                        0.05),
+                                                          ),
+                                                          SizedBox(
+                                                            height: 5.0,
+                                                          ),
+                                                          Text(
+                                                            '${parcelOrder[index].destination_add}',
+                                                            style: Theme.of(
+                                                                    context)
+                                                                .textTheme
+                                                                .caption
+                                                                ?.copyWith(
+                                                                    fontSize:
+                                                                        10.5,
+                                                                    letterSpacing:
+                                                                        0.05),
+                                                          ),
+                                                        ],
+                                                      ),
+                                                    ),
+                                                    FittedBox(
+                                                      fit: BoxFit.fill,
+                                                      child: Row(
+                                                        children: <Widget>[
+                                                          IconButton(
+                                                            icon: Icon(
+                                                              Icons.phone,
+                                                              color: kMainColor,
+                                                              size: 15.0,
+                                                            ),
+                                                            onPressed: () {
                                                               _launchURL(
                                                                   "tel://${parcelOrder[index].destination_phone}");
                                                             },
-                                                            behavior:
-                                                                HitTestBehavior
-                                                                    .opaque,
-                                                            child: Card(
-                                                              elevation: 8,
-                                                              clipBehavior:
-                                                                  Clip.hardEdge,
-                                                              shape: RoundedRectangleBorder(
-                                                                  borderRadius:
-                                                                      BorderRadius
-                                                                          .circular(
-                                                                              50)),
-                                                              child:
-                                                                  CircleAvatar(
-                                                                backgroundColor:
-                                                                    kMainTextColor
-                                                                        .withOpacity(
-                                                                            0.2),
-                                                                child: Icon(
-                                                                  Icons.call,
-                                                                  color: kGreen,
+                                                          ),
+                                                        ],
+                                                      ),
+                                                    ),
+                                                  ],
+                                                ),
+                                              ),
+                                              SizedBox(
+                                                height: 10,
+                                              ),
+                                              Visibility(
+                                                  visible: (parcelOrder[index]
+                                                                  .order_status ==
+                                                              'Out for delivery' ||
+                                                          parcelOrder[index]
+                                                                  .order_status ==
+                                                              'Out For Delivery')
+                                                      ? true
+                                                      : false,
+                                                  child: Column(
+                                                    crossAxisAlignment:
+                                                        CrossAxisAlignment.start,
+                                                    children: [
+                                                      Container(
+                                                        width:
+                                                            MediaQuery.of(context)
+                                                                .size
+                                                                .width,
+                                                        alignment:
+                                                            Alignment.centerLeft,
+                                                        padding: EdgeInsets.only(
+                                                            left: 20),
+                                                        color:
+                                                            kCardBackgroundColor,
+                                                        child: Column(
+                                                          crossAxisAlignment:
+                                                              CrossAxisAlignment
+                                                                  .start,
+                                                          children: [
+                                                            SizedBox(
+                                                              height: 5,
+                                                            ),
+                                                            Text(
+                                                              'Delivery Contact',
+                                                              style: TextStyle(
+                                                                  fontSize: 14),
+                                                            ),
+                                                            SizedBox(
+                                                              height: 5,
+                                                            ),
+                                                          ],
+                                                        ),
+                                                      ),
+                                                      Row(
+                                                        mainAxisAlignment:
+                                                            MainAxisAlignment
+                                                                .spaceBetween,
+                                                        children: [
+                                                          Column(
+                                                            crossAxisAlignment:
+                                                                CrossAxisAlignment
+                                                                    .start,
+                                                            children: [
+                                                              Row(
+                                                                children: <Widget>[
+                                                                  Padding(
+                                                                    padding: EdgeInsets.only(
+                                                                        left:
+                                                                            36.0,
+                                                                        bottom:
+                                                                            6.0,
+                                                                        top: 12.0,
+                                                                        right:
+                                                                            12.0),
+                                                                    child:
+                                                                        ImageIcon(
+                                                                      AssetImage(
+                                                                          'images/icons/ic_name.png'),
+                                                                      size: 13.3,
+                                                                      color:
+                                                                          kMainColor,
+                                                                    ),
+                                                                  ),
+                                                                  Text(
+                                                                    '${parcelOrder[index].destination_name}',
+                                                                    style: Theme.of(
+                                                                            context)
+                                                                        .textTheme
+                                                                        .caption
+                                                                        ?.copyWith(
+                                                                            fontSize:
+                                                                                13.0,
+                                                                            letterSpacing:
+                                                                                0.05),
+                                                                  ),
+                                                                ],
+                                                              ),
+                                                              Row(
+                                                                children: <Widget>[
+                                                                  Padding(
+                                                                    padding: EdgeInsets.only(
+                                                                        left:
+                                                                            36.0,
+                                                                        bottom:
+                                                                            12.0,
+                                                                        top: 12.0,
+                                                                        right:
+                                                                            12.0),
+                                                                    child:
+                                                                        ImageIcon(
+                                                                      AssetImage(
+                                                                          'images/icons/ic_phone.png'),
+                                                                      size: 13.3,
+                                                                      color:
+                                                                          kMainColor,
+                                                                    ),
+                                                                  ),
+                                                                  Text(
+                                                                    '${parcelOrder[index].destination_phone}',
+                                                                    style: Theme.of(
+                                                                            context)
+                                                                        .textTheme
+                                                                        .caption
+                                                                        ?.copyWith(
+                                                                            fontSize:
+                                                                                13.0,
+                                                                            letterSpacing:
+                                                                                0.05),
+                                                                  ),
+                                                                ],
+                                                              ),
+                                                            ],
+                                                          ),
+                                                          Padding(
+                                                            padding:
+                                                                EdgeInsets.only(
+                                                                    right: 10),
+                                                            child:
+                                                                GestureDetector(
+                                                              onTap: () {
+                                                                _launchURL(
+                                                                    "tel://${parcelOrder[index].destination_phone}");
+                                                              },
+                                                              behavior:
+                                                                  HitTestBehavior
+                                                                      .opaque,
+                                                              child: Card(
+                                                                elevation: 8,
+                                                                clipBehavior:
+                                                                    Clip.hardEdge,
+                                                                shape: RoundedRectangleBorder(
+                                                                    borderRadius:
+                                                                        BorderRadius
+                                                                            .circular(
+                                                                                50)),
+                                                                child:
+                                                                    CircleAvatar(
+                                                                  backgroundColor:
+                                                                      kMainTextColor
+                                                                          .withOpacity(
+                                                                              0.2),
+                                                                  child: Icon(
+                                                                    Icons.call,
+                                                                    color: kGreen,
+                                                                  ),
+                                                                ),
+                                                              ),
+                                                            ),
+                                                          )
+                                                        ],
+                                                      )
+                                                    ],
+                                                  )),
+                                              Visibility(
+                                                  visible: (parcelOrder[index]
+                                                                  .order_status ==
+                                                              'Out for delivery' ||
+                                                          parcelOrder[index]
+                                                                  .order_status ==
+                                                              'Out For Delivery')
+                                                      ? true
+                                                      : false,
+                                                  // visible:true,
+                                                  child: Column(
+                                                    children: [
+                                                      SizedBox(
+                                                        height: 5,
+                                                      ),
+                                                      Row(
+                                                        mainAxisAlignment:
+                                                            MainAxisAlignment
+                                                                .center,
+                                                        children: [
+                                                          Padding(
+                                                            padding: EdgeInsets
+                                                                .symmetric(
+                                                                    horizontal:
+                                                                        20,
+                                                                    vertical: 15),
+                                                            child: ElevatedButton(
+                                                              onPressed: () {
+                                                                Navigator.pushNamed(
+                                                                    context,
+                                                                    PageRoutes
+                                                                        .itemDetailsparcel,
+                                                                    arguments: {
+                                                                      "cart_id":
+                                                                          '${parcelOrder[index].cart_id}',
+                                                                      "itemDetails":
+                                                                          parcelOrder[
+                                                                              index],
+                                                                      "currency":
+                                                                          currency
+                                                                    });
+                                                              },
+                                                              child: Text(
+                                                                'Item Detail\'s',
+                                                                textAlign:
+                                                                    TextAlign
+                                                                        .center,
+                                                                style: TextStyle(
+                                                                  fontSize: 13,
+                                                                  color:
+                                                                      kWhiteColor,
                                                                 ),
                                                               ),
                                                             ),
                                                           ),
-                                                        )
-                                                      ],
-                                                    )
-                                                  ],
-                                                )),
-                                            Visibility(
-                                                visible: (parcelOrder[index]
-                                                                .order_status ==
-                                                            'Out for delivery' ||
-                                                        parcelOrder[index]
-                                                                .order_status ==
-                                                            'Out For Delivery')
-                                                    ? true
-                                                    : false,
-                                                // visible:true,
-                                                child: Column(
-                                                  children: [
-                                                    SizedBox(
-                                                      height: 5,
-                                                    ),
-                                                    Row(
-                                                      mainAxisAlignment:
-                                                          MainAxisAlignment
-                                                              .center,
-                                                      children: [
-                                                        Padding(
-                                                          padding: EdgeInsets
-                                                              .symmetric(
-                                                                  horizontal:
-                                                                      20,
-                                                                  vertical: 15),
-                                                          child: ElevatedButton(
-                                                            onPressed: () {
-                                                              Navigator.pushNamed(
-                                                                  context,
-                                                                  PageRoutes
-                                                                      .itemDetailsparcel,
-                                                                  arguments: {
-                                                                    "cart_id":
-                                                                        '${parcelOrder[index].cart_id}',
-                                                                    "itemDetails":
-                                                                        parcelOrder[
-                                                                            index],
-                                                                    "currency":
-                                                                        currency
-                                                                  });
-                                                            },
-                                                            child: Text(
-                                                              'Item Detail\'s',
-                                                              textAlign:
-                                                                  TextAlign
-                                                                      .center,
-                                                              style: TextStyle(
-                                                                fontSize: 13,
-                                                                color:
-                                                                    kWhiteColor,
+                                                          SizedBox(
+                                                            width: 5,
+                                                          ),
+                                                          Padding(
+                                                            padding: EdgeInsets
+                                                                .symmetric(
+                                                                    horizontal:
+                                                                        20,
+                                                                    vertical: 15),
+                                                            child: ElevatedButton(
+                                                              onPressed: () {
+                                                                _getDirection(
+                                                                    'https://www.google.com/maps/search/?api=1&query=${parcelOrder[index].destination_lat},${parcelOrder[index].destination_lng}');
+                                                              },
+                                                              child: Text(
+                                                                'Get Direction',
+                                                                textAlign:
+                                                                    TextAlign
+                                                                        .center,
+                                                                style: TextStyle(
+                                                                    fontSize: 13,
+                                                                    color:
+                                                                        kWhiteColor,
+                                                                    fontWeight:
+                                                                        FontWeight
+                                                                            .w600),
                                                               ),
                                                             ),
-                                                          ),
-                                                        ),
-                                                        SizedBox(
-                                                          width: 5,
-                                                        ),
-                                                        Padding(
-                                                          padding: EdgeInsets
-                                                              .symmetric(
-                                                                  horizontal:
-                                                                      20,
-                                                                  vertical: 15),
-                                                          child: ElevatedButton(
-                                                            onPressed: () {
-                                                              _getDirection(
-                                                                  'https://www.google.com/maps/search/?api=1&query=${parcelOrder[index].destination_lat},${parcelOrder[index].destination_lng}');
-                                                            },
-                                                            child: Text(
-                                                              'Get Direction',
-                                                              textAlign:
-                                                                  TextAlign
-                                                                      .center,
-                                                              style: TextStyle(
-                                                                  fontSize: 13,
-                                                                  color:
-                                                                      kWhiteColor,
-                                                                  fontWeight:
-                                                                      FontWeight
-                                                                          .w600),
-                                                            ),
-                                                          ),
-                                                        )
-                                                      ],
-                                                    ),
-                                                    SizedBox(
-                                                      height: 5,
-                                                    ),
-                                                  ],
-                                                ))
-                                          ],
+                                                          )
+                                                        ],
+                                                      ),
+                                                      SizedBox(
+                                                        height: 5,
+                                                      ),
+                                                    ],
+                                                  ))
+                                            ],
+                                          ),
                                         ),
                                       ),
-                                    ),
-                                  );
-                                },
-                                separatorBuilder: (context, index) {
-                                  return Divider(
-                                    height: 8,
-                                    color: Colors.transparent,
-                                  );
-                                },
-                              ),
-                              SizedBox(
-                                height: 10,
-                              ),
-                            ],
-                          ),
-                        )
-                      : Container(),
-                ],
+                                    );
+                                  },
+                                  separatorBuilder: (context, index) {
+                                    return Divider(
+                                      height: 8,
+                                      color: Colors.transparent,
+                                    );
+                                  },
+                                ),
+                                SizedBox(
+                                  height: 10,
+                                ),
+                              ],
+                            ),
+                          )
+                        : Container(),
+                  ],
+                ),
               ),
               // Column(
               //   children: [

@@ -1,11 +1,11 @@
-// var baseUrl = "https://jhatfat.com/api/";
-// var imageBaseUrl = "https://jhatfat.com/";
+var baseUrl = "https://jhatfat.com/api/";
+var imageBaseUrl = "https://jhatfat.com/";
 
 // var baseUrl = "http://192.168.1.6/jhatfat/api/";
 // var imageBaseUrl = "http://192.168.1.6/jhatfat/";
 
-var baseUrl = "http://192.168.1.9/jhatfat3/api/";
-var imageBaseUrl = "http://192.168.1.9/jhatfat3/";
+// var baseUrl = "http://192.168.1.9/jhatfat3/api/";
+// var imageBaseUrl = "http://192.168.1.9/jhatfat3/";
 
 var driverlogin = baseUrl + "driverlogin";
 var delievery_boy_phone_verify = baseUrl + "delievery_boy_phone_verify";

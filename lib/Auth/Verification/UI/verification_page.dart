@@ -242,15 +242,19 @@ class _OtpVerifyState extends State<OtpVerify> {
                       showDialogBox = true;
                     });
                   }
-                  if(contact == "9988776655"){
-                    print("First service hit");
-                    hitService("123456", context);
-                  }else{
-                    print("Second service hit");
-                    // verifyOtp();
-                    hitService("123456", context);
 
-                  }
+                  if (isLoading)
+                    CircularProgressIndicator();
+                  hitService("123456", context);
+                  // if(contact == "9988776655"){
+                  //   print("First service hit");
+                  //   hitService("123456", context);
+                  // }else{
+                  //   print("Second service hit");
+                  //   // verifyOtp();
+                  //   hitService("123456", context);
+                  //
+                  // }
                   // /*verifyOtp();*/
                 },
                 child: Container(
@@ -316,6 +320,9 @@ class _OtpVerifyState extends State<OtpVerify> {
               CurrencyData.fromJson(jsonData['currency']);
               prefs.setString("curency", '${currencyData.currency_sign}');
             }
+            widget.onVerificationDone();
+
+
             Fluttertoast.showToast(
                 msg: jsonData['message'],
                 toastLength: Toast.LENGTH_SHORT,
@@ -325,7 +332,8 @@ class _OtpVerifyState extends State<OtpVerify> {
                 textColor: Colors.white,
                 fontSize: 14.0
             );
-            widget.onVerificationDone();
+
+
           } else {
             prefs.setInt("phoneverifed", 0);
             prefs.setBool("islogin", false);
