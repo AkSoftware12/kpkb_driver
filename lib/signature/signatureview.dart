@@ -37,6 +37,7 @@ class SignatureViewState extends State<SignatureView> {
   dynamic dlat;
   dynamic dlng;
   dynamic remprice;
+  dynamic total_price;
   dynamic paymentstatus;
   dynamic paymentMethod;
   dynamic distance;
@@ -103,6 +104,7 @@ class SignatureViewState extends State<SignatureView> {
       dlat = dataObject['dlat'];
       dlng = dataObject['dlng'];
       remprice = dataObject['remprice'];
+      total_price = dataObject['total_price'];
       paymentstatus = dataObject['paymentstatus'];
       paymentMethod = dataObject['paymentMethod'];
       ui_type = dataObject['ui_type'];

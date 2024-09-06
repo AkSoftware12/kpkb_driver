@@ -1496,7 +1496,7 @@ class _AccountPageState extends State<AccountPage>
                                                 "itemDetails": restOrder[index]
                                                     .order_details,
                                                 "remprice": restOrder[index]
-                                                    .remaining_price,
+                                                    .total_price,
                                                 "paymentstatus": restOrder[index]
                                                     .payment_status,
                                                 "paymentMethod": restOrder[index]
@@ -1541,8 +1541,8 @@ class _AccountPageState extends State<AccountPage>
                                                     restOrder[index].user_phone,
                                                 "itemDetails": restOrder[index]
                                                     .order_details,
-                                                "remprice": restOrder[index]
-                                                    .remaining_price,
+                                                "remprice": restOrder[index].total_price,
+                                                "total_price": restOrder[index].total_price,
                                                 "paymentstatus": restOrder[index]
                                                     .payment_status,
                                                 "paymentMethod": restOrder[index]
@@ -1588,7 +1588,7 @@ class _AccountPageState extends State<AccountPage>
                                                 "itemDetails": restOrder[index]
                                                     .order_details,
                                                 "remprice": restOrder[index]
-                                                    .remaining_price,
+                                                    .total_price,
                                                 "paymentstatus": restOrder[index]
                                                     .payment_status,
                                                 "paymentMethod": restOrder[index]
@@ -1698,7 +1698,7 @@ class _AccountPageState extends State<AccountPage>
                                                           ),
                                                           SizedBox(height: 7.0),
                                                           Text(
-                                                            '${restOrder[index].order_details.length} items | $currency ${restOrder[index].remaining_price}',
+                                                            '${restOrder[index].order_details.length} items | $currency ${restOrder[index].total_price}',
                                                             style: Theme.of(
                                                                     context)
                                                                 .textTheme

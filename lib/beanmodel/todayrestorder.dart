@@ -15,6 +15,7 @@ class TodayRestaurantOrder {
   dynamic user_name;
   dynamic user_phone;
   dynamic remaining_price;
+  dynamic total_price;
   dynamic delivery_boy_name;
   dynamic delivery_boy_phone;
   dynamic delivery_date;
@@ -42,6 +43,7 @@ class TodayRestaurantOrder {
       this.user_name,
       this.user_phone,
       this.remaining_price,
+      this.total_price,
       this.delivery_boy_name,
       this.delivery_boy_phone,
       this.delivery_date,
@@ -82,6 +84,7 @@ class TodayRestaurantOrder {
         json['user_name'],
         json['user_phone'],
         json['remaining_price'],
+        json['total_price'],
         json['delivery_boy_name'],
         json['delivery_boy_phone'],
         json['delivery_date'],
@@ -95,7 +98,7 @@ class TodayRestaurantOrder {
 
   @override
   String toString() {
-    return '{payment_method: $payment_method, payment_status: $payment_status, user_address: $user_address, order_status: $order_status, vendor_name: $vendor_name, vendor_lat: $vendor_lat, vendor_lng: $vendor_lng, vendor_address: $vendor_address, user_lat: $user_lat, user_lng: $user_lng, dboy_lat: $dboy_lat, dboy_lng: $dboy_lng, cart_id: $cart_id, user_name: $user_name, user_phone: $user_phone, remaining_price: $remaining_price, delivery_boy_name: $delivery_boy_name, delivery_boy_phone: $delivery_boy_phone, delivery_date: $delivery_date, time_slot: $time_slot, order_details: $order_details, addons: $addons, user_id: $user_id}';
+    return '{payment_method: $payment_method, payment_status: $payment_status, user_address: $user_address, order_status: $order_status, vendor_name: $vendor_name, vendor_lat: $vendor_lat, vendor_lng: $vendor_lng, vendor_address: $vendor_address, user_lat: $user_lat, user_lng: $user_lng, dboy_lat: $dboy_lat, dboy_lng: $dboy_lng, cart_id: $cart_id, user_name: $user_name, user_phone: $user_phone, remaining_price: $remaining_price, total_price: $total_price, delivery_boy_name: $delivery_boy_name, delivery_boy_phone: $delivery_boy_phone, delivery_date: $delivery_date, time_slot: $time_slot, order_details: $order_details, addons: $addons, user_id: $user_id}';
   }
 }
 

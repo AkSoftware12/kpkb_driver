@@ -49,6 +49,7 @@ class _AcceptedRestBodyState extends State<AcceptedBodyRest> {
   dynamic userlat;
   dynamic userlng;
   dynamic remprice;
+  dynamic total_price;
   dynamic paymentstatus;
   dynamic paymentMethod;
   dynamic user_id;
@@ -128,6 +129,7 @@ class _AcceptedRestBodyState extends State<AcceptedBodyRest> {
       userlat = dataObject['userlat'];
       userlng = dataObject['userlng'];
       remprice = dataObject['remprice'];
+      total_price = dataObject['total_price'];
       paymentstatus = dataObject['paymentstatus'];
       paymentMethod = dataObject['paymentMethod'];
       user_id = dataObject['user_id'];
@@ -431,7 +433,8 @@ class _AcceptedRestBodyState extends State<AcceptedBodyRest> {
     );
   }
 
-  void hitService(cartid, ProgressDialog pr) async {
+  void hitService(cartid,
+      ProgressDialog pr) async {
 
     var url = resturant_delivery_out;
     var client = http.Client();
@@ -465,6 +468,7 @@ class _AcceptedRestBodyState extends State<AcceptedBodyRest> {
             "userphone": userphone,
             "itemDetails": orderDeatisSub,
             "remprice": remprice,
+            "total_price": total_price,
             "paymentstatus": paymentstatus,
             "paymentMethod": paymentMethod,
             "user_id": user_id,

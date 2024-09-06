@@ -45,6 +45,7 @@ class _OnWayBodyRestState extends State<OnWayBodyRest> {
   dynamic userlat;
   dynamic userlng;
   dynamic remprice;
+  dynamic total_price;
   dynamic paymentstatus;
   dynamic paymentMethod;
   dynamic user_id;
@@ -136,6 +137,7 @@ class _OnWayBodyRestState extends State<OnWayBodyRest> {
       userlat = dataObject['userlat'];
       userlng = dataObject['userlng'];
       remprice = dataObject['remprice'];
+      total_price = dataObject['total_price'];
       paymentstatus = dataObject['paymentstatus'];
       paymentMethod = dataObject['paymentMethod'];
       user_id = dataObject['user_id'];
@@ -555,6 +557,7 @@ class _OnWayBodyRestState extends State<OnWayBodyRest> {
                                   "userAddress": userAddress,
                                   "userphone": userphone,
                                   "remprice": remprice,
+                                  "total_price": total_price,
                                   "paymentstatus": paymentstatus,
                                   "paymentMethod": paymentMethod,
                                   "ui_type": "2",

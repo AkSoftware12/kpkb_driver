@@ -341,6 +341,7 @@ class _NewDeliveryRestBodyState extends State<NewDeliveryRestBody> {
                 "userphone": userphone,
                 "itemDetails": orderDeatisSub,
                 "remprice": remprice,
+                "remprice": remprice,
                 "paymentstatus": paymentstatus,
                 "paymentMethod": paymentMethod,
                 "user_id": user_id,
