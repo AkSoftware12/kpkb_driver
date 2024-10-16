@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:driver/Account/UI/account_page.dart';
 import 'package:driver/Auth/login_navigator.dart';
@@ -17,12 +18,19 @@ import 'package:flutter_ringtone_player/flutter_ringtone_player.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-
+class MyHttpOverrides extends HttpOverrides{
+  @override
+  HttpClient createHttpClient(SecurityContext? context){
+    return super.createHttpClient(context)
+      ..badCertificateCallback = (X509Certificate cert, String host, int port)=> true;
+  }
+}
 Future<void> _backgroundHandler(RemoteMessage message) async {
   FlutterRingtonePlayer.play(fromAsset: "images/quack-quack-23777.mp3",asAlarm: true);
 }
 
 Future<void> main() async {
+  HttpOverrides.global = MyHttpOverrides();
   WidgetsFlutterBinding.ensureInitialized();
   setFirebase();
   SharedPreferences prefs = await SharedPreferences.getInstance();
