@@ -934,7 +934,7 @@ class _AccountPageState extends State<AccountPage>
                                                 "itemDetails": todayOrder[index]
                                                     .order_details,
                                                 "remprice": todayOrder[index]
-                                                    .remaining_price,
+                                                    .new_price,
                                                 "paymentstatus": todayOrder[index]
                                                     .payment_status,
                                                 "paymentMethod": todayOrder[index]
@@ -979,7 +979,7 @@ class _AccountPageState extends State<AccountPage>
                                                 "itemDetails": todayOrder[index]
                                                     .order_details,
                                                 "remprice": todayOrder[index]
-                                                    .remaining_price,
+                                                    .new_price,
                                                 "paymentstatus": todayOrder[index]
                                                     .payment_status,
                                                 "paymentMethod": todayOrder[index]
@@ -1024,7 +1024,7 @@ class _AccountPageState extends State<AccountPage>
                                                 "itemDetails": todayOrder[index]
                                                     .order_details,
                                                 "remprice": todayOrder[index]
-                                                    .remaining_price,
+                                                    .new_price,
                                                 "paymentstatus": todayOrder[index]
                                                     .payment_status,
                                                 "paymentMethod": todayOrder[index]
@@ -1132,7 +1132,7 @@ class _AccountPageState extends State<AccountPage>
                                                           ),
                                                           SizedBox(height: 7.0),
                                                           Text(
-                                                            '${todayOrder[index].total_items} items | $currency ${todayOrder[index].remaining_price}',
+                                                            '${todayOrder[index].total_items} items | $currency ${todayOrder[index].new_price}',
                                                             style: Theme.of(
                                                                     context)
                                                                 .textTheme
