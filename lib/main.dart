@@ -1,6 +1,9 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
+import 'package:http/http.dart' as http;
 
+import 'package:device_info_plus/device_info_plus.dart';
 import 'package:driver/Account/UI/account_page.dart';
 import 'package:driver/Auth/login_navigator.dart';
 import 'package:driver/Locale/locales.dart';
@@ -18,6 +21,8 @@ import 'package:flutter_ringtone_player/flutter_ringtone_player.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import 'baseurl/baseurl.dart';
 class MyHttpOverrides extends HttpOverrides{
   @override
   HttpClient createHttpClient(SecurityContext? context){
@@ -32,9 +37,16 @@ Future<void> _backgroundHandler(RemoteMessage message) async {
 Future<void> main() async {
   HttpOverrides.global = MyHttpOverrides();
   WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp();
   setFirebase();
   SharedPreferences prefs = await SharedPreferences.getInstance();
   bool? result = prefs.getBool('islogin');
+
+  String? deviceId = await getDeviceId();
+
+  if (result ?? false) {
+    await updateDeviceId(deviceId!); // Call the function to update device_id on your backend
+  }
   SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
     statusBarColor: kMainTextColor.withOpacity(0.5),
   ));
@@ -45,6 +57,42 @@ Future<void> main() async {
   );
 }
 
+Future<String?> getDeviceId() async {
+  final DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
+  String? deviceId = '';
+
+  if (Platform.isAndroid) {
+    AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
+    final FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance;
+    deviceId = await _firebaseMessaging.getToken();
+    // print('Device id: $deviceToken');
+
+    // deviceId = androidInfo.androidId ?? ''; // Unique Android device ID
+  } else if (Platform.isIOS) {
+    IosDeviceInfo iosInfo = await deviceInfo.iosInfo;
+    deviceId = iosInfo.identifierForVendor ?? ''; // Unique iOS device ID
+  }
+
+  return deviceId;
+}
+Future<void> updateDeviceId(String deviceId) async {
+  SharedPreferences prefs = await SharedPreferences.getInstance();
+  final response = await http.post(
+    Uri.parse(driverlogin), // Replace with your endpoint
+    headers: {'Content-Type': 'application/json'},
+    body: jsonEncode({
+      'phone':  prefs.getString('delivery_boy_phone'),
+      'device_id': deviceId
+    }
+    ),
+  );
+
+  if (response.statusCode == 200) {
+    print('Device ID updated successfully');
+  } else {
+    print('Failed to update Device ID');
+  }
+}
 
 class Home extends StatefulWidget {
 
