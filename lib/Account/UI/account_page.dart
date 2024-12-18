@@ -8565,8 +8565,7 @@ class LogoutTile extends StatelessWidget {
                         backgroundColor: kMainColor,
                       ),
                       onPressed: () async {
-                        SharedPreferences pref =
-                            await SharedPreferences.getInstance();
+                        SharedPreferences pref = await SharedPreferences.getInstance();
                         pref.clear().then((value) {
                           // Navigator.pushReplacement(
                           //   context,
@@ -8577,7 +8576,7 @@ class LogoutTile extends StatelessWidget {
                             Navigator.pushAndRemoveUntil(context,
                                 MaterialPageRoute(builder: (context) {
                               return LoginNavigator();
-                            }), (Route<dynamic> route) => false);
+                            }), (Route<dynamic> route) => true);
                           }
                         });
                       })

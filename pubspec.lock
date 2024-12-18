@@ -749,6 +749,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.11.0"
+  otpless_flutter:
+    dependency: "direct main"
+    description:
+      name: otpless_flutter
+      sha256: ba2bddb9a3bcb90b64ff16b19552567e88b28ac119749f18f16f4bd3d5c0298e
+      url: "https://pub.dev"
+    source: hosted
+    version: "2.2.1"
   package_config:
     dependency: transitive
     description:

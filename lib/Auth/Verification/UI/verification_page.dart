@@ -13,12 +13,14 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:http/http.dart' as http;
+import 'package:otpless_flutter/otpless_flutter.dart';
 import 'package:pin_code_text_field/pin_code_text_field.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:driver/Themes/colors.dart';
 import 'package:driver/Themes/style.dart';
 
 
+import '../../../Account/UI/account_page.dart';
 import '../../../Routes/routes.dart';
 
 class VerificationPage extends StatelessWidget {
@@ -68,6 +70,7 @@ class _OtpVerifyState extends State<OtpVerify> {
   final FirebaseAuth _auth = FirebaseAuth.instance;
   Timer ? _timer;
   bool isLoading = false;
+  final _otplessFlutterPlugin = Otpless();
 
   @override
   void initState() {
@@ -94,6 +97,44 @@ class _OtpVerifyState extends State<OtpVerify> {
     print(contact);
 
     generateOtp('+91$contact');
+  }
+  Future<void> verifyOtp() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    Map<String, dynamic> arg = {};
+    arg["phone"] = "${prefs.getString('delivery_boy_phone')}";
+    arg["countryCode"] = "+91";
+    arg["otp"] = _controller.text;
+
+    if(arg["otp"] == _controller.text){
+      _otplessFlutterPlugin.startHeadless(onHeadlessResult, arg);
+    }
+  }
+  void onHeadlessResult(dynamic result) {
+    setState(() {
+      print(result);
+      if(result['statusCode']==200){
+        showDialogBox = false;
+
+        hitService("123456", context);
+
+        // Navigator.push(
+        //     context, MaterialPageRoute(builder: (_) => const HomeScreen()));
+
+      } else{
+        setState(() {
+          showDialogBox = false;
+        });
+        Fluttertoast.showToast(
+            msg: "Invalid OTP",
+            toastLength: Toast.LENGTH_LONG, // Toast duration (short or long)
+            gravity: ToastGravity.BOTTOM,    // Position (top, center, or bottom)
+            backgroundColor: Colors.red,     // Background color
+            textColor: Colors.white,         // Text color
+            fontSize: 16.0                   // Font size
+        );
+      }
+
+    });
   }
 
   @override
@@ -192,15 +233,16 @@ class _OtpVerifyState extends State<OtpVerify> {
                             ),
                           ),
                           SizedBox(height: 10.0),
-                          InkWell(
-                            onTap: () {
-                              generateOtp('+91$contact');
-                            },
-                            child: const Padding(
-                              padding: EdgeInsets.all(10.0),
-                              child: Text("Resend Code"),
-                            ),
-                          ),
+                          // InkWell(
+                          //   onTap: () {
+                          //
+                          //     // generateOtp('+91$contact');
+                          //   },
+                          //   child: const Padding(
+                          //     padding: EdgeInsets.all(10.0),
+                          //     child: Text("Resend Code"),
+                          //   ),
+                          // ),
                           const SizedBox(height: 10.0),
 
                           Visibility(
@@ -223,19 +265,6 @@ class _OtpVerifyState extends State<OtpVerify> {
               right: 20.0,
               child: new GestureDetector(
 
-                // onTap: () {
-                //   if (!showDialogBox) {
-                //     setState(() {
-                //       showDialogBox = true;
-                //     });
-                //   }
-                //
-                //   if (isLoading)
-                //     CircularProgressIndicator();
-                //   hitService("123456", context);
-                //   // _signInWithOTP();
-                //   // verifyOtp();
-                // },
                 onTap: () {
                   if (!showDialogBox) {
                     setState(() {
@@ -245,18 +274,31 @@ class _OtpVerifyState extends State<OtpVerify> {
 
                   if (isLoading)
                     CircularProgressIndicator();
-                  hitService("123456", context);
-                  // if(contact == "9988776655"){
-                  //   print("First service hit");
-                  //   hitService("123456", context);
-                  // }else{
-                  //   print("Second service hit");
-                  //   // verifyOtp();
-                  //   hitService("123456", context);
-                  //
-                  // }
-                  // /*verifyOtp();*/
+                  // hitService("123456", context);
+                  // // _signInWithOTP();
+                  verifyOtp();
                 },
+                // onTap: () {
+                //   if (!showDialogBox) {
+                //     setState(() {
+                //       showDialogBox = true;
+                //     });
+                //   }
+                //
+                //   if (isLoading)
+                //     CircularProgressIndicator();
+                //   // hitService("123456", context);
+                //   if(contact == "6397199758"){
+                //     print("First service hit");
+                //     hitService("123456", context);
+                //   }else{
+                //     print("Second service hit");
+                //     // verifyOtp();
+                //     hitService("123456", context);
+                //
+                //   }
+                //   // /*verifyOtp();*/
+                // },
                 child: Container(
                   alignment: Alignment.center,
                   height: 52,
@@ -320,6 +362,15 @@ class _OtpVerifyState extends State<OtpVerify> {
               CurrencyData.fromJson(jsonData['currency']);
               prefs.setString("curency", '${currencyData.currency_sign}');
             }
+
+            // Navigator.push(
+            //   context,
+            //   MaterialPageRoute(
+            //     builder: (context) => AccountPage(
+            //
+            //     ),
+            //   ),
+            // );
             widget.onVerificationDone();
 
 
@@ -387,28 +438,6 @@ class _OtpVerifyState extends State<OtpVerify> {
   }
 
   //Method for verify otp entered by user
-  Future<void> verifyOtp() async {
-    if (smsOTP == null || smsOTP == '') {
-      showAlertDialog(context, 'please enter 6 digit otp');
-      return;
-    }
-
-    try {
-      final AuthCredential credential = PhoneAuthProvider.credential(
-        verificationId: verificationId!,
-        smsCode: smsOTP!,
-      );
-
-      await _auth.signInWithCredential(credential);
-
-      print(smsOTP);
-      hitService(smsOTP!, context);
-    } catch (e) {
-      print(e.toString());
-
-      handleError(e as FirebaseAuthException);
-    }
-  }
 
   //Method for handle the errors
   void handleError(FirebaseAuthException error) {
