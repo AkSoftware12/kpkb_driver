@@ -23,7 +23,7 @@ class InsightPage extends StatelessWidget {
         title: Text('Order History',
             style: Theme.of(context)
                 .textTheme
-                .headline4
+                .headlineMedium
                 ?.copyWith(fontWeight: FontWeight.w500)),
         titleSpacing: 0.0,
       ),
@@ -297,12 +297,12 @@ class InsightState extends State<Insight> {
                     padding: EdgeInsets.only(bottom: 8.0),
                     child: Text(
                       '${(cashC != null && cashC!.data.count != null) ? cashC!.data.count : 0}',
-                      style: Theme.of(context).textTheme.headline4,
+                      style: Theme.of(context).textTheme.headlineMedium,
                     ),
                   ),
                   Text(
                     'Orders',
-                    style: Theme.of(context).textTheme.headline6?.copyWith(
+                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
                         fontWeight: FontWeight.w500, color: Color(0xff6a6c74)),
                   ),
                 ],
@@ -315,12 +315,12 @@ class InsightState extends State<Insight> {
               //       padding: EdgeInsets.only(bottom: 8.0),
               //       child: Text(
               //         '68 km',
-              //         style: Theme.of(context).textTheme.headline4,
+              //         style: Theme.of(context).textTheme.headlineMedium,
               //       ),
               //     ),
               //     Text(
               //       'Ride',
-              //       style: Theme.of(context).textTheme.headline6.copyWith(
+              //       style: Theme.of(context).textTheme.titleLarge.copyWith(
               //           fontWeight: FontWeight.w500, color: Color(0xff6a6c74)),
               //     ),
               //   ],
@@ -333,12 +333,12 @@ class InsightState extends State<Insight> {
                     padding: EdgeInsets.only(bottom: 8.0),
                     child: Text(
                       '$currency ${(cashC != null && cashC?.data.sum != null) ? cashC?.data.sum : 0}',
-                      style: Theme.of(context).textTheme.headline4,
+                      style: Theme.of(context).textTheme.headlineMedium,
                     ),
                   ),
                   Text(
                     'Earnings',
-                    style: Theme.of(context).textTheme.headline6?.copyWith(
+                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
                         fontWeight: FontWeight.w500, color: Color(0xff6a6c74)),
                   ),
                 ],
@@ -376,7 +376,7 @@ class InsightState extends State<Insight> {
                                 'Grocery Orders',
                                 style: Theme.of(context)
                                     .textTheme
-                                    .headline6
+                                    .titleLarge
                                     ?.copyWith(
                                         fontWeight: FontWeight.w500,
                                         color: Color(0xff6a6c74),
@@ -427,7 +427,7 @@ class InsightState extends State<Insight> {
                                                     '${todayOrder[index].delivery_date} | ${todayOrder[index].time_slot}',
                                                     style: Theme.of(context)
                                                         .textTheme
-                                                        .headline6
+                                                        .titleLarge
                                                         ?.copyWith(
                                                             fontSize: 11.7,
                                                             letterSpacing: 0.06,
@@ -451,7 +451,7 @@ class InsightState extends State<Insight> {
                                                         '${todayOrder[index].total_items} items | $currency ${todayOrder[index].remaining_price}',
                                                         style: Theme.of(context)
                                                             .textTheme
-                                                            .headline6
+                                                            .titleLarge
                                                             ?.copyWith(
                                                                 fontSize: 11.7,
                                                                 letterSpacing:
@@ -522,7 +522,7 @@ class InsightState extends State<Insight> {
 //                                               style: Theme
 //                                                   .of(context)
 //                                                   .textTheme
-//                                                   .caption
+//                                                   .bodySmall
 //                                                   .copyWith(
 //                                                   fontSize: 13.0, letterSpacing: 0.05),
 //                                             ),
@@ -553,7 +553,7 @@ class InsightState extends State<Insight> {
 //                                               style: Theme
 //                                                   .of(context)
 //                                                   .textTheme
-//                                                   .caption
+//                                                   .bodySmall
 //                                                   .copyWith(
 //                                                   fontSize: 13.0, letterSpacing: 0.05),
 //                                             ),
@@ -651,7 +651,7 @@ class InsightState extends State<Insight> {
                                 'Restaurant Orders',
                                 style: Theme.of(context)
                                     .textTheme
-                                    .headline6
+                                    .titleLarge
                                     ?.copyWith(
                                         fontWeight: FontWeight.w500,
                                         color: Color(0xff6a6c74),
@@ -702,7 +702,7 @@ class InsightState extends State<Insight> {
                                                     '${restaurantOrder[index].delivery_date} | ${restaurantOrder[index].time_slot}',
                                                     style: Theme.of(context)
                                                         .textTheme
-                                                        .headline6
+                                                        .titleLarge
                                                         ?.copyWith(
                                                             fontSize: 11.7,
                                                             letterSpacing: 0.06,
@@ -726,7 +726,7 @@ class InsightState extends State<Insight> {
                                                         '$currency ${restaurantOrder[index].remaining_price}',
                                                         style: Theme.of(context)
                                                             .textTheme
-                                                            .headline6
+                                                            .titleLarge
                                                             ?.copyWith(
                                                                 fontSize: 11.7,
                                                                 letterSpacing:
@@ -792,7 +792,7 @@ class InsightState extends State<Insight> {
                                                   '${restaurantOrder[index].vendor_name}',
                                                   style: Theme.of(context)
                                                       .textTheme
-                                                      .caption
+                                                      .bodySmall
                                                       ?.copyWith(
                                                           fontSize: 10.0,
                                                           letterSpacing: 0.05),
@@ -820,7 +820,7 @@ class InsightState extends State<Insight> {
                                                   '${restaurantOrder[index].user_address}',
                                                   style: Theme.of(context)
                                                       .textTheme
-                                                      .caption
+                                                      .bodySmall
                                                       ?.copyWith(
                                                           fontSize: 10.0,
                                                           letterSpacing: 0.05),
@@ -880,7 +880,7 @@ class InsightState extends State<Insight> {
 //                                               style: Theme
 //                                                   .of(context)
 //                                                   .textTheme
-//                                                   .caption
+//                                                   .bodySmall
 //                                                   .copyWith(
 //                                                   fontSize: 13.0, letterSpacing: 0.05),
 //                                             ),
@@ -911,7 +911,7 @@ class InsightState extends State<Insight> {
 //                                               style: Theme
 //                                                   .of(context)
 //                                                   .textTheme
-//                                                   .caption
+//                                                   .bodySmall
 //                                                   .copyWith(
 //                                                   fontSize: 13.0, letterSpacing: 0.05),
 //                                             ),
@@ -1009,7 +1009,7 @@ class InsightState extends State<Insight> {
                                 'Pharmacy Orders',
                                 style: Theme.of(context)
                                     .textTheme
-                                    .headline6
+                                    .titleLarge
                                     ?.copyWith(
                                         fontWeight: FontWeight.w500,
                                         color: Color(0xff6a6c74),
@@ -1060,7 +1060,7 @@ class InsightState extends State<Insight> {
                                                     '${pharmaOrder[index].delivery_date} | ${pharmaOrder[index].time_slot}',
                                                     style: Theme.of(context)
                                                         .textTheme
-                                                        .headline6
+                                                        .titleLarge
                                                         ?.copyWith(
                                                             fontSize: 11.7,
                                                             letterSpacing: 0.06,
@@ -1084,7 +1084,7 @@ class InsightState extends State<Insight> {
                                                         '$currency ${pharmaOrder[index].remaining_price}',
                                                         style: Theme.of(context)
                                                             .textTheme
-                                                            .headline6
+                                                            .titleLarge
                                                             ?.copyWith(
                                                                 fontSize: 11.7,
                                                                 letterSpacing:
@@ -1150,7 +1150,7 @@ class InsightState extends State<Insight> {
                                                   '${pharmaOrder[index].vendor_name}',
                                                   style: Theme.of(context)
                                                       .textTheme
-                                                      .caption
+                                                      .bodySmall
                                                       ?.copyWith(
                                                           fontSize: 10.0,
                                                           letterSpacing: 0.05),
@@ -1178,7 +1178,7 @@ class InsightState extends State<Insight> {
                                                   '${pharmaOrder[index].user_address}',
                                                   style: Theme.of(context)
                                                       .textTheme
-                                                      .caption
+                                                      .bodySmall
                                                       ?.copyWith(
                                                           fontSize: 10.0,
                                                           letterSpacing: 0.05),
@@ -1213,7 +1213,7 @@ class InsightState extends State<Insight> {
                               'Parcel Orders',
                               style: Theme.of(context)
                                   .textTheme
-                                  .headline6
+                                  .titleLarge
                                   ?.copyWith(
                                       fontWeight: FontWeight.w500,
                                       color: Color(0xff6a6c74),
@@ -1264,7 +1264,7 @@ class InsightState extends State<Insight> {
                                                     '${parcelOrder[index].pickup_date}',
                                                     style: Theme.of(context)
                                                         .textTheme
-                                                        .headline6
+                                                        .titleLarge
                                                         ?.copyWith(
                                                         fontSize: 11.7,
                                                         letterSpacing: 0.06,
@@ -1288,7 +1288,7 @@ class InsightState extends State<Insight> {
                                                         '1 items | $currency ${(double.parse('${double.parse('${parcelOrder[index].distance}').toStringAsFixed(2)}') > 1) ? (double.parse('${parcelOrder[index].charges}') * double.parse('${double.parse('${parcelOrder[index].distance}').toStringAsFixed(2)}')) : double.parse('${parcelOrder[index].charges}')}',
                                                         style: Theme.of(context)
                                                             .textTheme
-                                                            .headline6
+                                                            .titleLarge
                                                             ?.copyWith(
                                                             fontSize: 11.7,
                                                             letterSpacing: 0.06,
@@ -1330,7 +1330,7 @@ class InsightState extends State<Insight> {
                                             child: Text('Vendor Address',
                                                 style: Theme.of(context)
                                                     .textTheme
-                                                    .caption
+                                                    .bodySmall
                                                     ?.copyWith(
                                                     fontSize: 14,
                                                     fontWeight: FontWeight.w500,
@@ -1370,7 +1370,7 @@ class InsightState extends State<Insight> {
                                                         '${parcelOrder[index].vendor_loc}',
                                                         style: Theme.of(context)
                                                             .textTheme
-                                                            .caption
+                                                            .bodySmall
                                                             ?.copyWith(
                                                             fontSize: 10.0,
                                                             letterSpacing:
@@ -1393,7 +1393,7 @@ class InsightState extends State<Insight> {
                                             child: Text('Pickup Address',
                                                 style: Theme.of(context)
                                                     .textTheme
-                                                    .caption
+                                                    .bodySmall
                                                     ?.copyWith(
                                                     fontSize: 14,
                                                     fontWeight: FontWeight.w500,
@@ -1433,7 +1433,7 @@ class InsightState extends State<Insight> {
                                                         '${parcelOrder[index].source_add}',
                                                         style: Theme.of(context)
                                                             .textTheme
-                                                            .caption
+                                                            .bodySmall
                                                             ?.copyWith(
                                                             fontSize: 10.5,
                                                             letterSpacing:
@@ -1453,7 +1453,7 @@ class InsightState extends State<Insight> {
                                             child: Text('Destination Address',
                                                 style: Theme.of(context)
                                                     .textTheme
-                                                    .caption
+                                                    .bodySmall
                                                     ?.copyWith(
                                                     fontSize: 14,
                                                     fontWeight: FontWeight.w500,
@@ -1494,7 +1494,7 @@ class InsightState extends State<Insight> {
                                                         '${parcelOrder[index].destination_add}',
                                                         style: Theme.of(context)
                                                             .textTheme
-                                                            .caption
+                                                            .bodySmall
                                                             ?.copyWith(
                                                             fontSize: 10.5,
                                                             letterSpacing:
@@ -1580,7 +1580,7 @@ class InsightState extends State<Insight> {
                                                                 style: Theme.of(
                                                                     context)
                                                                     .textTheme
-                                                                    .caption
+                                                                    .bodySmall
                                                                     ?.copyWith(
                                                                     fontSize:
                                                                     13.0,
@@ -1612,7 +1612,7 @@ class InsightState extends State<Insight> {
                                                                 style: Theme.of(
                                                                     context)
                                                                     .textTheme
-                                                                    .caption
+                                                                    .bodySmall
                                                                     ?.copyWith(
                                                                     fontSize:
                                                                     13.0,

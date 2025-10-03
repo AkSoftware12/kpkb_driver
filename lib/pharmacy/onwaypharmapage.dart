@@ -124,7 +124,7 @@ class _OnWayBodyPharmaState extends State<OnWayBodyPharma> {
               title: Text('Order - #${cart_id}',
                   style: Theme.of(context)
                       .textTheme
-                      .headline4
+                      .headlineMedium
                       ?.copyWith(fontWeight: FontWeight.w500)),
               actions: <Widget>[
                 Padding(
@@ -137,7 +137,7 @@ class _OnWayBodyPharmaState extends State<OnWayBodyPharma> {
                       size: 13.0,
                     ),
                     label: Text(isOpen ? 'Close' : 'Order Info',
-                        style: Theme.of(context).textTheme.caption?.copyWith(
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
                               fontSize: 11.7,
                               fontWeight: FontWeight.bold,
                             )),
@@ -193,7 +193,7 @@ class _OnWayBodyPharmaState extends State<OnWayBodyPharma> {
                                     '${distance} km ',
                                     style: Theme.of(context)
                                         .textTheme
-                                        .headline6
+                                        .titleLarge
                                         ?.copyWith(
                                             fontSize: 11.7,
                                             letterSpacing: 0.06,
@@ -204,7 +204,7 @@ class _OnWayBodyPharmaState extends State<OnWayBodyPharma> {
                                     '(20 min)',
                                     style: Theme.of(context)
                                         .textTheme
-                                        .headline6
+                                        .titleLarge
                                         ?.copyWith(
                                             fontSize: 11.7,
                                             letterSpacing: 0.06,
@@ -236,7 +236,7 @@ class _OnWayBodyPharmaState extends State<OnWayBodyPharma> {
                                     'Direction',
                                     style: Theme.of(context)
                                         .textTheme
-                                        .caption
+                                        .bodySmall
                                         ?.copyWith(
                                             color: kWhiteColor,
                                             fontWeight: FontWeight.bold,
@@ -281,7 +281,7 @@ class _OnWayBodyPharmaState extends State<OnWayBodyPharma> {
                                   '${vendorAddress}',
                                   style: Theme.of(context)
                                       .textTheme
-                                      .caption
+                                      .bodySmall
                                       ?.copyWith(
                                           fontSize: 10.0, letterSpacing: 0.05),
                                 ),
@@ -340,7 +340,7 @@ class _OnWayBodyPharmaState extends State<OnWayBodyPharma> {
                                 '${userAddress}',
                                 style: Theme.of(context)
                                     .textTheme
-                                    .caption
+                                    .bodySmall
                                     ?.copyWith(
                                         fontSize: 10.0, letterSpacing: 0.05),
                               ),

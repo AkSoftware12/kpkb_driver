@@ -38,58 +38,58 @@ final ThemeData appTheme = ThemeData(
   textTheme: GoogleFonts.openSansTextTheme().copyWith(
 //  TextTheme(
 //    //text style of 'Delivering almost everything' at phone_number page
-    bodyText1: TextStyle(
+    bodyLarge: TextStyle(
       fontWeight: FontWeight.bold,
       fontSize: 18.3,
     ),
 
     //text style of 'Everything.' at phone_number page
-    bodyText2: TextStyle(
+    bodyMedium: TextStyle(
       fontSize: 18.3,
       letterSpacing: 1.0,
       color: kDisabledColor,
     ),
 
     //text style of button at phone_number page
-    button: TextStyle(
+    labelLarge: TextStyle(
       fontSize: 13.3,
       color: kWhiteColor,
     ),
 
     //text style of 'Got Delivered' at home page
-    headline4: TextStyle(
+    headlineMedium: TextStyle(
       color: Colors.black,
       fontWeight: FontWeight.bold,
       fontSize: 16.7,
     ),
 
     //text style of we'll send verification code at register page
-    headline6: TextStyle(
+    titleLarge: TextStyle(
       color: kLightTextColor,
       fontSize: 13.3,
     ),
 
     //text style of 'everything you need' at home page
-    headline5: TextStyle(
+    headlineSmall: TextStyle(
       color: kDisabledColor,
       fontSize: 20.0,
       letterSpacing: 0.5,
     ),
 
     //text entry text style
-    caption: TextStyle(
+    bodySmall: TextStyle(
       color: Colors.black,
       fontSize: 13.3,
     ),
 
     //text style of titles of card at home page
-    headline2: TextStyle(
+    displayMedium: TextStyle(
       color: Colors.black,
       fontSize: 12.0,
       fontWeight: FontWeight.bold,
       letterSpacing: 0.5,
     ),
-    subtitle2: TextStyle(
+    titleSmall: TextStyle(
       color: kLightTextColor,
       fontSize: 15.0,
     ),

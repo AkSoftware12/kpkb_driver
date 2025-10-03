@@ -162,7 +162,7 @@ class _OnWayBodyState extends State<OnWayBody> {
               title: Text('Order - #${cart_id}',
                   style: Theme.of(context)
                       .textTheme
-                      .headline4
+                      .headlineMedium
                       ?.copyWith(fontWeight: FontWeight.w500)),
               actions: <Widget>[
                 Padding(
@@ -175,7 +175,7 @@ class _OnWayBodyState extends State<OnWayBody> {
                       size: 13.0,
                     ),
                     label: Text('Order Info',
-                        style: Theme.of(context).textTheme.caption?.copyWith(
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
                           fontSize: 11.7,
                           fontWeight: FontWeight.bold,
                         )),
@@ -622,20 +622,21 @@ class _OnWayBodyState extends State<OnWayBody> {
 
   getDirections() async {
     List<LatLng> polylineCoordinates = [];
-    PolylineResult result = await polylinePoints.getRouteBetweenCoordinates(
-     apikey,
-      PointLatLng(latitude!, longitude!),
-      PointLatLng(double.parse(userlat), double.parse(userlng)),
-      travelMode: TravelMode.driving,
-    );
-
-    if (result.points.isNotEmpty) {
-      result.points.forEach((PointLatLng point) {
-        polylineCoordinates.add(LatLng(point.latitude, point.longitude));
-      });
-    } else {
-      print(result.errorMessage);
-    }
+    // PolylineResult result = await polylinePoints.getRouteBetweenCoordinates(
+    //  apikey,
+    //   PointLatLng(latitude!, longitude!),
+    //   PointLatLng(double.parse(userlat), double.parse(userlng)),
+    //   travelMode: TravelMode.driving,
+    //   request: null,
+    // );
+    //
+    // if (result.points.isNotEmpty) {
+    //   result.points.forEach((PointLatLng point) {
+    //     polylineCoordinates.add(LatLng(point.latitude, point.longitude));
+    //   });
+    // } else {
+    //   print(result.errorMessage);
+    // }
     addPolyLine(polylineCoordinates);
   }
 

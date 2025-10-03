@@ -108,7 +108,7 @@ class DeliverySuccessfulState extends State<DeliverySuccessful> {
               title: Text('Order - #${cart_id}',
                   style: Theme.of(context)
                       .textTheme
-                      .headline4
+                      .headlineMedium
                       ?.copyWith(fontWeight: FontWeight.w500)),
             ),
           ),
@@ -128,7 +128,7 @@ class DeliverySuccessfulState extends State<DeliverySuccessful> {
             ),
             Text(
               'Delivered Successfully !',
-              style: Theme.of(context).textTheme.bodyText1?.copyWith(
+              style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                   fontSize: 20, color: kMainTextColor, letterSpacing: 0.1),
             ),
             Text(
@@ -136,7 +136,7 @@ class DeliverySuccessfulState extends State<DeliverySuccessful> {
               textAlign: TextAlign.center,
               style: Theme.of(context)
                   .textTheme
-                  .subtitle2
+                  .titleSmall
                   ?.copyWith(color: kMainTextColor),
             ),
             Spacer(),

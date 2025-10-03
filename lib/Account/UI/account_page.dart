@@ -201,6 +201,9 @@ class _AccountPageState extends State<AccountPage>
       case AppLifecycleState.detached:
         // TODO: Handle this case.
         break;
+      case AppLifecycleState.hidden:
+        // TODO: Handle this case.
+        throw UnimplementedError();
     }
   }
 
@@ -811,7 +814,7 @@ class _AccountPageState extends State<AccountPage>
               centerTitle: false,
               title: Text(
                 'My Orders',
-                style: Theme.of(context).textTheme.bodyText1,
+                style: Theme.of(context).textTheme.bodyLarge,
               ),
               actions: [
                 isRun
@@ -836,7 +839,7 @@ class _AccountPageState extends State<AccountPage>
                     },
                     child: Text(
                       '${status == 1 ? 'Go Offline' : 'Go Online'}',
-                      style: Theme.of(context).textTheme.caption!.copyWith(
+                      style: Theme.of(context).textTheme.bodySmall!.copyWith(
                           color: kWhiteColor,
                           fontWeight: FontWeight.bold,
                           fontSize: 11.7,
@@ -880,7 +883,7 @@ class _AccountPageState extends State<AccountPage>
                                   'Grocery Orders',
                                   style: Theme.of(context)
                                       .textTheme
-                                      .headline6
+                                      .titleLarge
                                       ?.copyWith(
                                           fontWeight: FontWeight.w500,
                                           color: Color(0xff6a6c74),
@@ -1078,7 +1081,7 @@ class _AccountPageState extends State<AccountPage>
                                                       //   style: Theme.of(
                                                       //           context)
                                                       //       .textTheme
-                                                      //       .headline6
+                                                      //       .titleLarge
                                                       //       ?.copyWith(
                                                       //           fontSize:
                                                       //               11.7,
@@ -1103,7 +1106,7 @@ class _AccountPageState extends State<AccountPage>
                                                               style: Theme.of(
                                                                       context)
                                                                   .textTheme
-                                                                  .headline6
+                                                                  .titleLarge
                                                                   ?.copyWith(
                                                                       fontSize:
                                                                           11.7,
@@ -1136,7 +1139,7 @@ class _AccountPageState extends State<AccountPage>
                                                             style: Theme.of(
                                                                     context)
                                                                 .textTheme
-                                                                .headline6
+                                                                .titleLarge
                                                                 ?.copyWith(
                                                                     fontSize:
                                                                         11.7,
@@ -1226,7 +1229,7 @@ class _AccountPageState extends State<AccountPage>
                                                                     style: Theme.of(
                                                                             context)
                                                                         .textTheme
-                                                                        .caption
+                                                                        .bodySmall
                                                                         ?.copyWith(
                                                                             fontSize:
                                                                                 13.0,
@@ -1260,7 +1263,7 @@ class _AccountPageState extends State<AccountPage>
                                                                     style: Theme.of(
                                                                             context)
                                                                         .textTheme
-                                                                        .caption
+                                                                        .bodySmall
                                                                         ?.copyWith(
                                                                             fontSize:
                                                                                 13.0,
@@ -1442,7 +1445,7 @@ class _AccountPageState extends State<AccountPage>
                                   'Restaurant Orders',
                                   style: Theme.of(context)
                                       .textTheme
-                                      .headline6
+                                      .titleLarge
                                       ?.copyWith(
                                           fontWeight: FontWeight.w500,
                                           color: Color(0xff6a6c74),
@@ -1644,7 +1647,7 @@ class _AccountPageState extends State<AccountPage>
                                                       //   style: Theme.of(
                                                       //           context)
                                                       //       .textTheme
-                                                      //       .headline6
+                                                      //       .titleLarge
                                                       //       ?.copyWith(
                                                       //           fontSize:
                                                       //               11.7,
@@ -1669,7 +1672,7 @@ class _AccountPageState extends State<AccountPage>
                                                               style: Theme.of(
                                                                       context)
                                                                   .textTheme
-                                                                  .headline6
+                                                                  .titleLarge
                                                                   ?.copyWith(
                                                                       fontSize:
                                                                           11.7,
@@ -1702,7 +1705,7 @@ class _AccountPageState extends State<AccountPage>
                                                             style: Theme.of(
                                                                     context)
                                                                 .textTheme
-                                                                .headline6
+                                                                .titleLarge
                                                                 ?.copyWith(
                                                                     fontSize:
                                                                         11.7,
@@ -1761,7 +1764,7 @@ class _AccountPageState extends State<AccountPage>
                                                       '${restOrder[index].vendor_name}\n${restOrder[index].vendor_address}',
                                                       style: Theme.of(context)
                                                           .textTheme
-                                                          .caption
+                                                          .bodySmall
                                                           ?.copyWith(
                                                               fontSize: 10.0,
                                                               letterSpacing:
@@ -1790,7 +1793,7 @@ class _AccountPageState extends State<AccountPage>
                                                       '${restOrder[index].user_address}',
                                                       style: Theme.of(context)
                                                           .textTheme
-                                                          .caption
+                                                          .bodySmall
                                                           ?.copyWith(
                                                               fontSize: 10.0,
                                                               letterSpacing:
@@ -1874,7 +1877,7 @@ class _AccountPageState extends State<AccountPage>
                                                                     style: Theme.of(
                                                                             context)
                                                                         .textTheme
-                                                                        .caption
+                                                                        .bodySmall
                                                                         ?.copyWith(
                                                                             fontSize:
                                                                                 13.0,
@@ -1908,7 +1911,7 @@ class _AccountPageState extends State<AccountPage>
                                                                     style: Theme.of(
                                                                             context)
                                                                         .textTheme
-                                                                        .caption
+                                                                        .bodySmall
                                                                         ?.copyWith(
                                                                             fontSize:
                                                                                 13.0,
@@ -2100,7 +2103,7 @@ class _AccountPageState extends State<AccountPage>
                                   'Parcel Orders',
                                   style: Theme.of(context)
                                       .textTheme
-                                      .headline6
+                                      .titleLarge
                                       ?.copyWith(
                                           fontWeight: FontWeight.w500,
                                           color: Color(0xff6a6c74),
@@ -2306,7 +2309,7 @@ class _AccountPageState extends State<AccountPage>
                                                       //   style: Theme.of(
                                                       //           context)
                                                       //       .textTheme
-                                                      //       .headline6
+                                                      //       .titleLarge
                                                       //       ?.copyWith(
                                                       //           fontSize:
                                                       //               11.7,
@@ -2331,7 +2334,7 @@ class _AccountPageState extends State<AccountPage>
                                                               style: Theme.of(
                                                                       context)
                                                                   .textTheme
-                                                                  .headline6
+                                                                  .titleLarge
                                                                   ?.copyWith(
                                                                       fontSize:
                                                                           11.7,
@@ -2364,7 +2367,7 @@ class _AccountPageState extends State<AccountPage>
                                                             style: Theme.of(
                                                                     context)
                                                                 .textTheme
-                                                                .headline6
+                                                                .titleLarge
                                                                 ?.copyWith(
                                                                     fontSize:
                                                                         11.7,
@@ -2412,7 +2415,7 @@ class _AccountPageState extends State<AccountPage>
                                                 child: Text('Vendor Address',
                                                     style: Theme.of(context)
                                                         .textTheme
-                                                        .caption
+                                                        .bodySmall
                                                         ?.copyWith(
                                                             fontSize: 14,
                                                             fontWeight:
@@ -2455,7 +2458,7 @@ class _AccountPageState extends State<AccountPage>
                                                             style: Theme.of(
                                                                     context)
                                                                 .textTheme
-                                                                .caption
+                                                                .bodySmall
                                                                 ?.copyWith(
                                                                     fontSize:
                                                                         10.0,
@@ -2498,7 +2501,7 @@ class _AccountPageState extends State<AccountPage>
                                                 child: Text('Pickup Address',
                                                     style: Theme.of(context)
                                                         .textTheme
-                                                        .caption
+                                                        .bodySmall
                                                         ?.copyWith(
                                                             fontSize: 14,
                                                             fontWeight:
@@ -2541,7 +2544,7 @@ class _AccountPageState extends State<AccountPage>
                                                             style: Theme.of(
                                                                     context)
                                                                 .textTheme
-                                                                .caption
+                                                                .bodySmall
                                                                 ?.copyWith(
                                                                     fontSize:
                                                                         10.5,
@@ -2581,7 +2584,7 @@ class _AccountPageState extends State<AccountPage>
                                                 child: Text('Destination Address',
                                                     style: Theme.of(context)
                                                         .textTheme
-                                                        .caption
+                                                        .bodySmall
                                                         ?.copyWith(
                                                             fontSize: 14,
                                                             fontWeight:
@@ -2625,7 +2628,7 @@ class _AccountPageState extends State<AccountPage>
                                                             style: Theme.of(
                                                                     context)
                                                                 .textTheme
-                                                                .caption
+                                                                .bodySmall
                                                                 ?.copyWith(
                                                                     fontSize:
                                                                         10.5,
@@ -2737,7 +2740,7 @@ class _AccountPageState extends State<AccountPage>
                                                                     style: Theme.of(
                                                                             context)
                                                                         .textTheme
-                                                                        .caption
+                                                                        .bodySmall
                                                                         ?.copyWith(
                                                                             fontSize:
                                                                                 13.0,
@@ -2771,7 +2774,7 @@ class _AccountPageState extends State<AccountPage>
                                                                     style: Theme.of(
                                                                             context)
                                                                         .textTheme
-                                                                        .caption
+                                                                        .bodySmall
                                                                         ?.copyWith(
                                                                             fontSize:
                                                                                 13.0,
@@ -2997,7 +3000,7 @@ class _AccountPageState extends State<AccountPage>
               //                                         '${orederList?[index].user_name}\n\n',
               //                                     style: Theme.of(context)
               //                                         .textTheme
-              //                                         .headline4
+              //                                         .headlineMedium
               //                                         ?.copyWith(
               //                                             fontSize: 13.3,
               //                                             letterSpacing: 0.07),
@@ -3007,7 +3010,7 @@ class _AccountPageState extends State<AccountPage>
               //                                         '${orederList?[index].delivery_date}',
               //                                     style: Theme.of(context)
               //                                         .textTheme
-              //                                         .headline6
+              //                                         .titleLarge
               //                                         ?.copyWith(
               //                                             fontSize: 11.7,
               //                                             letterSpacing: 0.06,
@@ -3023,7 +3026,7 @@ class _AccountPageState extends State<AccountPage>
               //                                         '${curency} ${orederList?[index].remaining_price}\n\n',
               //                                     style: Theme.of(context)
               //                                         .textTheme
-              //                                         .headline4
+              //                                         .headlineMedium
               //                                         ?.copyWith(
               //                                             fontSize: 13.3,
               //                                             letterSpacing: 0.07),
@@ -3033,7 +3036,7 @@ class _AccountPageState extends State<AccountPage>
               //                                         '${orederList?[index].payment_method}',
               //                                     style: Theme.of(context)
               //                                         .textTheme
-              //                                         .headline6
+              //                                         .titleLarge
               //                                         ?.copyWith(
               //                                             fontSize: 11.7,
               //                                             letterSpacing: 0.06,
@@ -3061,7 +3064,7 @@ class _AccountPageState extends State<AccountPage>
               //                                   'Order num #${orederList?[index].cart_id}',
               //                                   style: Theme.of(context)
               //                                       .textTheme
-              //                                       .caption
+              //                                       .bodySmall
               //                                       ?.copyWith(
               //                                           fontSize: 11.7,
               //                                           fontWeight:
@@ -3074,7 +3077,7 @@ class _AccountPageState extends State<AccountPage>
               //                                   '${(orederList?[index].order_details != null && orederList![index].order_details.length > 0) ? orederList![index].order_details.length : 0} Items',
               //                                   style: Theme.of(context)
               //                                       .textTheme
-              //                                       .caption
+              //                                       .bodySmall
               //                                       ?.copyWith(
               //                                           fontSize: 11.7,
               //                                           fontWeight:
@@ -3087,7 +3090,7 @@ class _AccountPageState extends State<AccountPage>
               //                                   '${orederList![index].order_status}',
               //                                   style: Theme.of(context)
               //                                       .textTheme
-              //                                       .headline4
+              //                                       .headlineMedium
               //                                       ?.copyWith(
               //                                           color: Color(0xffffa025),
               //                                           fontWeight:
@@ -3162,7 +3165,7 @@ class _AccountPageState extends State<AccountPage>
                                 'Grocery Orders',
                                 style: Theme.of(context)
                                     .textTheme
-                                    .headline6
+                                    .titleLarge
                                     ?.copyWith(
                                     fontWeight: FontWeight.w500,
                                     color: Color(0xff6a6c74),
@@ -3222,7 +3225,7 @@ class _AccountPageState extends State<AccountPage>
                                                             text: '${subCategory['user_name'].toString()}\n\n',
                                                             style: Theme.of(context)
                                                                 .textTheme
-                                                                .headline4
+                                                                .headlineMedium
                                                                 ?.copyWith(
                                                               fontSize: 13.3,
                                                               letterSpacing: 0.07,
@@ -3232,7 +3235,7 @@ class _AccountPageState extends State<AccountPage>
                                                             text: '${subCategory['delivery_date'].toString()} ${subCategory['time_slot'].toString()}',
                                                             style: Theme.of(context)
                                                                 .textTheme
-                                                                .headline6
+                                                                .titleLarge
                                                                 ?.copyWith(
                                                               fontSize: 11.7,
                                                               letterSpacing: 0.06,
@@ -3247,7 +3250,7 @@ class _AccountPageState extends State<AccountPage>
                                                           //   text: '${'₹'} ${subCategory['remaining_price'].toString()}\n\n',
                                                           //   style: Theme.of(context)
                                                           //       .textTheme
-                                                          //       .headline4
+                                                          //       .headlineMedium
                                                           //       ?.copyWith(
                                                           //     fontSize: 13.3,
                                                           //     letterSpacing: 0.07,
@@ -3258,7 +3261,7 @@ class _AccountPageState extends State<AccountPage>
                                                               text: '${'₹'}  ${subCategory['remaining_price'].toString()}\n\n',
                                                               style: Theme.of(context)
                                                                   .textTheme
-                                                                  .headline4
+                                                                  .headlineMedium
                                                                   ?.copyWith(
                                                                 fontSize: 13.3,
                                                                 letterSpacing: 0.07,
@@ -3282,7 +3285,7 @@ class _AccountPageState extends State<AccountPage>
                                                         'Order num #${subCategory['cart_id'].toString()}',
                                                         style: Theme.of(context)
                                                             .textTheme
-                                                            .caption
+                                                            .bodySmall
                                                             ?.copyWith(
                                                           fontSize: 11.7,
                                                           fontWeight: FontWeight.w500,
@@ -3295,7 +3298,7 @@ class _AccountPageState extends State<AccountPage>
                                                         '${(subCategory['order_details'].length)} Items',
                                                         style: Theme.of(context)
                                                             .textTheme
-                                                            .caption
+                                                            .bodySmall
                                                             ?.copyWith(
                                                           fontSize: 11.7,
                                                           fontWeight: FontWeight.w500,
@@ -3308,7 +3311,7 @@ class _AccountPageState extends State<AccountPage>
                                                         '${subCategory['order_status'].toString()}',
                                                         style: Theme.of(context)
                                                             .textTheme
-                                                            .headline4
+                                                            .headlineMedium
                                                             ?.copyWith(
                                                           color: Color(0xffffa025),
                                                           fontWeight: FontWeight.bold,
@@ -3341,7 +3344,7 @@ class _AccountPageState extends State<AccountPage>
                                 'Restaurant Orders',
                                 style: Theme.of(context)
                                     .textTheme
-                                    .headline6
+                                    .titleLarge
                                     ?.copyWith(
                                     fontWeight: FontWeight.w500,
                                     color: Color(0xff6a6c74),
@@ -3401,7 +3404,7 @@ class _AccountPageState extends State<AccountPage>
                                                             text: '${subCategory['user_name'].toString()}\n\n',
                                                             style: Theme.of(context)
                                                                 .textTheme
-                                                                .headline4
+                                                                .headlineMedium
                                                                 ?.copyWith(
                                                               fontSize: 13.3,
                                                               letterSpacing: 0.07,
@@ -3411,7 +3414,7 @@ class _AccountPageState extends State<AccountPage>
                                                             text: '${subCategory['delivery_date'].toString()} ${subCategory['time_slot'].toString()}',
                                                             style: Theme.of(context)
                                                                 .textTheme
-                                                                .headline6
+                                                                .titleLarge
                                                                 ?.copyWith(
                                                               fontSize: 11.7,
                                                               letterSpacing: 0.06,
@@ -3426,7 +3429,7 @@ class _AccountPageState extends State<AccountPage>
                                                             text: '${'₹'} ${subCategory['remaining_price'].toString()}\n\n',
                                                             style: Theme.of(context)
                                                                 .textTheme
-                                                                .headline4
+                                                                .headlineMedium
                                                                 ?.copyWith(
                                                               fontSize: 13.3,
                                                               letterSpacing: 0.07,
@@ -3437,7 +3440,7 @@ class _AccountPageState extends State<AccountPage>
                                                               text: '${'₹'}  ${subCategory['remaining_price'].toString()}\n\n',
                                                               style: Theme.of(context)
                                                                   .textTheme
-                                                                  .headline4
+                                                                  .headlineMedium
                                                                   ?.copyWith(
                                                                 fontSize: 13.3,
                                                                 letterSpacing: 0.07,
@@ -3461,7 +3464,7 @@ class _AccountPageState extends State<AccountPage>
                                                         'Order num #${subCategory['cart_id'].toString()}',
                                                         style: Theme.of(context)
                                                             .textTheme
-                                                            .caption
+                                                            .bodySmall
                                                             ?.copyWith(
                                                           fontSize: 11.7,
                                                           fontWeight: FontWeight.w500,
@@ -3474,7 +3477,7 @@ class _AccountPageState extends State<AccountPage>
                                                         '${(subCategory['order_details'].length)} Items',
                                                         style: Theme.of(context)
                                                             .textTheme
-                                                            .caption
+                                                            .bodySmall
                                                             ?.copyWith(
                                                           fontSize: 11.7,
                                                           fontWeight: FontWeight.w500,
@@ -3487,7 +3490,7 @@ class _AccountPageState extends State<AccountPage>
                                                         '${subCategory['order_status'].toString()}',
                                                         style: Theme.of(context)
                                                             .textTheme
-                                                            .headline4
+                                                            .headlineMedium
                                                             ?.copyWith(
                                                           color: Color(0xffffa025),
                                                           fontWeight: FontWeight.bold,
@@ -3520,7 +3523,7 @@ class _AccountPageState extends State<AccountPage>
                                 'Parcel Orders',
                                 style: Theme.of(context)
                                     .textTheme
-                                    .headline6
+                                    .titleLarge
                                     ?.copyWith(
                                     fontWeight: FontWeight.w500,
                                     color: Color(0xff6a6c74),
@@ -3583,7 +3586,7 @@ class _AccountPageState extends State<AccountPage>
                                                           '${subCategory['user_name'].toString()}\n\n',
                                                           style: Theme.of(context)
                                                               .textTheme
-                                                              .headline4
+                                                              .headlineMedium
                                                               ?.copyWith(
                                                               fontSize: 13.3,
                                                               letterSpacing: 0.07),
@@ -3593,7 +3596,7 @@ class _AccountPageState extends State<AccountPage>
                                                           '${subCategory['pickup_date'].toString()}',
                                                           style: Theme.of(context)
                                                               .textTheme
-                                                              .headline6
+                                                              .titleLarge
                                                               ?.copyWith(
                                                               fontSize: 11.7,
                                                               letterSpacing: 0.06,
@@ -3609,7 +3612,7 @@ class _AccountPageState extends State<AccountPage>
                                                           '${'₹'} ${(double.parse('${subCategory['distance'].toString()}') > 1) ? (double.parse('${subCategory['charges'].toString()}') * double.parse('${subCategory['distance'].toString()}')) : double.parse('${subCategory['charges'].toString()}')}\n\n',
                                                           style: Theme.of(context)
                                                               .textTheme
-                                                              .headline4
+                                                              .headlineMedium
                                                               ?.copyWith(
                                                               fontSize: 13.3,
                                                               letterSpacing: 0.07),
@@ -3619,7 +3622,7 @@ class _AccountPageState extends State<AccountPage>
                                                           '${subCategory['payment_method'].toString()}',
                                                           style: Theme.of(context)
                                                               .textTheme
-                                                              .headline6
+                                                              .titleLarge
                                                               ?.copyWith(
                                                               fontSize: 11.7,
                                                               letterSpacing: 0.06,
@@ -3648,7 +3651,7 @@ class _AccountPageState extends State<AccountPage>
                                                         child: Text('Pickup Address',
                                                             style: Theme.of(context)
                                                                 .textTheme
-                                                                .caption
+                                                                .bodySmall
                                                                 ?.copyWith(
                                                                 fontSize: 14,
                                                                 fontWeight:
@@ -3676,7 +3679,7 @@ class _AccountPageState extends State<AccountPage>
                                                                 ' ${subCategory['source_add'].toString()}',
                                                                 style: Theme.of(context)
                                                                     .textTheme
-                                                                    .caption
+                                                                    .bodySmall
                                                                     ?.copyWith(
                                                                     fontSize: 11.7,
                                                                     fontWeight:
@@ -3699,7 +3702,7 @@ class _AccountPageState extends State<AccountPage>
                                                         child: Text('Destination Address',
                                                             style: Theme.of(context)
                                                                 .textTheme
-                                                                .caption
+                                                                .bodySmall
                                                                 ?.copyWith(
                                                                 fontSize: 14,
                                                                 fontWeight:
@@ -3727,7 +3730,7 @@ class _AccountPageState extends State<AccountPage>
                                                                 '${subCategory['destination_add'].toString()}',
                                                                 style: Theme.of(context)
                                                                     .textTheme
-                                                                    .caption
+                                                                    .bodySmall
                                                                     ?.copyWith(
                                                                     fontSize: 11.7,
                                                                     fontWeight:
@@ -3757,7 +3760,7 @@ class _AccountPageState extends State<AccountPage>
                                                           'Order num #${subCategory['cart_id'].toString()}',
                                                           style: Theme.of(context)
                                                               .textTheme
-                                                              .caption
+                                                              .bodySmall
                                                               ?.copyWith(
                                                               fontSize: 11.7,
                                                               fontWeight:
@@ -3769,7 +3772,7 @@ class _AccountPageState extends State<AccountPage>
                                                       Text('1 Parcel',
                                                           style: Theme.of(context)
                                                               .textTheme
-                                                              .caption
+                                                              .bodySmall
                                                               ?.copyWith(
                                                               fontSize: 11.7,
                                                               fontWeight:
@@ -3782,7 +3785,7 @@ class _AccountPageState extends State<AccountPage>
                                                           '${subCategory['order_status'].toString()}',
                                                           style: Theme.of(context)
                                                               .textTheme
-                                                              .headline4
+                                                              .headlineMedium
                                                               ?.copyWith(
                                                               color: Color(0xffffa025),
                                                               fontWeight:
@@ -3843,7 +3846,7 @@ class _AccountPageState extends State<AccountPage>
           //                   'Grocery Orders',
           //                   style: Theme.of(context)
           //                       .textTheme
-          //                       .headline6
+          //                       .titleLarge
           //                       ?.copyWith(
           //                       fontWeight: FontWeight.w500,
           //                       color: Color(0xff6a6c74),
@@ -4094,7 +4097,7 @@ class _AccountPageState extends State<AccountPage>
           //                                       //   style: Theme.of(
           //                                       //           context)
           //                                       //       .textTheme
-          //                                       //       .headline6
+          //                                       //       .titleLarge
           //                                       //       ?.copyWith(
           //                                       //           fontSize:
           //                                       //               11.7,
@@ -4113,7 +4116,7 @@ class _AccountPageState extends State<AccountPage>
           //                                               style: Theme.of(
           //                                                   context)
           //                                                   .textTheme
-          //                                                   .headline6
+          //                                                   .titleLarge
           //                                                   ?.copyWith(
           //                                                   fontSize:
           //                                                   11.7,
@@ -4148,7 +4151,7 @@ class _AccountPageState extends State<AccountPage>
           //                                             style: Theme.of(
           //                                                 context)
           //                                                 .textTheme
-          //                                                 .headline6
+          //                                                 .titleLarge
           //                                                 ?.copyWith(
           //                                                 fontSize:
           //                                                 11.7,
@@ -4237,7 +4240,7 @@ class _AccountPageState extends State<AccountPage>
           //                                                   Text(
           //                                                     '${todayOrder[index].user_name}',
           //                                                     style:
-          //                                                     Theme.of(context).textTheme.caption?.copyWith(fontSize: 13.0, letterSpacing: 0.05),
+          //                                                     Theme.of(context).textTheme.bodySmall?.copyWith(fontSize: 13.0, letterSpacing: 0.05),
           //                                                   ),
           //                                                 ],
           //                                               ),
@@ -4260,7 +4263,7 @@ class _AccountPageState extends State<AccountPage>
           //                                                   Text(
           //                                                     '${todayOrder[index].user_phone}',
           //                                                     style:
-          //                                                     Theme.of(context).textTheme.caption?.copyWith(fontSize: 13.0, letterSpacing: 0.05),
+          //                                                     Theme.of(context).textTheme.bodySmall?.copyWith(fontSize: 13.0, letterSpacing: 0.05),
           //                                                   ),
           //                                                 ],
           //                                               ),
@@ -4440,7 +4443,7 @@ class _AccountPageState extends State<AccountPage>
           //                   'Restaurant Orders',
           //                   style: Theme.of(context)
           //                       .textTheme
-          //                       .headline6
+          //                       .titleLarge
           //                       ?.copyWith(
           //                       fontWeight: FontWeight.w500,
           //                       color: Color(0xff6a6c74),
@@ -4701,7 +4704,7 @@ class _AccountPageState extends State<AccountPage>
           //                                       //   style: Theme.of(
           //                                       //           context)
           //                                       //       .textTheme
-          //                                       //       .headline6
+          //                                       //       .titleLarge
           //                                       //       ?.copyWith(
           //                                       //           fontSize:
           //                                       //               11.7,
@@ -4720,7 +4723,7 @@ class _AccountPageState extends State<AccountPage>
           //                                               style: Theme.of(
           //                                                   context)
           //                                                   .textTheme
-          //                                                   .headline6
+          //                                                   .titleLarge
           //                                                   ?.copyWith(
           //                                                   fontSize:
           //                                                   11.7,
@@ -4755,7 +4758,7 @@ class _AccountPageState extends State<AccountPage>
           //                                             style: Theme.of(
           //                                                 context)
           //                                                 .textTheme
-          //                                                 .headline6
+          //                                                 .titleLarge
           //                                                 ?.copyWith(
           //                                                 fontSize:
           //                                                 11.7,
@@ -4824,7 +4827,7 @@ class _AccountPageState extends State<AccountPage>
           //                                       style: Theme.of(
           //                                           context)
           //                                           .textTheme
-          //                                           .caption
+          //                                           .bodySmall
           //                                           ?.copyWith(
           //                                           fontSize:
           //                                           10.0,
@@ -4858,7 +4861,7 @@ class _AccountPageState extends State<AccountPage>
           //                                       style: Theme.of(
           //                                           context)
           //                                           .textTheme
-          //                                           .caption
+          //                                           .bodySmall
           //                                           ?.copyWith(
           //                                           fontSize:
           //                                           10.0,
@@ -4942,7 +4945,7 @@ class _AccountPageState extends State<AccountPage>
           //                                                   Text(
           //                                                     '${restOrder[index].user_name}',
           //                                                     style:
-          //                                                     Theme.of(context).textTheme.caption?.copyWith(fontSize: 13.0, letterSpacing: 0.05),
+          //                                                     Theme.of(context).textTheme.bodySmall?.copyWith(fontSize: 13.0, letterSpacing: 0.05),
           //                                                   ),
           //                                                 ],
           //                                               ),
@@ -4965,7 +4968,7 @@ class _AccountPageState extends State<AccountPage>
           //                                                   Text(
           //                                                     '${restOrder[index].user_phone}',
           //                                                     style:
-          //                                                     Theme.of(context).textTheme.caption?.copyWith(fontSize: 13.0, letterSpacing: 0.05),
+          //                                                     Theme.of(context).textTheme.bodySmall?.copyWith(fontSize: 13.0, letterSpacing: 0.05),
           //                                                   ),
           //                                                 ],
           //                                               ),
@@ -5142,7 +5145,7 @@ class _AccountPageState extends State<AccountPage>
           //                   'Parcel Orders',
           //                   style: Theme.of(context)
           //                       .textTheme
-          //                       .headline6
+          //                       .titleLarge
           //                       ?.copyWith(
           //                       fontWeight: FontWeight.w500,
           //                       color: Color(0xff6a6c74),
@@ -5378,7 +5381,7 @@ class _AccountPageState extends State<AccountPage>
           //                                       //   style: Theme.of(
           //                                       //           context)
           //                                       //       .textTheme
-          //                                       //       .headline6
+          //                                       //       .titleLarge
           //                                       //       ?.copyWith(
           //                                       //           fontSize:
           //                                       //               11.7,
@@ -5397,7 +5400,7 @@ class _AccountPageState extends State<AccountPage>
           //                                               style: Theme.of(
           //                                                   context)
           //                                                   .textTheme
-          //                                                   .headline6
+          //                                                   .titleLarge
           //                                                   ?.copyWith(
           //                                                   fontSize:
           //                                                   11.7,
@@ -5432,7 +5435,7 @@ class _AccountPageState extends State<AccountPage>
           //                                             style: Theme.of(
           //                                                 context)
           //                                                 .textTheme
-          //                                                 .headline6
+          //                                                 .titleLarge
           //                                                 ?.copyWith(
           //                                                 fontSize:
           //                                                 11.7,
@@ -5494,7 +5497,7 @@ class _AccountPageState extends State<AccountPage>
           //                                     style: Theme.of(
           //                                         context)
           //                                         .textTheme
-          //                                         .caption
+          //                                         .bodySmall
           //                                         ?.copyWith(
           //                                         fontSize:
           //                                         14,
@@ -5545,7 +5548,7 @@ class _AccountPageState extends State<AccountPage>
           //                                             style: Theme.of(
           //                                                 context)
           //                                                 .textTheme
-          //                                                 .caption
+          //                                                 .bodySmall
           //                                                 ?.copyWith(
           //                                                 fontSize:
           //                                                 10.0,
@@ -5600,7 +5603,7 @@ class _AccountPageState extends State<AccountPage>
           //                                     style: Theme.of(
           //                                         context)
           //                                         .textTheme
-          //                                         .caption
+          //                                         .bodySmall
           //                                         ?.copyWith(
           //                                         fontSize:
           //                                         14,
@@ -5651,7 +5654,7 @@ class _AccountPageState extends State<AccountPage>
           //                                             style: Theme.of(
           //                                                 context)
           //                                                 .textTheme
-          //                                                 .caption
+          //                                                 .bodySmall
           //                                                 ?.copyWith(
           //                                                 fontSize:
           //                                                 10.5,
@@ -5703,7 +5706,7 @@ class _AccountPageState extends State<AccountPage>
           //                                     style: Theme
           //                                         .of(context)
           //                                         .textTheme
-          //                                         .caption
+          //                                         .bodySmall
           //                                         ?.copyWith(
           //                                         fontSize:
           //                                         14,
@@ -5755,7 +5758,7 @@ class _AccountPageState extends State<AccountPage>
           //                                             style: Theme.of(
           //                                                 context)
           //                                                 .textTheme
-          //                                                 .caption
+          //                                                 .bodySmall
           //                                                 ?.copyWith(
           //                                                 fontSize:
           //                                                 10.5,
@@ -5871,7 +5874,7 @@ class _AccountPageState extends State<AccountPage>
           //                                                   Text(
           //                                                     '${parcelOrder[index].destination_name}',
           //                                                     style:
-          //                                                     Theme.of(context).textTheme.caption?.copyWith(fontSize: 13.0, letterSpacing: 0.05),
+          //                                                     Theme.of(context).textTheme.bodySmall?.copyWith(fontSize: 13.0, letterSpacing: 0.05),
           //                                                   ),
           //                                                 ],
           //                                               ),
@@ -5894,7 +5897,7 @@ class _AccountPageState extends State<AccountPage>
           //                                                   Text(
           //                                                     '${parcelOrder[index].destination_phone}',
           //                                                     style:
-          //                                                     Theme.of(context).textTheme.caption?.copyWith(fontSize: 13.0, letterSpacing: 0.05),
+          //                                                     Theme.of(context).textTheme.bodySmall?.copyWith(fontSize: 13.0, letterSpacing: 0.05),
           //                                                   ),
           //                                                 ],
           //                                               ),
@@ -6087,7 +6090,7 @@ class _AccountPageState extends State<AccountPage>
           //     //                             'Grocery Orders',
           //     //                             style: Theme.of(context)
           //     //                                 .textTheme
-          //     //                                 .headline6
+          //     //                                 .titleLarge
           //     //                                 ?.copyWith(
           //     //                                     fontWeight: FontWeight.w500,
           //     //                                     color: Color(0xff6a6c74),
@@ -6338,7 +6341,7 @@ class _AccountPageState extends State<AccountPage>
           //     //                                                 //   style: Theme.of(
           //     //                                                 //           context)
           //     //                                                 //       .textTheme
-          //     //                                                 //       .headline6
+          //     //                                                 //       .titleLarge
           //     //                                                 //       ?.copyWith(
           //     //                                                 //           fontSize:
           //     //                                                 //               11.7,
@@ -6357,7 +6360,7 @@ class _AccountPageState extends State<AccountPage>
           //     //                                                         style: Theme.of(
           //     //                                                             context)
           //     //                                                             .textTheme
-          //     //                                                             .headline6
+          //     //                                                             .titleLarge
           //     //                                                             ?.copyWith(
           //     //                                                             fontSize:
           //     //                                                             11.7,
@@ -6392,7 +6395,7 @@ class _AccountPageState extends State<AccountPage>
           //     //                                                       style: Theme.of(
           //     //                                                               context)
           //     //                                                           .textTheme
-          //     //                                                           .headline6
+          //     //                                                           .titleLarge
           //     //                                                           ?.copyWith(
           //     //                                                               fontSize:
           //     //                                                                   11.7,
@@ -6481,7 +6484,7 @@ class _AccountPageState extends State<AccountPage>
           //     //                                                             Text(
           //     //                                                               '${todayOrder[index].user_name}',
           //     //                                                               style:
-          //     //                                                                   Theme.of(context).textTheme.caption?.copyWith(fontSize: 13.0, letterSpacing: 0.05),
+          //     //                                                                   Theme.of(context).textTheme.bodySmall?.copyWith(fontSize: 13.0, letterSpacing: 0.05),
           //     //                                                             ),
           //     //                                                           ],
           //     //                                                         ),
@@ -6504,7 +6507,7 @@ class _AccountPageState extends State<AccountPage>
           //     //                                                             Text(
           //     //                                                               '${todayOrder[index].user_phone}',
           //     //                                                               style:
-          //     //                                                                   Theme.of(context).textTheme.caption?.copyWith(fontSize: 13.0, letterSpacing: 0.05),
+          //     //                                                                   Theme.of(context).textTheme.bodySmall?.copyWith(fontSize: 13.0, letterSpacing: 0.05),
           //     //                                                             ),
           //     //                                                           ],
           //     //                                                         ),
@@ -6684,7 +6687,7 @@ class _AccountPageState extends State<AccountPage>
           //     //                             'Restaurant Orders',
           //     //                             style: Theme.of(context)
           //     //                                 .textTheme
-          //     //                                 .headline6
+          //     //                                 .titleLarge
           //     //                                 ?.copyWith(
           //     //                                     fontWeight: FontWeight.w500,
           //     //                                     color: Color(0xff6a6c74),
@@ -6945,7 +6948,7 @@ class _AccountPageState extends State<AccountPage>
           //     //                                                 //   style: Theme.of(
           //     //                                                 //           context)
           //     //                                                 //       .textTheme
-          //     //                                                 //       .headline6
+          //     //                                                 //       .titleLarge
           //     //                                                 //       ?.copyWith(
           //     //                                                 //           fontSize:
           //     //                                                 //               11.7,
@@ -6964,7 +6967,7 @@ class _AccountPageState extends State<AccountPage>
           //     //                                                         style: Theme.of(
           //     //                                                             context)
           //     //                                                             .textTheme
-          //     //                                                             .headline6
+          //     //                                                             .titleLarge
           //     //                                                             ?.copyWith(
           //     //                                                             fontSize:
           //     //                                                             11.7,
@@ -6999,7 +7002,7 @@ class _AccountPageState extends State<AccountPage>
           //     //                                                       style: Theme.of(
           //     //                                                               context)
           //     //                                                           .textTheme
-          //     //                                                           .headline6
+          //     //                                                           .titleLarge
           //     //                                                           ?.copyWith(
           //     //                                                               fontSize:
           //     //                                                                   11.7,
@@ -7068,7 +7071,7 @@ class _AccountPageState extends State<AccountPage>
           //     //                                                 style: Theme.of(
           //     //                                                         context)
           //     //                                                     .textTheme
-          //     //                                                     .caption
+          //     //                                                     .bodySmall
           //     //                                                     ?.copyWith(
           //     //                                                         fontSize:
           //     //                                                             10.0,
@@ -7102,7 +7105,7 @@ class _AccountPageState extends State<AccountPage>
           //     //                                                 style: Theme.of(
           //     //                                                         context)
           //     //                                                     .textTheme
-          //     //                                                     .caption
+          //     //                                                     .bodySmall
           //     //                                                     ?.copyWith(
           //     //                                                         fontSize:
           //     //                                                             10.0,
@@ -7186,7 +7189,7 @@ class _AccountPageState extends State<AccountPage>
           //     //                                                             Text(
           //     //                                                               '${restOrder[index].user_name}',
           //     //                                                               style:
-          //     //                                                                   Theme.of(context).textTheme.caption?.copyWith(fontSize: 13.0, letterSpacing: 0.05),
+          //     //                                                                   Theme.of(context).textTheme.bodySmall?.copyWith(fontSize: 13.0, letterSpacing: 0.05),
           //     //                                                             ),
           //     //                                                           ],
           //     //                                                         ),
@@ -7209,7 +7212,7 @@ class _AccountPageState extends State<AccountPage>
           //     //                                                             Text(
           //     //                                                               '${restOrder[index].user_phone}',
           //     //                                                               style:
-          //     //                                                                   Theme.of(context).textTheme.caption?.copyWith(fontSize: 13.0, letterSpacing: 0.05),
+          //     //                                                                   Theme.of(context).textTheme.bodySmall?.copyWith(fontSize: 13.0, letterSpacing: 0.05),
           //     //                                                             ),
           //     //                                                           ],
           //     //                                                         ),
@@ -7386,7 +7389,7 @@ class _AccountPageState extends State<AccountPage>
           //     //                             'Parcel Orders',
           //     //                             style: Theme.of(context)
           //     //                                 .textTheme
-          //     //                                 .headline6
+          //     //                                 .titleLarge
           //     //                                 ?.copyWith(
           //     //                                     fontWeight: FontWeight.w500,
           //     //                                     color: Color(0xff6a6c74),
@@ -7622,7 +7625,7 @@ class _AccountPageState extends State<AccountPage>
           //     //                                                 //   style: Theme.of(
           //     //                                                 //           context)
           //     //                                                 //       .textTheme
-          //     //                                                 //       .headline6
+          //     //                                                 //       .titleLarge
           //     //                                                 //       ?.copyWith(
           //     //                                                 //           fontSize:
           //     //                                                 //               11.7,
@@ -7641,7 +7644,7 @@ class _AccountPageState extends State<AccountPage>
           //     //                                                         style: Theme.of(
           //     //                                                             context)
           //     //                                                             .textTheme
-          //     //                                                             .headline6
+          //     //                                                             .titleLarge
           //     //                                                             ?.copyWith(
           //     //                                                             fontSize:
           //     //                                                             11.7,
@@ -7676,7 +7679,7 @@ class _AccountPageState extends State<AccountPage>
           //     //                                                       style: Theme.of(
           //     //                                                               context)
           //     //                                                           .textTheme
-          //     //                                                           .headline6
+          //     //                                                           .titleLarge
           //     //                                                           ?.copyWith(
           //     //                                                               fontSize:
           //     //                                                                   11.7,
@@ -7738,7 +7741,7 @@ class _AccountPageState extends State<AccountPage>
           //     //                                               style: Theme.of(
           //     //                                                       context)
           //     //                                                   .textTheme
-          //     //                                                   .caption
+          //     //                                                   .bodySmall
           //     //                                                   ?.copyWith(
           //     //                                                       fontSize:
           //     //                                                           14,
@@ -7789,7 +7792,7 @@ class _AccountPageState extends State<AccountPage>
           //     //                                                       style: Theme.of(
           //     //                                                               context)
           //     //                                                           .textTheme
-          //     //                                                           .caption
+          //     //                                                           .bodySmall
           //     //                                                           ?.copyWith(
           //     //                                                               fontSize:
           //     //                                                                   10.0,
@@ -7844,7 +7847,7 @@ class _AccountPageState extends State<AccountPage>
           //     //                                               style: Theme.of(
           //     //                                                       context)
           //     //                                                   .textTheme
-          //     //                                                   .caption
+          //     //                                                   .bodySmall
           //     //                                                   ?.copyWith(
           //     //                                                       fontSize:
           //     //                                                           14,
@@ -7895,7 +7898,7 @@ class _AccountPageState extends State<AccountPage>
           //     //                                                       style: Theme.of(
           //     //                                                               context)
           //     //                                                           .textTheme
-          //     //                                                           .caption
+          //     //                                                           .bodySmall
           //     //                                                           ?.copyWith(
           //     //                                                               fontSize:
           //     //                                                                   10.5,
@@ -7947,7 +7950,7 @@ class _AccountPageState extends State<AccountPage>
           //     //                                               style: Theme
           //     //                                                       .of(context)
           //     //                                                   .textTheme
-          //     //                                                   .caption
+          //     //                                                   .bodySmall
           //     //                                                   ?.copyWith(
           //     //                                                       fontSize:
           //     //                                                           14,
@@ -7999,7 +8002,7 @@ class _AccountPageState extends State<AccountPage>
           //     //                                                       style: Theme.of(
           //     //                                                               context)
           //     //                                                           .textTheme
-          //     //                                                           .caption
+          //     //                                                           .bodySmall
           //     //                                                           ?.copyWith(
           //     //                                                               fontSize:
           //     //                                                                   10.5,
@@ -8115,7 +8118,7 @@ class _AccountPageState extends State<AccountPage>
           //     //                                                             Text(
           //     //                                                               '${parcelOrder[index].destination_name}',
           //     //                                                               style:
-          //     //                                                                   Theme.of(context).textTheme.caption?.copyWith(fontSize: 13.0, letterSpacing: 0.05),
+          //     //                                                                   Theme.of(context).textTheme.bodySmall?.copyWith(fontSize: 13.0, letterSpacing: 0.05),
           //     //                                                             ),
           //     //                                                           ],
           //     //                                                         ),
@@ -8138,7 +8141,7 @@ class _AccountPageState extends State<AccountPage>
           //     //                                                             Text(
           //     //                                                               '${parcelOrder[index].destination_phone}',
           //     //                                                               style:
-          //     //                                                                   Theme.of(context).textTheme.caption?.copyWith(fontSize: 13.0, letterSpacing: 0.05),
+          //     //                                                                   Theme.of(context).textTheme.bodySmall?.copyWith(fontSize: 13.0, letterSpacing: 0.05),
           //     //                                                             ),
           //     //                                                           ],
           //     //                                                         ),
@@ -8623,11 +8626,11 @@ class UserDetails extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: <Widget>[
                       Text('\n' + '${driverName}',
-                          style: Theme.of(context).textTheme.bodyText1),
+                          style: Theme.of(context).textTheme.bodyLarge),
                       Text('\n' + '${driverNumber}',
                           style: Theme.of(context)
                               .textTheme
-                              .subtitle2
+                              .titleSmall
                               ?.copyWith(color: Color(0xff9a9a9a))),
                       SizedBox(
                         height: 5.0,

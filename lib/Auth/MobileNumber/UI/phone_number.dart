@@ -122,13 +122,13 @@ class PhoneNumberState extends State<PhoneNumber> {
                           //text on page
                           Text(AppLocalizations.of(context)?.bodyText1??"",
                               textAlign: TextAlign.center,
-                              style: Theme.of(context).textTheme.bodyText1),
+                              style: Theme.of(context).textTheme.bodyLarge),
                           Text(
                             AppLocalizations.of(context)?.bodyText2??"",
                             textAlign: TextAlign.center,
                             style: Theme.of(context)
                                 .textTheme
-                                .bodyText1
+                                .bodyLarge
                                 ?.copyWith(fontWeight: FontWeight.normal),
                           ),
                         ],
@@ -159,7 +159,7 @@ class PhoneNumberState extends State<PhoneNumber> {
                               },
                               builder: (value) => buildButton(value!),
                               initialSelection: '+91',
-                              textStyle: Theme.of(context).textTheme.caption,
+                              textStyle: Theme.of(context).textTheme.bodySmall,
                               showFlag: false,
                               showFlagDialog: true,
                               favorite: ['+91', 'US'],
@@ -297,8 +297,7 @@ class PhoneNumberState extends State<PhoneNumber> {
           showDialogBox = false;
         });
         if (jsonData['status'] == "1") {
-          sendOtp();
-          // Navigator.pushNamed(context, LoginRoutes.verification);
+          Navigator.pushNamed(context, LoginRoutes.verification);
         } else {
           showAlertDialog(context);
         }
@@ -347,7 +346,7 @@ class PhoneNumberState extends State<PhoneNumber> {
       children: <Widget>[
         Text(
           '$isoCode',
-          style: Theme.of(context).textTheme.caption,
+          style: Theme.of(context).textTheme.bodySmall,
         ),
       ],
     );

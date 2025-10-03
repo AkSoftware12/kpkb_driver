@@ -171,7 +171,7 @@ class _OnWayBodyRestState extends State<OnWayBodyRest> {
                       size: 13.0,
                     ),
                     label: Text(isOpen ? 'Close' : 'Order Info',
-                        style: Theme.of(context).textTheme.caption?.copyWith(
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
                               fontSize: 11.7,
                               fontWeight: FontWeight.bold,
                             )),
@@ -359,7 +359,7 @@ class _OnWayBodyRestState extends State<OnWayBodyRest> {
                                     '${distance} km ',
                                     style: Theme.of(context)
                                         .textTheme
-                                        .headline6
+                                        .titleLarge
                                         ?.copyWith(
                                             fontSize: 11.7,
                                             letterSpacing: 0.06,
@@ -370,7 +370,7 @@ class _OnWayBodyRestState extends State<OnWayBodyRest> {
                                     '(20 min)',
                                     style: Theme.of(context)
                                         .textTheme
-                                        .headline6
+                                        .titleLarge
                                         ?.copyWith(
                                             fontSize: 11.7,
                                             letterSpacing: 0.06,
@@ -402,7 +402,7 @@ class _OnWayBodyRestState extends State<OnWayBodyRest> {
                                     'Direction',
                                     style: Theme.of(context)
                                         .textTheme
-                                        .caption
+                                        .bodySmall
                                         ?.copyWith(
                                             color: kWhiteColor,
                                             fontWeight: FontWeight.bold,
@@ -447,7 +447,7 @@ class _OnWayBodyRestState extends State<OnWayBodyRest> {
                                   '${vendorAddress}',
                                   style: Theme.of(context)
                                       .textTheme
-                                      .caption
+                                      .bodySmall
                                       ?.copyWith(
                                           fontSize: 10.0, letterSpacing: 0.05),
                                 ),
@@ -508,7 +508,7 @@ class _OnWayBodyRestState extends State<OnWayBodyRest> {
                                   '${userAddress}',
                                   style: Theme.of(context)
                                       .textTheme
-                                      .caption
+                                      .bodySmall
                                       ?.copyWith(
                                           fontSize: 10.0, letterSpacing: 0.05),
                                 ),
@@ -661,20 +661,20 @@ class _OnWayBodyRestState extends State<OnWayBodyRest> {
 
     List<LatLng> polylineCoordinates = [];
 
-    PolylineResult result = await polylinePoints.getRouteBetweenCoordinates(
-      apikey,
-      PointLatLng(latitude!, longitude!),
-      PointLatLng(double.parse(userlat!), double.parse(userlng!)),
-      travelMode: TravelMode.driving,
-    );
-
-    if (result.points.isNotEmpty) {
-      result.points.forEach((PointLatLng point) {
-        polylineCoordinates.add(LatLng(point.latitude, point.longitude));
-      });
-    } else {
-      print(result.errorMessage);
-    }
+    // PolylineResult result = await polylinePoints.getRouteBetweenCoordinates(
+    //   apikey,
+    //   PointLatLng(latitude!, longitude!),
+    //   PointLatLng(double.parse(userlat!), double.parse(userlng!)),
+    //   travelMode: TravelMode.driving,
+    // );
+    //
+    // if (result.points.isNotEmpty) {
+    //   result.points.forEach((PointLatLng point) {
+    //     polylineCoordinates.add(LatLng(point.latitude, point.longitude));
+    //   });
+    // } else {
+    //   print(result.errorMessage);
+    // }
 
     addPolyLine(polylineCoordinates);
   }

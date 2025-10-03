@@ -143,7 +143,7 @@ class _NewDeliveryBodyState extends State<NewDeliveryBody> {
               title: Text('Order - #${cart_id}',
                   style: Theme.of(context)
                       .textTheme
-                      .headline4
+                      .headlineMedium
                       ?.copyWith(fontWeight: FontWeight.w500)),
               actions: <Widget>[
                 Padding(
@@ -156,7 +156,7 @@ class _NewDeliveryBodyState extends State<NewDeliveryBody> {
                       size: 13.0,
                     ),
                     label: Text('Order Info',
-                        style: Theme.of(context).textTheme.caption?.copyWith(
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
                           fontSize: 11.7,
                           fontWeight: FontWeight.bold,
                         )),

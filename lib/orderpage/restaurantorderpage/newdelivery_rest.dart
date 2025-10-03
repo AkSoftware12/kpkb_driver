@@ -128,7 +128,7 @@ class _NewDeliveryRestBodyState extends State<NewDeliveryRestBody> {
             title: Text('New Order - #${cart_id}',
                 style: Theme.of(context)
                     .textTheme
-                    .headline4
+                    .headlineMedium
                     ?.copyWith(fontWeight: FontWeight.w500)),
           ),
         ),
@@ -183,7 +183,7 @@ class _NewDeliveryRestBodyState extends State<NewDeliveryRestBody> {
                               '${distance} km',
                               style: Theme.of(context)
                                   .textTheme
-                                  .headline6
+                                  .titleLarge
                                   ?.copyWith(
                                       fontSize: 11.7,
                                       letterSpacing: 0.06,
@@ -194,7 +194,7 @@ class _NewDeliveryRestBodyState extends State<NewDeliveryRestBody> {
                               '(20 min)',
                               style: Theme.of(context)
                                   .textTheme
-                                  .headline6
+                                  .titleLarge
                                   ?.copyWith(
                                       fontSize: 11.7,
                                       letterSpacing: 0.06,
@@ -239,7 +239,7 @@ class _NewDeliveryRestBodyState extends State<NewDeliveryRestBody> {
                             '${vendorAddress}',
                             style: Theme.of(context)
                                 .textTheme
-                                .caption
+                                .bodySmall
                                 ?.copyWith(fontSize: 10.0, letterSpacing: 0.05),
                           ),
                         ),
@@ -247,7 +247,7 @@ class _NewDeliveryRestBodyState extends State<NewDeliveryRestBody> {
                         //   '${vendorAddress}',
                         //   style: Theme.of(context)
                         //       .textTheme
-                        //       .caption
+                        //       .bodySmall
                         //       ?.copyWith(fontSize: 10.0, letterSpacing: 0.05),
                         // ),
                       ],
@@ -285,7 +285,7 @@ class _NewDeliveryRestBodyState extends State<NewDeliveryRestBody> {
                             '${userAddress}',
                             style: Theme.of(context)
                                 .textTheme
-                                .caption
+                                .bodySmall
                                 ?.copyWith(fontSize: 10.0, letterSpacing: 0.05),
                           ),
                         ),
@@ -378,20 +378,20 @@ class _NewDeliveryRestBodyState extends State<NewDeliveryRestBody> {
 
   getDirections() async {
     List<LatLng> polylineCoordinates = [];
-    PolylineResult result = await polylinePoints.getRouteBetweenCoordinates(
-     apikey,
-      PointLatLng(double.parse(vendorlat), double.parse(vendorlng)),
-      PointLatLng(double.parse(userlat), double.parse(userlng)),
-      travelMode: TravelMode.driving,
-    );
-
-    if (result.points.isNotEmpty) {
-      result.points.forEach((PointLatLng point) {
-        polylineCoordinates.add(LatLng(point.latitude, point.longitude));
-      });
-    } else {
-      print(result.errorMessage);
-    }
+    // PolylineResult result = await polylinePoints.getRouteBetweenCoordinates(
+    //  apikey,
+    //   PointLatLng(double.parse(vendorlat), double.parse(vendorlng)),
+    //   PointLatLng(double.parse(userlat), double.parse(userlng)),
+    //   travelMode: TravelMode.driving,
+    // );
+    //
+    // if (result.points.isNotEmpty) {
+    //   result.points.forEach((PointLatLng point) {
+    //     polylineCoordinates.add(LatLng(point.latitude, point.longitude));
+    //   });
+    // } else {
+    //   print(result.errorMessage);
+    // }
     addPolyLine(polylineCoordinates);
   }
 

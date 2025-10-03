@@ -44,7 +44,7 @@ class AboutUsPageState extends State<AboutUsPage> {
     return Scaffold(
       appBar: AppBar(
         titleSpacing: 0.0,
-        title: Text('About Us', style: Theme.of(context).textTheme.bodyText1),
+        title: Text('About Us', style: Theme.of(context).textTheme.bodyLarge),
       ),
       body: SingleChildScrollView(
         child: Container(
@@ -69,7 +69,7 @@ class AboutUsPageState extends State<AboutUsPage> {
                       '\n${htmlString}',
                       style: Theme.of(context)
                           .textTheme
-                          .caption
+                          .bodySmall
                           ?.copyWith(fontSize: 16),
                     ),
                   ],

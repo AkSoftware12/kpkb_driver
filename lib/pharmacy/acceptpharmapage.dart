@@ -129,7 +129,7 @@ class _AcceptedPharmaBodyState extends State<AcceptedBodyPharma> {
             title: Text('Order - #${cart_id}',
                 style: Theme.of(context)
                     .textTheme
-                    .headline4
+                    .headlineMedium
                     ?.copyWith(fontWeight: FontWeight.w500)),
             actions: <Widget>[
               Padding(
@@ -141,7 +141,7 @@ class _AcceptedPharmaBodyState extends State<AcceptedBodyPharma> {
                     size: 13.0,
                   ),
                   label: Text(isOpen ? 'Close' : 'Order Info',
-                      style: Theme.of(context).textTheme.caption?.copyWith(
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
                             fontSize: 11.7,
                             fontWeight: FontWeight.bold,
                           )),
@@ -197,7 +197,7 @@ class _AcceptedPharmaBodyState extends State<AcceptedBodyPharma> {
                                   '${distance}km ',
                                   style: Theme.of(context)
                                       .textTheme
-                                      .headline6
+                                      .titleLarge
                                       ?.copyWith(
                                           fontSize: 11.7,
                                           letterSpacing: 0.06,
@@ -208,7 +208,7 @@ class _AcceptedPharmaBodyState extends State<AcceptedBodyPharma> {
                                   '(20 min)',
                                   style: Theme.of(context)
                                       .textTheme
-                                      .headline6
+                                      .titleLarge
                                       ?.copyWith(
                                           fontSize: 11.7,
                                           letterSpacing: 0.06,
@@ -240,7 +240,7 @@ class _AcceptedPharmaBodyState extends State<AcceptedBodyPharma> {
                                   'Direction',
                                   style: Theme.of(context)
                                       .textTheme
-                                      .caption
+                                      .bodySmall
                                       ?.copyWith(
                                           color: kWhiteColor,
                                           fontWeight: FontWeight.bold,
@@ -284,7 +284,7 @@ class _AcceptedPharmaBodyState extends State<AcceptedBodyPharma> {
                                 '${vendorAddress}',
                                 style: Theme.of(context)
                                     .textTheme
-                                    .caption
+                                    .bodySmall
                                     ?.copyWith(
                                         fontSize: 10.0, letterSpacing: 0.05),
                               ),
@@ -340,7 +340,7 @@ class _AcceptedPharmaBodyState extends State<AcceptedBodyPharma> {
                               '${userAddress}',
                               style: Theme.of(context)
                                   .textTheme
-                                  .caption
+                                  .bodySmall
                                   ?.copyWith(
                                       fontSize: 10.0, letterSpacing: 0.05),
                             ),

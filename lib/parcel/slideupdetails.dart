@@ -40,21 +40,21 @@ class _OrderInfoContainerParcelState extends State<OrderInfoContainerParcel> {
                   widget.orderDeatisSub.parcel_id.toString(),
                   style: Theme.of(context)
                       .textTheme
-                      .headline4
+                      .headlineMedium
                       ?.copyWith(fontWeight: FontWeight.w500, fontSize: 15.0),
                 ),
                 subtitle: Text(
                   'Parcel Weight :- ${widget.orderDeatisSub.weight.toString()} KG \nDimession :- ${widget.orderDeatisSub.length.toString()} x ${widget.orderDeatisSub.width.toString()} x ${widget.orderDeatisSub.height.toString()}',
                   style: Theme.of(context)
                       .textTheme
-                      .caption
+                      .bodySmall
                       ?.copyWith(fontSize: 13.3),
                 ),
                 trailing: Text(
                   '${widget.currency} ${(double.parse('${double.parse('${widget.orderDeatisSub.distance}').toStringAsFixed(2)}') > 1) ? (double.parse('${widget.orderDeatisSub.charges}') * double.parse('${double.parse('${widget.orderDeatisSub.distance}').toStringAsFixed(2)}')) : double.parse('${widget.orderDeatisSub.charges}')}',
                   style: Theme.of(context)
                       .textTheme
-                      .caption
+                      .bodySmall
                       ?.copyWith(fontSize: 13.3),
                 ),
               ),
@@ -72,7 +72,7 @@ class _OrderInfoContainerParcelState extends State<OrderInfoContainerParcel> {
                           : 'Payment Status',
                       style: Theme.of(context)
                           .textTheme
-                          .headline4
+                          .headlineMedium
                           ?.copyWith(color: kWhiteColor),
                     ),
                     Text(
@@ -81,7 +81,7 @@ class _OrderInfoContainerParcelState extends State<OrderInfoContainerParcel> {
                           : '${widget.paymentstatus}',
                       style: Theme.of(context)
                           .textTheme
-                          .caption
+                          .bodySmall
                           ?.copyWith(color: kWhiteColor),
                     ),
                   ]),

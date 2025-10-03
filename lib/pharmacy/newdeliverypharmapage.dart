@@ -114,7 +114,7 @@ class _NewDeliveryPharmaBodyState extends State<NewDeliveryPharmaBody> {
             title: Text('New Order - #${cart_id}',
                 style: Theme.of(context)
                     .textTheme
-                    .headline4
+                    .headlineMedium
                     ?.copyWith(fontWeight: FontWeight.w500)),
           ),
         ),
@@ -155,7 +155,7 @@ class _NewDeliveryPharmaBodyState extends State<NewDeliveryPharmaBody> {
                               '${distance} km',
                               style: Theme.of(context)
                                   .textTheme
-                                  .headline6
+                                  .titleLarge
                                   ?.copyWith(
                                       fontSize: 11.7,
                                       letterSpacing: 0.06,
@@ -166,7 +166,7 @@ class _NewDeliveryPharmaBodyState extends State<NewDeliveryPharmaBody> {
                               '(20 min)',
                               style: Theme.of(context)
                                   .textTheme
-                                  .headline6
+                                  .titleLarge
                                   ?.copyWith(
                                       fontSize: 11.7,
                                       letterSpacing: 0.06,
@@ -208,7 +208,7 @@ class _NewDeliveryPharmaBodyState extends State<NewDeliveryPharmaBody> {
                           '${vendorAddress}',
                           style: Theme.of(context)
                               .textTheme
-                              .caption
+                              .bodySmall
                               ?.copyWith(fontSize: 10.0, letterSpacing: 0.05),
                         ),
                       ],
@@ -244,7 +244,7 @@ class _NewDeliveryPharmaBodyState extends State<NewDeliveryPharmaBody> {
                           '${userAddress}',
                           style: Theme.of(context)
                               .textTheme
-                              .caption
+                              .bodySmall
                               ?.copyWith(fontSize: 10.0, letterSpacing: 0.05),
                         ),
                       ],

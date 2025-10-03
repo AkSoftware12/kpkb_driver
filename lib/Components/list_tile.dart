@@ -19,7 +19,7 @@ class BuildListTile extends StatelessWidget {
         text!,
         style: Theme.of(context)
             .textTheme
-            .headline4
+            .headlineMedium
             ?.copyWith(fontWeight: FontWeight.w500),
       ),
       onTap: onTap,

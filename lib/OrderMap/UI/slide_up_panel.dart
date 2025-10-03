@@ -81,7 +81,7 @@ class _OrderInfoContainerState extends State<OrderInfoContainer> {
                         : 'Payment Status',
                     style: Theme.of(context)
                         .textTheme
-                        .headline4
+                        .headlineMedium
                         ?.copyWith(color: kWhiteColor),
                   ),
                   Text(
@@ -90,7 +90,7 @@ class _OrderInfoContainerState extends State<OrderInfoContainer> {
                         : '${widget.paymentstatus}',
                     style: Theme.of(context)
                         .textTheme
-                        .caption
+                        .bodySmall
                         ?.copyWith(color: kWhiteColor),
                   ),
                 ]),

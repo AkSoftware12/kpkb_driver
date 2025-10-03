@@ -121,7 +121,7 @@ class _NewDeliveryParcelBodyState extends State<NewDeliveryParcelBody> {
             title: Text('New Order - #${cart_id}',
                 style: Theme.of(context)
                     .textTheme
-                    .headline4
+                    .headlineMedium
                     ?.copyWith(fontWeight: FontWeight.w500)),
           ),
         ),
@@ -179,7 +179,7 @@ class _NewDeliveryParcelBodyState extends State<NewDeliveryParcelBody> {
                               '${distance} km',
                               style: Theme.of(context)
                                   .textTheme
-                                  .headline6
+                                  .titleLarge
                                   ?.copyWith(
                                       fontSize: 11.7,
                                       letterSpacing: 0.06,
@@ -200,7 +200,7 @@ class _NewDeliveryParcelBodyState extends State<NewDeliveryParcelBody> {
                   width: MediaQuery.of(context).size.width,
                   padding: const EdgeInsets.only(left: 20, top: 5, bottom: 5),
                   child: Text('Vendor Address',
-                      style: Theme.of(context).textTheme.caption?.copyWith(
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
                           fontSize: 14,
                           fontWeight: FontWeight.w500,
                           letterSpacing: 0.06,
@@ -233,7 +233,7 @@ class _NewDeliveryParcelBodyState extends State<NewDeliveryParcelBody> {
                               '${vendorAddress}',
                               style: Theme.of(context)
                                   .textTheme
-                                  .caption
+                                  .bodySmall
                                   ?.copyWith(
                                       fontSize: 11.7,
                                       fontWeight: FontWeight.w500,
@@ -259,7 +259,7 @@ class _NewDeliveryParcelBodyState extends State<NewDeliveryParcelBody> {
                         padding:
                             const EdgeInsets.only(left: 5, top: 5, bottom: 5),
                         child: Text('Pickup Address',
-                            style: Theme.of(context).textTheme.caption?.copyWith(
+                            style: Theme.of(context).textTheme.bodySmall?.copyWith(
                                 fontSize: 14,
                                 fontWeight: FontWeight.w500,
                                 letterSpacing: 0.06,
@@ -295,7 +295,7 @@ class _NewDeliveryParcelBodyState extends State<NewDeliveryParcelBody> {
                                     '${orderDeatisSub?.source_add}',
                                     style: Theme.of(context)
                                         .textTheme
-                                        .caption
+                                        .bodySmall
                                         ?.copyWith(
                                             fontSize: 11.7,
                                             fontWeight: FontWeight.w500,
@@ -314,7 +314,7 @@ class _NewDeliveryParcelBodyState extends State<NewDeliveryParcelBody> {
                         padding:
                             const EdgeInsets.only(left: 5, top: 5, bottom: 5),
                         child: Text('Destination Address',
-                            style: Theme.of(context).textTheme.caption?.copyWith(
+                            style: Theme.of(context).textTheme.bodySmall?.copyWith(
                                 fontSize: 14,
                                 fontWeight: FontWeight.w500,
                                 letterSpacing: 0.06,
@@ -350,7 +350,7 @@ class _NewDeliveryParcelBodyState extends State<NewDeliveryParcelBody> {
                                     '${orderDeatisSub?.destination_add}',
                                     style: Theme.of(context)
                                         .textTheme
-                                        .caption
+                                        .bodySmall
                                         ?.copyWith(
                                             fontSize: 11.7,
                                             fontWeight: FontWeight.w500,
@@ -456,20 +456,20 @@ class _NewDeliveryParcelBodyState extends State<NewDeliveryParcelBody> {
 
   getDirections() async {
     List<LatLng> polylineCoordinates = [];
-    PolylineResult result = await polylinePoints.getRouteBetweenCoordinates(
-     apikey,
-      PointLatLng(double.parse(vendorlat), double.parse(vendorlng)),
-      PointLatLng(double.parse(userlat), double.parse(userlng)),
-      travelMode: TravelMode.driving,
-    );
-
-    if (result.points.isNotEmpty) {
-      result.points.forEach((PointLatLng point) {
-        polylineCoordinates.add(LatLng(point.latitude, point.longitude));
-      });
-    } else {
-      print(result.errorMessage);
-    }
+    // PolylineResult result = await polylinePoints.getRouteBetweenCoordinates(
+    //  apikey,
+    //   PointLatLng(double.parse(vendorlat), double.parse(vendorlng)),
+    //   PointLatLng(double.parse(userlat), double.parse(userlng)),
+    //   travelMode: TravelMode.driving,
+    // );
+    //
+    // if (result.points.isNotEmpty) {
+    //   result.points.forEach((PointLatLng point) {
+    //     polylineCoordinates.add(LatLng(point.latitude, point.longitude));
+    //   });
+    // } else {
+    //   print(result.errorMessage);
+    // }
     addPolyLine(polylineCoordinates);
   }
 

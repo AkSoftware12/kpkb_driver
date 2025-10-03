@@ -131,7 +131,7 @@ class SignatureViewState extends State<SignatureView> {
                     // 'Order',
                     style: Theme.of(context)
                         .textTheme
-                        .headline4
+                        .headlineMedium
                         ?.copyWith(fontWeight: FontWeight.w500)),
                 SizedBox(
                   height: 5,
@@ -140,7 +140,7 @@ class SignatureViewState extends State<SignatureView> {
                     // 'Order',
                     style: Theme.of(context)
                         .textTheme
-                        .headline4
+                        .headlineMedium
                         ?.copyWith(fontWeight: FontWeight.w300, fontSize: 14)),
               ],
             ),

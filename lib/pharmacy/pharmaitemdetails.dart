@@ -64,7 +64,7 @@ class _OrderInfoPharmaState extends State<OrderInfoDetailsPharma> {
                             orderDeatisSub?[index].product_name,
                             style: Theme.of(context)
                                 .textTheme
-                                .headline4
+                                .headlineMedium
                                 ?.copyWith(
                                     fontWeight: FontWeight.w500,
                                     fontSize: 15.0),
@@ -73,14 +73,14 @@ class _OrderInfoPharmaState extends State<OrderInfoDetailsPharma> {
                             '${orderDeatisSub?[index].quantity}${orderDeatisSub?[index].unit} x ${orderDeatisSub?[index].qty}',
                             style: Theme.of(context)
                                 .textTheme
-                                .caption
+                                .bodySmall
                                 ?.copyWith(fontSize: 13.3),
                           ),
                           trailing: Text(
                             '${currency} ${orderDeatisSub?[index].price}',
                             style: Theme.of(context)
                                 .textTheme
-                                .caption
+                                .bodySmall
                                 ?.copyWith(fontSize: 13.3),
                           ),
                         ),
@@ -110,7 +110,7 @@ class _OrderInfoPharmaState extends State<OrderInfoDetailsPharma> {
                               '${addons?[index].product_name}',
                               style: Theme.of(context)
                                   .textTheme
-                                  .headline4
+                                  .headlineMedium
                                   ?.copyWith(
                                       fontWeight: FontWeight.w500,
                                       fontSize: 15.0),
@@ -119,14 +119,14 @@ class _OrderInfoPharmaState extends State<OrderInfoDetailsPharma> {
                               '${addons?[index].addon_name}',
                               style: Theme.of(context)
                                   .textTheme
-                                  .caption
+                                  .bodySmall
                                   ?.copyWith(fontSize: 13.3),
                             ),
                             trailing: Text(
                               '${currency} ${addons?[index].addon_price}',
                               style: Theme.of(context)
                                   .textTheme
-                                  .caption
+                                  .bodySmall
                                   ?.copyWith(fontSize: 13.3),
                             ),
                           ),
@@ -152,7 +152,7 @@ class _OrderInfoPharmaState extends State<OrderInfoDetailsPharma> {
                             : 'Payment Status',
                         style: Theme.of(context)
                             .textTheme
-                            .headline4
+                            .headlineMedium
                             ?.copyWith(color: kWhiteColor),
                       ),
                       Text(
@@ -161,7 +161,7 @@ class _OrderInfoPharmaState extends State<OrderInfoDetailsPharma> {
                             : '${paymentstatus}',
                         style: Theme.of(context)
                             .textTheme
-                            .caption
+                            .bodySmall
                             ?.copyWith(color: kWhiteColor),
                       ),
                     ]),

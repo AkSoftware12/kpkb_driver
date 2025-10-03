@@ -4,7 +4,6 @@ import 'dart:io';
 import 'package:driver/baseurl/baseurl.dart';
 import 'package:driver/beanmodel/profilebean.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
@@ -98,44 +97,7 @@ class _OtpVerifyState extends State<OtpVerify> {
 
     generateOtp('+91$contact');
   }
-  Future<void> verifyOtp() async {
-    SharedPreferences prefs = await SharedPreferences.getInstance();
-    Map<String, dynamic> arg = {};
-    arg["phone"] = "${prefs.getString('delivery_boy_phone')}";
-    arg["countryCode"] = "+91";
-    arg["otp"] = _controller.text;
 
-    if(arg["otp"] == _controller.text){
-      _otplessFlutterPlugin.startHeadless(onHeadlessResult, arg);
-    }
-  }
-  void onHeadlessResult(dynamic result) {
-    setState(() {
-      print(result);
-      if(result['statusCode']==200){
-        showDialogBox = false;
-
-        hitService("123456", context);
-
-        // Navigator.push(
-        //     context, MaterialPageRoute(builder: (_) => const HomeScreen()));
-
-      } else{
-        setState(() {
-          showDialogBox = false;
-        });
-        Fluttertoast.showToast(
-            msg: "Invalid OTP",
-            toastLength: Toast.LENGTH_LONG, // Toast duration (short or long)
-            gravity: ToastGravity.BOTTOM,    // Position (top, center, or bottom)
-            backgroundColor: Colors.red,     // Background color
-            textColor: Colors.white,         // Text color
-            fontSize: 16.0                   // Font size
-        );
-      }
-
-    });
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -178,7 +140,7 @@ class _OtpVerifyState extends State<OtpVerify> {
                         style: Theme
                             .of(context)
                             .textTheme
-                            .headline6
+                            .titleLarge
                             ?.copyWith(fontSize: 16, color: Colors.black87),
                       ),
                     ),
@@ -274,9 +236,8 @@ class _OtpVerifyState extends State<OtpVerify> {
 
                   if (isLoading)
                     CircularProgressIndicator();
-                  // hitService("123456", context);
+                  hitService("123456", context);
                   // // _signInWithOTP();
-                  verifyOtp();
                 },
                 // onTap: () {
                 //   if (!showDialogBox) {
@@ -330,7 +291,7 @@ class _OtpVerifyState extends State<OtpVerify> {
       var url = driverlogin;
       http.post(Uri.parse(url), body: {
         'phone': prefs.getString('delivery_boy_phone'),
-        'otp': verificaitonPin,
+        'otp': _controller.text,
         'device_id': '${token}'
       }).then((response) {
         print("DATA " + response.body.toString());

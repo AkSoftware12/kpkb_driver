@@ -150,7 +150,7 @@ class _AcceptedParcelBodyState extends State<AcceptedBodyParcel> {
             title: Text('Order - #${cart_id}',
                 style: Theme.of(context)
                     .textTheme
-                    .headline4
+                    .headlineMedium
                     ?.copyWith(fontWeight: FontWeight.w500)),
             actions: <Widget>[
               Padding(
@@ -162,7 +162,7 @@ class _AcceptedParcelBodyState extends State<AcceptedBodyParcel> {
                     size: 13.0,
                   ),
                   label: Text(isOpen ? 'Close' : 'Order Info',
-                      style: Theme.of(context).textTheme.caption?.copyWith(
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
                             fontSize: 11.7,
                             fontWeight: FontWeight.bold,
                           )),
@@ -235,7 +235,7 @@ class _AcceptedParcelBodyState extends State<AcceptedBodyParcel> {
                                   '${distance}km ',
                                   style: Theme.of(context)
                                       .textTheme
-                                      .headline6
+                                      .titleLarge
                                       ?.copyWith(
                                           fontSize: 11.7,
                                           letterSpacing: 0.06,
@@ -268,7 +268,7 @@ class _AcceptedParcelBodyState extends State<AcceptedBodyParcel> {
                                   'Direction',
                                   style: Theme.of(context)
                                       .textTheme
-                                      .caption
+                                      .bodySmall
                                       ?.copyWith(
                                           color: kWhiteColor,
                                           fontWeight: FontWeight.bold,
@@ -290,7 +290,7 @@ class _AcceptedParcelBodyState extends State<AcceptedBodyParcel> {
                       padding:
                           const EdgeInsets.only(left: 20, top: 5, bottom: 5),
                       child: Text('Vendor Address',
-                          style: Theme.of(context).textTheme.caption?.copyWith(
+                          style: Theme.of(context).textTheme.bodySmall?.copyWith(
                               fontSize: 14,
                               fontWeight: FontWeight.w500,
                               letterSpacing: 0.06,
@@ -323,7 +323,7 @@ class _AcceptedParcelBodyState extends State<AcceptedBodyParcel> {
                                   '${vendorAddress}',
                                   style: Theme.of(context)
                                       .textTheme
-                                      .caption
+                                      .bodySmall
                                       ?.copyWith(
                                           fontSize: 10.0, letterSpacing: 0.05),
                                 ),
@@ -365,7 +365,7 @@ class _AcceptedParcelBodyState extends State<AcceptedBodyParcel> {
                             child: Text('Pickup Address',
                                 style: Theme.of(context)
                                     .textTheme
-                                    .caption
+                                    .bodySmall
                                     ?.copyWith(
                                         fontSize: 14,
                                         fontWeight: FontWeight.w500,
@@ -402,7 +402,7 @@ class _AcceptedParcelBodyState extends State<AcceptedBodyParcel> {
                                         '${orderDeatisSub?.source_add}',
                                         style: Theme.of(context)
                                             .textTheme
-                                            .caption
+                                            .bodySmall
                                             ?.copyWith(
                                                 fontSize: 11.7,
                                                 fontWeight: FontWeight.w500,
@@ -441,7 +441,7 @@ class _AcceptedParcelBodyState extends State<AcceptedBodyParcel> {
                             child: Text('Destination Address',
                                 style: Theme.of(context)
                                     .textTheme
-                                    .caption
+                                    .bodySmall
                                     ?.copyWith(
                                         fontSize: 14,
                                         fontWeight: FontWeight.w500,
@@ -478,7 +478,7 @@ class _AcceptedParcelBodyState extends State<AcceptedBodyParcel> {
                                         '${orderDeatisSub?.destination_add}',
                                         style: Theme.of(context)
                                             .textTheme
-                                            .caption
+                                            .bodySmall
                                             ?.copyWith(
                                                 fontSize: 11.7,
                                                 fontWeight: FontWeight.w500,
@@ -660,20 +660,20 @@ class _AcceptedParcelBodyState extends State<AcceptedBodyParcel> {
 
   getDirections() async {
     List<LatLng> polylineCoordinates = [];
-    PolylineResult result = await polylinePoints.getRouteBetweenCoordinates(
-     apikey,
-      PointLatLng(double.parse(vendorlat), double.parse(vendorlng)),
-      PointLatLng(double.parse(userlat), double.parse(userlng)),
-      travelMode: TravelMode.driving,
-    );
-
-    if (result.points.isNotEmpty) {
-      result.points.forEach((PointLatLng point) {
-        polylineCoordinates.add(LatLng(point.latitude, point.longitude));
-      });
-    } else {
-      print(result.errorMessage);
-    }
+    // PolylineResult result = await polylinePoints.getRouteBetweenCoordinates(
+    //  apikey,
+    //   PointLatLng(double.parse(vendorlat), double.parse(vendorlng)),
+    //   PointLatLng(double.parse(userlat), double.parse(userlng)),
+    //   travelMode: TravelMode.driving,
+    // );
+    //
+    // if (result.points.isNotEmpty) {
+    //   result.points.forEach((PointLatLng point) {
+    //     polylineCoordinates.add(LatLng(point.latitude, point.longitude));
+    //   });
+    // } else {
+    //   print(result.errorMessage);
+    // }
     addPolyLine(polylineCoordinates);
   }
 

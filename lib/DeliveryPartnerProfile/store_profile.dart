@@ -19,7 +19,7 @@ class ProfilePage extends StatelessWidget {
           'Profile',
           style: Theme.of(context)
               .textTheme
-              .headline4
+              .headlineMedium
               ?.copyWith(fontWeight: FontWeight.w500),
         ),
       ),
@@ -91,7 +91,7 @@ class _RegisterFormState extends State<RegisterForm> {
                         alignment: Alignment.topLeft,
                         child: Text(
                           "FEATURE IMAGE",
-                          style: Theme.of(context).textTheme.headline6?.copyWith(
+                          style: Theme.of(context).textTheme.titleLarge?.copyWith(
                               fontWeight: FontWeight.w500,
                               letterSpacing: 0.67,
                               color: kHintColor),
@@ -130,7 +130,7 @@ class _RegisterFormState extends State<RegisterForm> {
                         alignment: Alignment.topLeft,
                         child: Text(
                           "PROFILE INFO",
-                          style: Theme.of(context).textTheme.headline6?.copyWith(
+                          style: Theme.of(context).textTheme.titleLarge?.copyWith(
                               fontWeight: FontWeight.w500,
                               letterSpacing: 0.67,
                               color: kHintColor),

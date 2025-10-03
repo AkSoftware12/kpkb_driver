@@ -43,21 +43,21 @@ class _OrderInfoContainerRestState extends State<OrderInfoContainerRest> {
                   child: ListTile(
                     title: Text(
                       widget.orderDeatisSub[index].product_name,
-                      style: Theme.of(context).textTheme.headline4?.copyWith(
+                      style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                           fontWeight: FontWeight.w500, fontSize: 15.0),
                     ),
                     subtitle: Text(
                       '${widget.orderDeatisSub[index].quantity}${widget.orderDeatisSub[index].unit} x ${widget.orderDeatisSub[index].qty}',
                       style: Theme.of(context)
                           .textTheme
-                          .caption
+                          .bodySmall
                           ?.copyWith(fontSize: 13.3),
                     ),
                     trailing: Text(
                       '${widget.currency} ${widget.orderDeatisSub[index].price}',
                       style: Theme.of(context)
                           .textTheme
-                          .caption
+                          .bodySmall
                           ?.copyWith(fontSize: 13.3),
                     ),
                   ),
@@ -81,21 +81,21 @@ class _OrderInfoContainerRestState extends State<OrderInfoContainerRest> {
                     child: ListTile(
                       title: Text(
                         '${widget.addons[index].product_name}',
-                        style: Theme.of(context).textTheme.headline4?.copyWith(
+                        style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                             fontWeight: FontWeight.w500, fontSize: 15.0),
                       ),
                       subtitle: Text(
                         '${widget.addons[index].addon_name}',
                         style: Theme.of(context)
                             .textTheme
-                            .caption
+                            .bodySmall
                             ?.copyWith(fontSize: 13.3),
                       ),
                       trailing: Text(
                         '${widget.currency} ${widget.addons[index].addon_price}',
                         style: Theme.of(context)
                             .textTheme
-                            .caption
+                            .bodySmall
                             ?.copyWith(fontSize: 13.3),
                       ),
                     ),
@@ -116,7 +116,7 @@ class _OrderInfoContainerRestState extends State<OrderInfoContainerRest> {
                           : 'Payment Status',
                       style: Theme.of(context)
                           .textTheme
-                          .headline4
+                          .headlineMedium
                           ?.copyWith(color: kWhiteColor),
                     ),
                     Text(
@@ -125,7 +125,7 @@ class _OrderInfoContainerRestState extends State<OrderInfoContainerRest> {
                           : '${widget.paymentstatus}',
                       style: Theme.of(context)
                           .textTheme
-                          .caption
+                          .bodySmall
                           ?.copyWith(color: kWhiteColor),
                     ),
                   ]),

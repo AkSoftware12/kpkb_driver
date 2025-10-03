@@ -44,7 +44,7 @@ class TncPageState extends State<TncPage> {
       appBar: AppBar(
         titleSpacing: 0.0,
         title: Text('Terms & Conditions',
-            style: Theme.of(context).textTheme.bodyText1),
+            style: Theme.of(context).textTheme.bodyLarge),
       ),
       body: SingleChildScrollView(
         child: Container(
@@ -67,13 +67,13 @@ class TncPageState extends State<TncPage> {
                   children: <Widget>[
                     Text(
                       'Terms of use',
-                      style: Theme.of(context).textTheme.bodyText1,
+                      style: Theme.of(context).textTheme.bodyLarge,
                     ),
                     Text(
                       '\n${htmlString}',
                       style: Theme.of(context)
                           .textTheme
-                          .caption
+                          .bodySmall
                           ?.copyWith(fontSize: 16),
                     ),
                   ],

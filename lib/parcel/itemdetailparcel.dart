@@ -27,7 +27,7 @@ class ItemDetailsParcel extends StatelessWidget {
             title: Text('Order Item Detail\'s - #${cart_id}',
                 style: Theme.of(context)
                     .textTheme
-                    .headline4
+                    .headlineMedium
                     ?.copyWith(fontWeight: FontWeight.w500)),
           ),
         ),

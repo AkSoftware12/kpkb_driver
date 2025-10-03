@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
 import 'package:device_info_plus/device_info_plus.dart';
@@ -31,13 +32,24 @@ class MyHttpOverrides extends HttpOverrides{
   }
 }
 Future<void> _backgroundHandler(RemoteMessage message) async {
-  FlutterRingtonePlayer.play(fromAsset: "images/quack-quack-23777.mp3",asAlarm: true);
+  FlutterRingtonePlayer().play(fromAsset: "images/quack-quack-23777.mp3",asAlarm: true);
+
 }
 
 Future<void> main() async {
   HttpOverrides.global = MyHttpOverrides();
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp();
+  Platform.isAndroid ? await Firebase.initializeApp(
+    options: kIsWeb || Platform.isAndroid
+        ? const FirebaseOptions(
+      apiKey: 'AIzaSyDZkyPDwxcdxRLwGBu5mKP8j4L1vJAqyTQ',
+      appId: '1:120228818733:android:3715661bb2ddf7c0e0ada4',
+      messagingSenderId: '120228818733',
+      projectId: 'jhatfatuser-ec040',
+      storageBucket: "jhatfatuser-ec040.appspot.com",
+    )
+        : null,
+  ) : await Firebase.initializeApp();
   setFirebase();
   SharedPreferences prefs = await SharedPreferences.getInstance();
   bool? result = prefs.getBool('islogin');
@@ -202,12 +214,12 @@ void setFirebase() async {
   flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
   var initializationSettingsAndroid =
       AndroidInitializationSettings('logo_user');
-  var initializationSettingsIOS = DarwinInitializationSettings(
-      onDidReceiveLocalNotification: onDidReceiveLocalNotification);
-  var initializationSettings = InitializationSettings(
-      android: initializationSettingsAndroid, iOS: initializationSettingsIOS);
-  await flutterLocalNotificationsPlugin?.initialize(initializationSettings,
-      onDidReceiveNotificationResponse: selectNotification);
+  // var initializationSettingsIOS = DarwinInitializationSettings(
+  //     onDidReceiveLocalNotification: onDidReceiveLocalNotification);
+  // var initializationSettings = InitializationSettings(
+  //     android: initializationSettingsAndroid, iOS: initializationSettingsIOS);
+  // await flutterLocalNotificationsPlugin?.initialize(initializationSettings,
+  //     onDidReceiveNotificationResponse: selectNotification);
   messaging.getToken().then((value) {
   });
 
@@ -229,7 +241,7 @@ Future<void> _showNotification(
     FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin,
     dynamic title,
     dynamic body) async {
-  FlutterRingtonePlayer.play(fromAsset: "images/quack-quack-23777.mp3",asAlarm: true);
+  FlutterRingtonePlayer().play(fromAsset: "images/quack-quack-23777.mp3",asAlarm: true);
   const AndroidNotificationDetails androidPlatformChannelSpecifics =
       AndroidNotificationDetails('4579', 'Notify',
           importance: Importance.max,

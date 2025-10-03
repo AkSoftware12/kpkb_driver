@@ -44,7 +44,7 @@ class SupportPageState extends State<SupportPage> {
     return Scaffold(
       appBar: AppBar(
         titleSpacing: 0.0,
-        title: Text('Support', style: Theme.of(context).textTheme.bodyText1),
+        title: Text('Support', style: Theme.of(context).textTheme.bodyLarge),
       ),
       body: SingleChildScrollView(
         child: Container(
@@ -70,7 +70,7 @@ class SupportPageState extends State<SupportPage> {
                       padding: EdgeInsets.only(left: 8.0, top: 16.0),
                       child: Text(
                         'Or Write us your queries',
-                        style: Theme.of(context).textTheme.bodyText1,
+                        style: Theme.of(context).textTheme.bodyLarge,
                       ),
                     ),
                     SizedBox(height: 10.0),
@@ -78,7 +78,7 @@ class SupportPageState extends State<SupportPage> {
                       padding: EdgeInsets.only(left: 8.0, bottom: 16.0),
                       child: Text(
                         'Your words means a lot to us.',
-                        style: Theme.of(context).textTheme.caption,
+                        style: Theme.of(context).textTheme.bodySmall,
                       ),
                     ),
                     EntryField(
