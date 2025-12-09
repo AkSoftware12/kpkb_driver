@@ -3,8 +3,8 @@ var imageBaseUrl = "https://jhatfat.com/";
 
 
 
-// var baseUrl = "https://192.168.1.5/jhatfat/api/";
-// var imageBaseUrl = "https://192.168.1.5/jhatfat/";
+// var baseUrl = "https://192.168.1.12/jhatfat/api/";
+// var imageBaseUrl = "https://192.168.1.12/jhatfat/";
 
 
 

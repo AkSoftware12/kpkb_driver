@@ -10,7 +10,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:http/http.dart' as http;
-import 'package:otpless_flutter/otpless_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 
@@ -35,15 +34,14 @@ class PhoneNumberState extends State<PhoneNumber> {
   final TextEditingController _controller = TextEditingController();
   String ? isoCode;
   var scafoldKey = GlobalKey<ScaffoldState>();
-  final _otplessFlutterPlugin = Otpless();
+  // final _otplessFlutterPlugin = Otpless();
 
   var showDialogBox = false;
 
   @override
   void initState() {
     super.initState();
-    _otplessFlutterPlugin.initHeadless("88MMSSUI9786NLKLO8EG");
-    _otplessFlutterPlugin.setHeadlessCallback(onHeadlessResult);
+
   }
 
   @override
@@ -53,27 +51,27 @@ class PhoneNumberState extends State<PhoneNumber> {
   }
 
 
-  Future<void> sendOtp() async {
-    // SharedPreferences prefs = await SharedPreferences.getInstance();
-    // contact = prefs.getString("store_phone")!;
-    if (_controller.text.isEmpty) {
-      print("phone number required");
-    } else {
-      Map<String, dynamic> arg = {};
-      arg["phone"] = _controller.text;
-      arg["countryCode"] = "+91";
-      _otplessFlutterPlugin.startHeadless(onHeadlessResult, arg);
-
-      // Navigator.pushNamed(context, LoginRoutes.verification);
-      Navigator.pushNamed(context, LoginRoutes.verification);
-
-
-
-
-      // hitService(isoCode, _controller.text, context);
-      // Navigator.push(context, MaterialPageRoute(builder: (_) =>  OtpScreen(number: _controller.text,)));
-    }
-  }
+  // Future<void> sendOtp() async {
+  //   // SharedPreferences prefs = await SharedPreferences.getInstance();
+  //   // contact = prefs.getString("store_phone")!;
+  //   if (_controller.text.isEmpty) {
+  //     print("phone number required");
+  //   } else {
+  //     Map<String, dynamic> arg = {};
+  //     arg["phone"] = _controller.text;
+  //     arg["countryCode"] = "+91";
+  //     _otplessFlutterPlugin.startHeadless(onHeadlessResult, arg);
+  //
+  //     // Navigator.pushNamed(context, LoginRoutes.verification);
+  //     Navigator.pushNamed(context, LoginRoutes.verification);
+  //
+  //
+  //
+  //
+  //     // hitService(isoCode, _controller.text, context);
+  //     // Navigator.push(context, MaterialPageRoute(builder: (_) =>  OtpScreen(number: _controller.text,)));
+  //   }
+  // }
   void onHeadlessResult(dynamic result) {
     setState(() {
       print(result);

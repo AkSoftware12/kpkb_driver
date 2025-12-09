@@ -433,6 +433,72 @@ class _AcceptedRestBodyState extends State<AcceptedBodyRest> {
     );
   }
 
+  // void hitService(cartid, ProgressDialog pr) async {
+  //   try {
+  //     pr.show();
+  //
+  //     var url = resturant_delivery_out;
+  //     var client = http.Client();
+  //
+  //     print("API URL: $url");
+  //     print("SENDING cart_id: $cartid");
+  //
+  //     final response = await client.post(
+  //       Uri.parse(url),
+  //       body: {'cart_id': cartid.toString()},
+  //     );
+  //
+  //     print("STATUS CODE: ${response.statusCode}");
+  //     print("RESPONSE: ${response.body}");
+  //
+  //     if (response.statusCode == 200) {
+  //       var jsonData = jsonDecode(response.body);
+  //
+  //       if (jsonData['status'] == "1") {
+  //         pr.hide();
+  //
+  //         Fluttertoast.showToast(msg: "Order Picked");
+  //
+  //         Navigator.popAndPushNamed(context, PageRoutes.restonway, arguments: {
+  //           "cart_id": cart_id,
+  //           "vendorName": vendorName,
+  //           "vendorAddress": vendorAddress,
+  //           "vendorlat": vendorlat,
+  //           "vendorlng": vendorlng,
+  //           "vendor_phone": vendor_phone,
+  //           "dlat": dlat,
+  //           "dlng": dlng,
+  //           "userlat": userlat,
+  //           "userlng": userlng,
+  //           "userName": userName,
+  //           "userAddress": userAddress,
+  //           "userphone": userphone,
+  //           "itemDetails": orderDeatisSub,
+  //           "remprice": remprice,
+  //           "total_price": total_price,
+  //           "paymentstatus": paymentstatus,
+  //           "paymentMethod": paymentMethod,
+  //           "user_id": user_id,
+  //           "ui_type": "2",
+  //           "addons": addons
+  //         });
+  //       } else {
+  //         pr.hide();
+  //         Fluttertoast.showToast(msg: "Store error. Try again.");
+  //       }
+  //     } else {
+  //       pr.hide();
+  //       Fluttertoast.showToast(msg: "Server error ${response.statusCode}");
+  //     }
+  //
+  //   } catch (e) {
+  //     pr.hide();
+  //     print("API ERROR: $e");
+  //     Fluttertoast.showToast(msg: "Network error");
+  //   }
+  // }
+
+
   void hitService(cartid,
       ProgressDialog pr) async {
 

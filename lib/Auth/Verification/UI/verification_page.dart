@@ -12,7 +12,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:http/http.dart' as http;
-import 'package:otpless_flutter/otpless_flutter.dart';
 import 'package:pin_code_text_field/pin_code_text_field.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:driver/Themes/colors.dart';
@@ -69,7 +68,6 @@ class _OtpVerifyState extends State<OtpVerify> {
   final FirebaseAuth _auth = FirebaseAuth.instance;
   Timer ? _timer;
   bool isLoading = false;
-  final _otplessFlutterPlugin = Otpless();
 
   @override
   void initState() {

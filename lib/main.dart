@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/foundation.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:http/http.dart' as http;
 
 import 'package:device_info_plus/device_info_plus.dart';
@@ -15,15 +16,13 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:flutter_phoenix/flutter_phoenix.dart';
-import 'package:flutter_ringtone_player/flutter_ringtone_player.dart';
 import 'package:geolocator/geolocator.dart';
-import 'package:permission_handler/permission_handler.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-
 import 'baseurl/baseurl.dart';
+
+final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
+FlutterLocalNotificationsPlugin();
 class MyHttpOverrides extends HttpOverrides{
   @override
   HttpClient createHttpClient(SecurityContext? context){
@@ -31,26 +30,57 @@ class MyHttpOverrides extends HttpOverrides{
       ..badCertificateCallback = (X509Certificate cert, String host, int port)=> true;
   }
 }
-Future<void> _backgroundHandler(RemoteMessage message) async {
-  FlutterRingtonePlayer().play(fromAsset: "images/quack-quack-23777.mp3",asAlarm: true);
 
+/// ========== FCM BACKGROUND NOTIFICATION HANDLER ==========
+@pragma('vm:entry-point')
+Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
+  if (Firebase.apps.isEmpty) {
+    await Firebase.initializeApp();
+  }
+
+  print("BACKGROUND MSG 👉 ${message.data}");
 }
-
 Future<void> main() async {
   HttpOverrides.global = MyHttpOverrides();
   WidgetsFlutterBinding.ensureInitialized();
   Platform.isAndroid ? await Firebase.initializeApp(
     options: kIsWeb || Platform.isAndroid
         ? const FirebaseOptions(
-      apiKey: 'AIzaSyDZkyPDwxcdxRLwGBu5mKP8j4L1vJAqyTQ',
-      appId: '1:120228818733:android:3715661bb2ddf7c0e0ada4',
-      messagingSenderId: '120228818733',
-      projectId: 'jhatfatuser-ec040',
-      storageBucket: "jhatfatuser-ec040.appspot.com",
+      apiKey: 'AIzaSyAOn4ZgA0ZFZ9PC5g4iD1R4ZdGqo8mhrvU',
+      appId: '1:723373261046:android:20f04ceac2910522a3ecd7',
+      messagingSenderId: '723373261046',
+      projectId: 'jhatfatdriver-56f54',
+      storageBucket: "jhatfatdriver-56f54.firebasestorage.app",
     )
         : null,
   ) : await Firebase.initializeApp();
-  setFirebase();
+
+  const AndroidInitializationSettings initializationSettingsAndroid =
+  AndroidInitializationSettings('@drawable/logo_user');
+
+  final InitializationSettings initializationSettings =
+  InitializationSettings(android: initializationSettingsAndroid);
+
+  await flutterLocalNotificationsPlugin.initialize(initializationSettings);
+  final AndroidFlutterLocalNotificationsPlugin? androidImplementation =
+  flutterLocalNotificationsPlugin.resolvePlatformSpecificImplementation<
+      AndroidFlutterLocalNotificationsPlugin>();
+
+  await androidImplementation?.createNotificationChannel(
+    const AndroidNotificationChannel(
+      'custom_channel',
+      'Custom Notification',
+      importance: Importance.max,
+      playSound: true,
+      sound: RawResourceAndroidNotificationSound('ringtone'),
+    ),
+  );
+
+  // await flutterLocalNotificationsPlugin
+  //     .resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()
+  //     ?.createNotificationChannel(channel);
+
+  FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
   SharedPreferences prefs = await SharedPreferences.getInstance();
   bool? result = prefs.getBool('islogin');
 
@@ -89,6 +119,8 @@ Future<String?> getDeviceId() async {
 }
 Future<void> updateDeviceId(String deviceId) async {
   SharedPreferences prefs = await SharedPreferences.getInstance();
+
+  print( 'Device_token $deviceId');
   final response = await http.post(
     Uri.parse(driverlogin), // Replace with your endpoint
     headers: {'Content-Type': 'application/json'},
@@ -126,6 +158,9 @@ class _HomeState extends State<Home> {
 
     _checkLocationPermission();
 
+    setupNotification();
+
+
     getShared();
    Timer(Duration(seconds: 2), () {
      if(result != null && result!){
@@ -146,6 +181,36 @@ class _HomeState extends State<Home> {
     Phoenix(child: (result != null && result) ? GomarketHome() : Gomarket());
   }
 */
+
+
+  void setupNotification() async {
+    FirebaseMessaging messaging = FirebaseMessaging.instance;
+    await messaging.requestPermission(alert: true, badge: true, sound: true);
+
+    //// Foreground Notification
+    FirebaseMessaging.onMessage.listen((message) {
+      print("FOREGROUND MESSAGE: ${message.notification?.title}");
+
+      if (message.notification != null) {
+        flutterLocalNotificationsPlugin.show(
+          0,
+          message.notification!.title,
+          message.notification!.body,
+          NotificationDetails(
+            android: AndroidNotificationDetails(
+              'custom_channel', // MUST MATCH ABOVE
+              'Custom Notification',
+              importance: Importance.max,
+              priority: Priority.high,
+              playSound: true,
+              // sound: RawResourceAndroidNotificationSound('custom_sound'),
+              sound: RawResourceAndroidNotificationSound('ringtone'),
+            ),
+          ),
+        );
+      }
+    });
+  }
 
 
   Future<void> _checkLocationPermission() async {
@@ -203,75 +268,11 @@ class _HomeState extends State<Home> {
 }
 
 
-FlutterLocalNotificationsPlugin ? flutterLocalNotificationsPlugin;
 
-void setFirebase() async {
-  await Firebase.initializeApp();
 
-  FirebaseMessaging messaging = FirebaseMessaging.instance;
-  iosPermission();
 
-  flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
-  var initializationSettingsAndroid =
-      AndroidInitializationSettings('logo_user');
-  // var initializationSettingsIOS = DarwinInitializationSettings(
-  //     onDidReceiveLocalNotification: onDidReceiveLocalNotification);
-  // var initializationSettings = InitializationSettings(
-  //     android: initializationSettingsAndroid, iOS: initializationSettingsIOS);
-  // await flutterLocalNotificationsPlugin?.initialize(initializationSettings,
-  //     onDidReceiveNotificationResponse: selectNotification);
-  messaging.getToken().then((value) {
-  });
 
-  FirebaseMessaging.onMessage.listen((RemoteMessage message) {
-    RemoteNotification? notification = message.notification;
-    _showNotification(flutterLocalNotificationsPlugin!,
-        '${message.notification?.title}', '${message.notification?.body}');
-  });
 
-  FirebaseMessaging.onBackgroundMessage(_backgroundHandler);
-}
-
-Future<dynamic> onDidReceiveLocalNotification(
-    int? id, String? title, String? body, String? payload) async {
-  _showNotification(flutterLocalNotificationsPlugin!, '${title}', '${body}');
-}
-
-Future<void> _showNotification(
-    FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin,
-    dynamic title,
-    dynamic body) async {
-  FlutterRingtonePlayer().play(fromAsset: "images/quack-quack-23777.mp3",asAlarm: true);
-  const AndroidNotificationDetails androidPlatformChannelSpecifics =
-      AndroidNotificationDetails('4579', 'Notify',
-          importance: Importance.max,
-          priority: Priority.high,
-          playSound: false,
-          ticker: 'ticker');
-  const DarwinNotificationDetails iOSPlatformChannelSpecifics =
-      DarwinNotificationDetails(presentSound: false);
-  DarwinNotificationDetails iosDetail =
-      DarwinNotificationDetails(presentAlert: true);
-
-  const NotificationDetails platformChannelSpecifics = NotificationDetails(
-      android: androidPlatformChannelSpecifics,
-      iOS: iOSPlatformChannelSpecifics);
-  await flutterLocalNotificationsPlugin.show(
-      0, '${title}', '${body}', platformChannelSpecifics,
-      payload: 'item x');
-}
-
-void selectNotification(var payload) async {
-  if (payload != null) {}
-}
-
-Future<dynamic> myBackgroundMessageHandler(Map<String, dynamic> message) async {
-  await Firebase.initializeApp();
-  _showNotification(
-      flutterLocalNotificationsPlugin!,
-      '${message['notification']['title']}',
-      '${message['notification']['body']}');
-}
 
 
 

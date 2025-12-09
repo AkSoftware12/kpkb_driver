@@ -55,7 +55,7 @@ dependencies:
   fluttertoast: ^8.2.12
   flutter_ringtone_player: ^4.0.0+4
   device_info_plus: ^11.5.0
-  otpless_flutter: ^2.2.5
+#  otpless_flutter: ^2.2.5
 
 
 
@@ -87,6 +87,7 @@ flutter:
   #   - images/a_dot_burr.jpeg
   #   - images/a_dot_ham.jpeg
   assets:
+    - assets/
     - images/
     - images/logos/
     - images/account/

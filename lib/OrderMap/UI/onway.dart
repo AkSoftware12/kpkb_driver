@@ -75,9 +75,9 @@ class _OnWayBodyState extends State<OnWayBody> {
     super.initState();
 
     getCurrency();
-    _listenLocation();
-
-    getDirections();
+    // _listenLocation();
+    //
+    // getDirections();
 
     if(orders.isEmpty){
       getorders(order_id);
@@ -511,8 +511,8 @@ class _OnWayBodyState extends State<OnWayBody> {
                           BottomBar(
                               text: "Mark as Delivered",
                               onTap: () async {
-                                await FirebaseFirestore.instance.collection('location').doc(cart_id.toString()).delete();
-                                _locationSubscription?.cancel();
+                                // await FirebaseFirestore.instance.collection('location').doc(cart_id.toString()).delete();
+                                // _locationSubscription?.cancel();
                                 Navigator.popAndPushNamed(
                                     context, PageRoutes.signatureView,
                                     arguments: {

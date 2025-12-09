@@ -15,7 +15,7 @@ final ThemeData appTheme = ThemeData(
   iconTheme: IconThemeData(
     color: kMainColor,
   ),
-  bottomAppBarTheme: BottomAppBarTheme(color: kMainColor),
+  bottomAppBarTheme: BottomAppBarThemeData(color: kMainColor),
   buttonTheme: ButtonThemeData(
     textTheme: ButtonTextTheme.normal,
     height: 33,
