@@ -1,7 +1,5 @@
-import 'package:driver/Themes/colors.dart';
+﻿import 'package:driver/Themes/colors.dart';
 import 'package:driver/beanmodel/Multistoreorder.dart';
-import 'package:driver/beanmodel/orderbean.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 class OrderInfoContainer extends StatefulWidget {
@@ -11,8 +9,13 @@ class OrderInfoContainer extends StatefulWidget {
   final dynamic paymentstatus;
   final dynamic currency;
 
-  OrderInfoContainer(this.orders, this.remprice, this.paymentMethod,
-      this.paymentstatus, this.currency);
+  OrderInfoContainer(
+    this.orders,
+    this.remprice,
+    this.paymentMethod,
+    this.paymentstatus,
+    this.currency,
+  );
 
   @override
   _OrderInfoContainerState createState() => _OrderInfoContainerState();
@@ -48,10 +51,14 @@ class _OrderInfoContainerState extends State<OrderInfoContainer> {
                         itemCount: widget.orders[index].vendordetails?.length,
                         itemBuilder: (context, ind) {
                           return ListTile(
-                            visualDensity:
-                                VisualDensity(horizontal: 0, vertical: -4),
+                            visualDensity: VisualDensity(
+                              horizontal: 0,
+                              vertical: -4,
+                            ),
                             title: Text(
-                              widget.orders[index].vendordetails?[ind]
+                              widget
+                                  .orders[index]
+                                  .vendordetails?[ind]
                                   .productName,
                               style: TextStyle(fontSize: 16),
                             ),
@@ -73,27 +80,26 @@ class _OrderInfoContainerState extends State<OrderInfoContainer> {
             color: kMainColor,
             padding: EdgeInsets.symmetric(vertical: 8.0, horizontal: 20.0),
             child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: <Widget>[
-                  Text(
-                    (widget.paymentMethod == "COD")
-                        ? 'Cash on Delivery'
-                        : 'Payment Status',
-                    style: Theme.of(context)
-                        .textTheme
-                        .headlineMedium
-                        ?.copyWith(color: kWhiteColor),
-                  ),
-                  Text(
-                    (widget.paymentMethod == "COD")
-                        ? '${widget.currency} ${widget.remprice}'
-                        : '${widget.paymentstatus}',
-                    style: Theme.of(context)
-                        .textTheme
-                        .bodySmall
-                        ?.copyWith(color: kWhiteColor),
-                  ),
-                ]),
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: <Widget>[
+                Text(
+                  (widget.paymentMethod == "COD")
+                      ? 'Cash on Delivery'
+                      : 'Payment Status',
+                  style: Theme.of(
+                    context,
+                  ).textTheme.headlineMedium?.copyWith(color: kWhiteColor),
+                ),
+                Text(
+                  (widget.paymentMethod == "COD")
+                      ? '${widget.currency} ${widget.remprice}'
+                      : '${widget.paymentstatus}',
+                  style: Theme.of(
+                    context,
+                  ).textTheme.bodySmall?.copyWith(color: kWhiteColor),
+                ),
+              ],
+            ),
           ),
         ],
       ),

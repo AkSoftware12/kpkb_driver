@@ -1,48 +1,41 @@
 import 'dart:convert';
 
 import 'package:country_code_picker/country_code_picker.dart';
-import 'package:driver/Auth/login_navigator.dart';
 import 'package:driver/Locale/locales.dart';
 import 'package:driver/Themes/colors.dart';
 import 'package:driver/baseurl/baseurl.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
-
 class PhoneNumber_New extends StatelessWidget {
+  const PhoneNumber_New({super.key});
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: PhoneNumber(),
-    );
+    return const Scaffold(body: PhoneNumber());
   }
 }
 
 class PhoneNumber extends StatefulWidget {
+  final VoidCallback? onVerificationRequested;
+
+  const PhoneNumber({super.key, this.onVerificationRequested});
+
   @override
-  State<StatefulWidget> createState() {
-    return PhoneNumberState();
-  }
+  State<PhoneNumber> createState() => PhoneNumberState();
 }
 
 class PhoneNumberState extends State<PhoneNumber> {
   static const String id = 'phone_number';
+
   final TextEditingController _controller = TextEditingController();
-  String ? isoCode;
-  var scafoldKey = GlobalKey<ScaffoldState>();
-  // final _otplessFlutterPlugin = Otpless();
+  final GlobalKey<ScaffoldState> scafoldKey = GlobalKey<ScaffoldState>();
 
-  var showDialogBox = false;
-
-  @override
-  void initState() {
-    super.initState();
-
-  }
+  String isoCode = '+91';
+  bool showDialogBox = false;
 
   @override
   void dispose() {
@@ -50,315 +43,507 @@ class PhoneNumberState extends State<PhoneNumber> {
     super.dispose();
   }
 
-
-  // Future<void> sendOtp() async {
-  //   // SharedPreferences prefs = await SharedPreferences.getInstance();
-  //   // contact = prefs.getString("store_phone")!;
-  //   if (_controller.text.isEmpty) {
-  //     print("phone number required");
-  //   } else {
-  //     Map<String, dynamic> arg = {};
-  //     arg["phone"] = _controller.text;
-  //     arg["countryCode"] = "+91";
-  //     _otplessFlutterPlugin.startHeadless(onHeadlessResult, arg);
-  //
-  //     // Navigator.pushNamed(context, LoginRoutes.verification);
-  //     Navigator.pushNamed(context, LoginRoutes.verification);
-  //
-  //
-  //
-  //
-  //     // hitService(isoCode, _controller.text, context);
-  //     // Navigator.push(context, MaterialPageRoute(builder: (_) =>  OtpScreen(number: _controller.text,)));
-  //   }
-  // }
-  void onHeadlessResult(dynamic result) {
-    setState(() {
-      print(result);
-    });
+  void _showToast(String msg) {
+    Fluttertoast.showToast(
+      msg: msg,
+      toastLength: Toast.LENGTH_SHORT,
+      gravity: ToastGravity.BOTTOM,
+      backgroundColor: Colors.black87,
+      textColor: Colors.white,
+      fontSize: 14.0,
+    );
   }
+
   @override
   Widget build(BuildContext context) {
+    final h = MediaQuery.of(context).size.height;
+    final w = MediaQuery.of(context).size.width;
+
     return Scaffold(
       key: scafoldKey,
+      backgroundColor: Colors.white,
       body: WillPopScope(
-        onWillPop: () {
-          return _handlePopBack();
-        },
-        child: SingleChildScrollView(
-          child: Container(
-              height: MediaQuery.of(context).size.height,
-              child: Stack(
-                children: [
-                  Positioned(
-                    width: MediaQuery.of(context).size.width,
-                    child: Container(
-                      width: MediaQuery.of(context).size.width,
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: <Widget>[
-                          SizedBox(
-                            height: 50,
-                          ),
-                          Image.asset(
-                            "images/logos/logo_delivery.png",
-                            height: 130.0,
-                            width: 99.7,
-                          ),
-                          Padding(
-                            padding: EdgeInsets.only(top: 10, bottom: 5),
-                            child: Text(
-                              '${appname}',
-                              textAlign: TextAlign.center,
-                              style: TextStyle(
-                                  color: kMainTextColor,
-                                  fontSize: 30.0,
-                                  fontWeight: FontWeight.bold),
-                            ),
-                          ),
-                          //text on page
-                          Text(AppLocalizations.of(context)?.bodyText1??"",
-                              textAlign: TextAlign.center,
-                              style: Theme.of(context).textTheme.bodyLarge),
-                          Text(
-                            AppLocalizations.of(context)?.bodyText2??"",
-                            textAlign: TextAlign.center,
-                            style: Theme.of(context)
-                                .textTheme
-                                .bodyLarge
-                                ?.copyWith(fontWeight: FontWeight.normal),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                  Positioned(
-                    bottom: 52.0,
-                    width: MediaQuery.of(context).size.width,
-                    child: Image.asset(
-                      "images/logos/Delivery.gif",
-                      width: MediaQuery.of(context).size.width, //footer image
-                    ),
-                  ),
-                  PositionedDirectional(
-                      bottom: 0.0,
-                      width: MediaQuery.of(context).size.width,
-                      height: 52,
-                      child: Container(
-                        padding: EdgeInsets.symmetric(horizontal: 10),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: <Widget>[
-                            CountryCodePicker(
-                              onChanged: (value) {
-                                isoCode = value.code!;
-                              },
-                              builder: (value) => buildButton(value!),
-                              initialSelection: '+91',
-                              textStyle: Theme.of(context).textTheme.bodySmall,
-                              showFlag: false,
-                              showFlagDialog: true,
-                              favorite: ['+91', 'US'],
-                            ),
-                            SizedBox(
-                              width: 5.0,
-                            ),
-                            //takes phone number as input
-                            Expanded(
-                              flex: 1,
-                              child: Container(
-                                height: 52,
-                                alignment: Alignment.center,
-                                child: TextFormField(
-                                  controller: _controller,
-                                  keyboardType: TextInputType.number,
-                                  readOnly: false,
-                                  textAlign: TextAlign.left,
-                                  decoration: InputDecoration(
-                                    hintText:
-                                        AppLocalizations.of(context)?.mobileText,
-                                    border: InputBorder.none,
-                                    counter: Offstage(),
-                                    contentPadding: EdgeInsets.only(left: 30),
-                                    hintStyle: TextStyle(
-                                        fontWeight: FontWeight.w600,
-                                        color: kHintColor,
-                                        fontSize: 16),
-                                  ),
-                                  maxLength: 10,
-                                ),
-                              ),
-                            ),
-                            ElevatedButton(
-                              child: Text('continue',
-                                // AppLocalizations.of(context)?.continueText ?? "",
-                                style: TextStyle(
-                                    color: kWhiteColor,
-                                    fontWeight: FontWeight.w400),
-                              ),
-                             style: ElevatedButton.styleFrom(backgroundColor: kMainColor, shape: RoundedRectangleBorder(
-                               borderRadius: BorderRadius.circular(30.0),
-                             ),),
-                              onPressed: () {
-                                SystemChannels.textInput
-                                    .invokeMethod('TextInput.hide');
-                                setState(() {
-                                  showDialogBox = true;
-                                });
-                                if (_controller.text.length < 10) {
-                                  setState(() {
-                                    showDialogBox = false;
-                                  });
-                                  Fluttertoast.showToast(
-                                      msg: "Enter valid mobile number!",
-                                      toastLength: Toast.LENGTH_SHORT,
-                                      gravity: ToastGravity.BOTTOM,
-                                      timeInSecForIosWeb: 1,
-                                      backgroundColor: Colors.black26,
-                                      textColor: Colors.white,
-                                      fontSize: 14.0
-                                  );
-                                } else {
-                                  hitService(
-                                       _controller.text, context);
-                                }
-                              },
+        onWillPop: _handlePopBack,
+        child: Stack(
+          children: [
+            Container(
+              height: h,
+              width: w,
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [Colors.white, Colors.white],
+                  stops: const [0.0, 1.0],
+                ),
+              ),
+            ),
+
+            SafeArea(
+              child: SingleChildScrollView(
+                physics: const BouncingScrollPhysics(),
+                padding: const EdgeInsets.fromLTRB(0, 22, 0, 20),
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(minHeight: h - 60),
+                  child: Column(
+                    children: [
+                      const SizedBox(height: 20),
+
+                      Container(
+                        padding: const EdgeInsets.all(18),
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          shape: BoxShape.circle,
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withOpacity(.14),
+                              blurRadius: 24,
+                              offset: const Offset(0, 12),
                             ),
                           ],
                         ),
-                      )),
-                  Positioned.fill(
-                      child: Visibility(
-                    visible: showDialogBox,
-                    child: GestureDetector(
-                      onTap: () {},
-                      child: Container(
-                        width: MediaQuery.of(context).size.width,
-                        height: MediaQuery.of(context).size.height - 100,
-                        alignment: Alignment.center,
-                        child: SizedBox(
-                          height: 120,
-                          width: MediaQuery.of(context).size.width * 0.9,
-                          child: Material(
-                            elevation: 5,
-                            borderRadius: BorderRadius.circular(20),
-                            clipBehavior: Clip.hardEdge,
-                            child: Container(
-                              color: kWhiteColor,
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: <Widget>[
-                                  CircularProgressIndicator(),
-                                  SizedBox(
-                                    width: 20,
-                                  ),
-                                  Text(
-                                    'Loading please wait!....',
-                                    style: TextStyle(
-                                        color: kMainTextColor,
-                                        fontWeight: FontWeight.w500,
-                                        fontSize: 20),
-                                  )
-                                ],
+                        child: Image.asset(
+                          "images/logos/playstore.png",
+                          height: 105,
+                          width: 105,
+                          fit: BoxFit.contain,
+                        ),
+                      ),
+
+                      const SizedBox(height: 18),
+
+                      Text(
+                        appname,
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                          color: Colors.black,
+                          fontSize: 31,
+                          fontWeight: FontWeight.w900,
+                          letterSpacing: .3,
+                        ),
+                      ),
+
+                      const SizedBox(height: 8),
+
+                      Text(
+                        AppLocalizations.of(context)?.bodyText1 ?? "",
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                          color: Colors.black,
+                          fontSize: 15,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+
+                      const SizedBox(height: 4),
+
+                      Text(
+                        AppLocalizations.of(context)?.bodyText2 ?? "",
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          color: Colors.black.withOpacity(.92),
+                          fontSize: 14,
+                          fontWeight: FontWeight.w400,
+                        ),
+                      ),
+
+                      const SizedBox(height: 34),
+
+                      Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: Container(
+                          width: double.infinity,
+                          padding: const EdgeInsets.all(18),
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(26),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.black.withOpacity(.10),
+                                blurRadius: 28,
+                                offset: const Offset(0, 14),
                               ),
+                            ],
+                            border: Border.all(
+                              width: 1,
+                              color: Colors.grey.shade300,
                             ),
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Text(
+                                "Login with mobile number",
+                                style: TextStyle(
+                                  color: Colors.black87,
+                                  fontSize: 20,
+                                  fontWeight: FontWeight.w900,
+                                ),
+                              ),
+
+                              const SizedBox(height: 6),
+
+                              Text(
+                                "Enter your registered mobile number to continue.",
+                                style: TextStyle(
+                                  color: Colors.grey.shade600,
+                                  fontSize: 13.5,
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              ),
+
+                              const SizedBox(height: 22),
+
+                              Container(
+                                height: 58,
+                                decoration: BoxDecoration(
+                                  color: Colors.grey.shade50,
+                                  borderRadius: BorderRadius.circular(18),
+                                  border: Border.all(
+                                    color: Colors.grey.shade400,
+                                    width: 1.2,
+                                  ),
+                                ),
+                                child: Row(
+                                  children: [
+                                    CountryCodePicker(
+                                      onChanged: (value) {
+                                        isoCode = value.dialCode ?? '+91';
+                                      },
+                                      initialSelection: '+91',
+                                      showFlag: false,
+                                      showFlagDialog: true,
+                                      favorite: const ['+91', 'US'],
+                                      builder: (value) {
+                                        return Container(
+                                          padding: const EdgeInsets.symmetric(
+                                            horizontal: 12,
+                                            vertical: 9,
+                                          ),
+                                          margin: const EdgeInsets.only(
+                                            left: 8,
+                                          ),
+                                          decoration: BoxDecoration(
+                                            color: kMainColor.withOpacity(.10),
+                                            borderRadius: BorderRadius.circular(
+                                              14,
+                                            ),
+                                            // border: Border.all(width: 1,color: Colors.grey.shade500)
+                                          ),
+                                          child: Row(
+                                            children: [
+                                              Text(
+                                                value?.dialCode ?? '+91',
+                                                style: TextStyle(
+                                                  color: Colors.black,
+                                                  fontWeight: FontWeight.w800,
+                                                  fontSize: 15,
+                                                ),
+                                              ),
+                                              const SizedBox(width: 4),
+                                              Icon(
+                                                Icons
+                                                    .keyboard_arrow_down_rounded,
+                                                color: kMainColor,
+                                                size: 20,
+                                              ),
+                                            ],
+                                          ),
+                                        );
+                                      },
+                                    ),
+
+                                    Container(
+                                      height: 30,
+                                      width: 1,
+                                      color: Colors.grey.shade300,
+                                    ),
+
+                                    Expanded(
+                                      child: TextFormField(
+                                        controller: _controller,
+                                        keyboardType: TextInputType.number,
+                                        inputFormatters: [
+                                          FilteringTextInputFormatter
+                                              .digitsOnly,
+                                        ],
+                                        maxLength: 10,
+                                        style: const TextStyle(
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.w800,
+                                          color: Colors.black87,
+                                        ),
+                                        decoration: InputDecoration(
+                                          counterText: "",
+                                          hintText:
+                                              AppLocalizations.of(
+                                                context,
+                                              )?.mobileText ??
+                                              "Mobile Number",
+                                          hintStyle: TextStyle(
+                                            color: Colors.grey.shade500,
+                                            fontSize: 15,
+                                            fontWeight: FontWeight.w600,
+                                          ),
+                                          border: InputBorder.none,
+                                          contentPadding:
+                                              const EdgeInsets.symmetric(
+                                                horizontal: 14,
+                                                vertical: 17,
+                                              ),
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+
+                              const SizedBox(height: 22),
+
+                              SizedBox(
+                                height: 56,
+                                width: double.infinity,
+                                child: ElevatedButton(
+                                  onPressed: showDialogBox
+                                      ? null
+                                      : () {
+                                          SystemChannels.textInput.invokeMethod(
+                                            'TextInput.hide',
+                                          );
+
+                                          if (_controller.text.trim().length <
+                                              10) {
+                                            _showToast(
+                                              "Enter valid mobile number!",
+                                            );
+                                            return;
+                                          }
+
+                                          hitService(
+                                            _controller.text.trim(),
+                                            context,
+                                          );
+                                        },
+                                  style: ElevatedButton.styleFrom(
+                                    backgroundColor: kButtonColor,
+                                    disabledBackgroundColor: kMainColor
+                                        .withOpacity(.55),
+                                    elevation: 0,
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(18),
+                                    ),
+                                  ),
+                                  child: const Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Text(
+                                        "Continue",
+                                        style: TextStyle(
+                                          color: Colors.white,
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.w900,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ],
                           ),
                         ),
                       ),
-                    ),
-                  )),
-                ],
-              )),
+
+                      const SizedBox(height: 22),
+
+                      Image.asset(
+                        "images/logos/Delivery.gif",
+                        // width: w * .86,
+                        fit: BoxFit.contain,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+
+            if (showDialogBox) _loadingOverlay(),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _loadingOverlay() {
+    return Positioned.fill(
+      child: Container(
+        color: Colors.black.withOpacity(.35),
+        alignment: Alignment.center,
+        child: Container(
+          margin: const EdgeInsets.symmetric(horizontal: 28),
+          padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 24),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(24),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(.18),
+                blurRadius: 24,
+                offset: const Offset(0, 12),
+              ),
+            ],
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              CircularProgressIndicator(color: kMainColor, strokeWidth: 3),
+              const SizedBox(width: 18),
+              const Expanded(
+                child: Text(
+                  "Loading, please wait...",
+                  style: TextStyle(
+                    color: Colors.black87,
+                    fontWeight: FontWeight.w800,
+                    fontSize: 16,
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
   }
 
   void hitService(String phoneNumber, BuildContext context) async {
+    setState(() => showDialogBox = true);
 
-    SharedPreferences prefs = await SharedPreferences.getInstance();
-    prefs.setString("delivery_boy_phone", phoneNumber);
-    // Navigator.pushNamed(context, LoginRoutes.verification);
+    try {
+      SharedPreferences prefs = await SharedPreferences.getInstance();
+      await prefs.setString("delivery_boy_phone", phoneNumber);
 
-    var url = delievery_boy_phone_verify;
-    var client = http.Client();
-    client.post(Uri.parse(url), body: {'phone': phoneNumber}).then((response) async {
-      print(phoneNumber+response.body.toString());
+      final response = await http.post(
+        Uri.parse(delievery_boy_phone_verify),
+        body: {'phone': phoneNumber},
+      );
+
+      debugPrint("$phoneNumber ${response.body}");
+
+      if (!mounted) return;
+
+      setState(() => showDialogBox = false);
+
       if (response.statusCode == 200) {
-        var jsonData = jsonDecode(response.body);
-     //   Toast.show(jsonData['message'], textStyle: TextStyle(fontSize: 21,color: Colors.black), gravity: Toast.bottom);
-        SharedPreferences prefs = await SharedPreferences.getInstance();
-        prefs.setString("delivery_boy_phone", phoneNumber);
-        setState(() {
-          showDialogBox = false;
-        });
-        if (jsonData['status'] == "1") {
-          Navigator.pushNamed(context, LoginRoutes.verification);
+        final jsonData = jsonDecode(response.body);
+
+        if (jsonData['status'].toString() == "1") {
+          widget.onVerificationRequested?.call();
         } else {
           showAlertDialog(context);
         }
       } else {
-        setState(() {
-          showDialogBox = false;
-        });
+        _showToast("Server error. Please try again.");
       }
-    }).catchError((e) {
-      print(e);
-      setState(() {
-        showDialogBox = false;
-      });
-    });
+    } catch (e) {
+      debugPrint(e.toString());
+
+      if (!mounted) return;
+
+      setState(() => showDialogBox = false);
+      _showToast("Something went wrong. Please try again.");
+    }
   }
 
-  showAlertDialog(BuildContext context) {
-    Widget remindButton = Padding(
-      padding: EdgeInsets.symmetric(vertical: 10, horizontal: 20),
-      child: TextButton(
-        child: Text("OK"),
-        onPressed: () {
-          Navigator.of(context, rootNavigator: true).pop('dialog');
-        },
-      ),
-    );
-    AlertDialog alert = AlertDialog(
-      title: Text("Notice"),
-      content: Text(
-          "Your number is not verified yet. Please contact with coustomer care."),
-      actions: [
-        remindButton,
-      ],
-    );
+  void showAlertDialog(BuildContext context) {
     showDialog(
       context: context,
       barrierDismissible: false,
-      builder: (BuildContext context) {
-        return alert;
+      builder: (context) {
+        return Dialog(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(24),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(22, 24, 22, 18),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  height: 58,
+                  width: 58,
+                  decoration: BoxDecoration(
+                    color: Colors.orange.withOpacity(.12),
+                    shape: BoxShape.circle,
+                  ),
+                  child: const Icon(
+                    Icons.info_outline_rounded,
+                    color: Colors.orange,
+                    size: 34,
+                  ),
+                ),
+
+                const SizedBox(height: 16),
+
+                const Text(
+                  "Notice",
+                  style: TextStyle(
+                    fontSize: 22,
+                    fontWeight: FontWeight.w900,
+                    color: Colors.black87,
+                  ),
+                ),
+
+                const SizedBox(height: 10),
+
+                Text(
+                  "Your number is not verified yet. Please contact customer care.",
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 14.5,
+                    height: 1.45,
+                    color: Colors.grey.shade700,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+
+                const SizedBox(height: 22),
+
+                SizedBox(
+                  height: 48,
+                  width: double.infinity,
+                  child: ElevatedButton(
+                    onPressed: () {
+                      Navigator.of(context, rootNavigator: true).pop();
+                    },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: kMainColor,
+                      elevation: 0,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                    ),
+                    child: const Text(
+                      "OK",
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.w900,
+                        fontSize: 15,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
       },
     );
   }
 
-  buildButton(CountryCode isoCode) {
-    return Row(
-      children: <Widget>[
-        Text(
-          '$isoCode',
-          style: Theme.of(context).textTheme.bodySmall,
-        ),
-      ],
-    );
-  }
-
   Future<bool> _handlePopBack() async {
-    bool isVal = false;
     if (showDialogBox) {
-      setState(() {
-        showDialogBox = false;
-      });
-    } else {
-      isVal = true;
+      setState(() => showDialogBox = false);
+      return false;
     }
-    return isVal;
+    return true;
   }
 }

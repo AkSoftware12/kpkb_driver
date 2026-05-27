@@ -4,13 +4,17 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 class BottomBar extends StatelessWidget {
-  final Function() ? onTap;
-  final String  ? text;
-  final Color ? color;
-  final Color ? textColor;
+  final Function()? onTap;
+  final String? text;
+  final Color? color;
+  final Color? textColor;
 
-  BottomBar(
-      {@required this.onTap, @required this.text, this.color, this.textColor});
+  BottomBar({
+    @required this.onTap,
+    @required this.text,
+    this.color,
+    this.textColor,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -20,7 +24,8 @@ class BottomBar extends StatelessWidget {
         child: Center(
           child: Text(
             text!,
-            style: bottomBarTextStyle.copyWith(color: textColor) ??
+            style:
+                bottomBarTextStyle.copyWith(color: textColor) ??
                 bottomBarTextStyle,
           ),
         ),

@@ -6,7 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class ProfilePage extends StatelessWidget {
-  final String  phoneNumber;
+  final String phoneNumber;
 
   ProfilePage({required this.phoneNumber});
 
@@ -17,10 +17,9 @@ class ProfilePage extends StatelessWidget {
         automaticallyImplyLeading: true,
         title: Text(
           'Profile',
-          style: Theme.of(context)
-              .textTheme
-              .headlineMedium
-              ?.copyWith(fontWeight: FontWeight.w500),
+          style: Theme.of(
+            context,
+          ).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w500),
         ),
       ),
 
@@ -56,8 +55,9 @@ class _RegisterFormState extends State<RegisterForm> {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     setState(() {
       name = prefs.getString('delivery_boy_name');
-      image =
-          Uri.parse('${imageBaseUrl}${prefs.getString('delivery_boy_image')}');
+      image = Uri.parse(
+        '${imageBaseUrl}${prefs.getString('delivery_boy_image')}',
+      );
       number = prefs.getString('delivery_boy_phone');
       nameC.text = name;
       numberC.text = number;
@@ -77,10 +77,7 @@ class _RegisterFormState extends State<RegisterForm> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: <Widget>[
-              Divider(
-                color: kCardBackgroundColor,
-                thickness: 8.0,
-              ),
+              Divider(color: kCardBackgroundColor, thickness: 8.0),
               Padding(
                 padding: EdgeInsets.only(left: 20.0),
                 child: Column(
@@ -91,10 +88,12 @@ class _RegisterFormState extends State<RegisterForm> {
                         alignment: Alignment.topLeft,
                         child: Text(
                           "FEATURE IMAGE",
-                          style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                              fontWeight: FontWeight.w500,
-                              letterSpacing: 0.67,
-                              color: kHintColor),
+                          style: Theme.of(context).textTheme.titleLarge
+                              ?.copyWith(
+                                fontWeight: FontWeight.w500,
+                                letterSpacing: 0.67,
+                                color: kHintColor,
+                              ),
                         ),
                       ),
                     ),
@@ -110,16 +109,11 @@ class _RegisterFormState extends State<RegisterForm> {
                         SizedBox(width: 30.0),
                       ],
                     ),
-                    SizedBox(
-                      height: 25.3,
-                    )
+                    SizedBox(height: 25.3),
                   ],
                 ),
               ),
-              Divider(
-                color: kCardBackgroundColor,
-                thickness: 8.0,
-              ),
+              Divider(color: kCardBackgroundColor, thickness: 8.0),
               Padding(
                 padding: EdgeInsets.only(left: 20.0),
                 child: Column(
@@ -130,10 +124,12 @@ class _RegisterFormState extends State<RegisterForm> {
                         alignment: Alignment.topLeft,
                         child: Text(
                           "PROFILE INFO",
-                          style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                              fontWeight: FontWeight.w500,
-                              letterSpacing: 0.67,
-                              color: kHintColor),
+                          style: Theme.of(context).textTheme.titleLarge
+                              ?.copyWith(
+                                fontWeight: FontWeight.w500,
+                                letterSpacing: 0.67,
+                                color: kHintColor,
+                              ),
                         ),
                       ),
                     ),
@@ -144,10 +140,7 @@ class _RegisterFormState extends State<RegisterForm> {
                       readOnly: true,
                     ),
                     //phone textField
-                    EntryField(
-                      controller: numberC,
-                      readOnly: true,
-                    ),
+                    EntryField(controller: numberC, readOnly: true),
                   ],
                 ),
               ),

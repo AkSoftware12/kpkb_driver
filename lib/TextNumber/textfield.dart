@@ -46,10 +46,7 @@ class SplitTextWidget extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: _splitText().map((line) {
-        return Text(
-          line,
-          style: style,
-        );
+        return Text(line, style: style);
       }).toList(),
     );
   }

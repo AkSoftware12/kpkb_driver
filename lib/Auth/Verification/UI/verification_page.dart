@@ -1,83 +1,63 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:io';
+
 import 'package:driver/baseurl/baseurl.dart';
-import 'package:driver/beanmodel/profilebean.dart';
+import 'package:driver/Themes/colors.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter/widgets.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:http/http.dart' as http;
 import 'package:pin_code_text_field/pin_code_text_field.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:driver/Themes/colors.dart';
-import 'package:driver/Themes/style.dart';
-
-
-import '../../../Account/UI/account_page.dart';
-import '../../../Routes/routes.dart';
 
 class VerificationPage extends StatelessWidget {
   final VoidCallback onVerificationDone;
 
-  VerificationPage(this.onVerificationDone);
+  const VerificationPage(this.onVerificationDone, {super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        automaticallyImplyLeading: true,
-        backgroundColor: Colors.transparent,
-        elevation: 0.0,
-        title: Text(
-          'Verification',
-          style: headingStyle,
-        ),
-      ),
-      body: OtpVerify(onVerificationDone),
-    );
+    return Scaffold(body: OtpVerify(onVerificationDone));
   }
 }
 
-//otp verification class
 class OtpVerify extends StatefulWidget {
   final VoidCallback onVerificationDone;
 
-  OtpVerify(this.onVerificationDone);
+  const OtpVerify(this.onVerificationDone, {super.key});
 
   @override
-  _OtpVerifyState createState() => _OtpVerifyState();
+  State<OtpVerify> createState() => _OtpVerifyState();
 }
 
 class _OtpVerifyState extends State<OtpVerify> {
   final TextEditingController _controller = TextEditingController();
-  FirebaseMessaging ? messaging;
-  bool isDialogShowing = false;
+
+  FirebaseMessaging? messaging;
+  final FirebaseAuth _auth = FirebaseAuth.instance;
+
   dynamic token = '';
-  var showDialogBox = false;
-  var verificaitonPin = "";
-  String ? phoneNo;
-  String ? smsOTP;
-  String ? verificationId;
+  bool showDialogBox = false;
+
+  String verificaitonPin = "";
+  String? smsOTP;
+  String? verificationId;
   String errorMessage = '';
   String contact = '';
-  final FirebaseAuth _auth = FirebaseAuth.instance;
-  Timer ? _timer;
-  bool isLoading = false;
 
   @override
   void initState() {
+    super.initState();
+
     messaging = FirebaseMessaging.instance;
     messaging?.getToken().then((value) {
-      token = value;
-      print("Token Is => " +  token);
+      token = value ?? '';
+      debugPrint("Token Is => $token");
     });
 
-    super.initState();
     getd();
   }
 
@@ -89,334 +69,518 @@ class _OtpVerifyState extends State<OtpVerify> {
 
   void getd() async {
     SharedPreferences pref = await SharedPreferences.getInstance();
-    contact = pref.getString("delivery_boy_phone")!;
+    contact = pref.getString("delivery_boy_phone") ?? '';
 
-    print(contact);
+    debugPrint(contact);
 
-    generateOtp('+91$contact');
+    if (contact.isNotEmpty) {
+      generateOtp('+91$contact');
+    }
   }
-
 
   @override
   Widget build(BuildContext context) {
-//    MobileNumberArg mobileNumberArg = ModalRoute.of(context).settings.arguments;
-
-    return SingleChildScrollView(
-      child: Container(
-        height: MediaQuery
-            .of(context)
-            .size
-            .height - 100,
-        child: Stack(
-          children: <Widget>[
-            Positioned(
-                top: 10,
-                left: 0,
-                right: 0,
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: <Widget>[
-                    Container(
-                      margin: const EdgeInsets.only(
-                          top: 10, bottom: 5, right: 80, left: 80),
-                      child: Center(
-                        child: Text(
-                          'Verify your phone number',
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                              color: kMainTextColor,
-                              fontSize: 30,
-                              fontWeight: FontWeight.w800),
+    return Scaffold(
+      backgroundColor: Colors.white,
+      body: Container(
+        decoration: BoxDecoration(color: Colors.white),
+        child: SafeArea(
+          child: Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 18,
+                  vertical: 12,
+                ),
+                child: Row(
+                  children: [
+                    InkWell(
+                      onTap: () => Navigator.pop(context),
+                      borderRadius: BorderRadius.circular(50),
+                      child: Container(
+                        height: 42,
+                        width: 42,
+                        decoration: BoxDecoration(
+                          color: Colors.white.withOpacity(.20),
+                          shape: BoxShape.circle,
+                          border: Border.all(
+                            color: Colors.white.withOpacity(.25),
+                          ),
+                        ),
+                        child: const Icon(
+                          Icons.arrow_back_ios_new_rounded,
+                          color: Colors.black,
+                          size: 19,
                         ),
                       ),
                     ),
-                    Padding(
-                      padding: const EdgeInsets.only(left: 20.0, right: 20.0),
-                      child: Text(
-                        "Enter your otp code here.",
-                        textAlign: TextAlign.center,
-                        style: Theme
-                            .of(context)
-                            .textTheme
-                            .titleLarge
-                            ?.copyWith(fontSize: 16, color: Colors.black87),
+                    const SizedBox(width: 14),
+                    const Text(
+                      "Verification",
+                      style: TextStyle(
+                        color: Colors.black,
+                        fontSize: 22,
+                        fontWeight: FontWeight.w900,
                       ),
-                    ),
-                    SizedBox(
-                      height: 20,
-                    ),
-                    Container(
-                      padding: EdgeInsets.only(right: 20.0, left: 20.0),
-                      child: Column(
-                        children: <Widget>[
-                          SizedBox(height: 10.0),
-                          PinCodeTextField(
-                            autofocus: false,
-                            controller: _controller,
-                            hideCharacter: false,
-                            highlight: true,
-                            highlightColor: kHintColor,
-                            defaultBorderColor: kMainColor,
-                            hasTextBorderColor: kMainColor,
-                            maxLength: 6,
-                            pinBoxRadius: 20,
-                            onDone: (text) {
-                              SystemChannels.textInput
-                                  .invokeMethod('TextInput.hide');
-                              verificaitonPin = text;
-                              smsOTP = text as String;
-                            },
-                            pinBoxWidth: 40,
-                            pinBoxHeight: 40,
-                            hasUnderline: false,
-                            wrapAlignment: WrapAlignment.spaceAround,
-                            pinBoxDecoration: ProvidedPinBoxDecoration
-                                .roundedPinBoxDecoration,
-                            pinTextStyle: TextStyle(fontSize: 22.0),
-                            pinTextAnimatedSwitcherTransition:
-                            ProvidedPinBoxTextAnimation.scalingTransition,
-                            pinTextAnimatedSwitcherDuration:
-                            Duration(milliseconds: 300),
-                            highlightAnimationBeginColor: Colors.black,
-                            highlightAnimationEndColor: Colors.white12,
-                            keyboardType: TextInputType.number,
-                          ),
-                          SizedBox(height: 15.0),
-                          const Align(
-                            alignment: Alignment.center,
-                            child: Text(
-                              "Didn't you receive any code?",
-                              textDirection: TextDirection.ltr,
-                              textAlign: TextAlign.center,
-                              style:
-                              TextStyle(color: Colors.black, fontSize: 16),
-                            ),
-                          ),
-                          SizedBox(height: 10.0),
-                          // InkWell(
-                          //   onTap: () {
-                          //
-                          //     // generateOtp('+91$contact');
-                          //   },
-                          //   child: const Padding(
-                          //     padding: EdgeInsets.all(10.0),
-                          //     child: Text("Resend Code"),
-                          //   ),
-                          // ),
-                          const SizedBox(height: 10.0),
-
-                          Visibility(
-                              visible: showDialogBox,
-                              child: const Align(
-                                alignment: Alignment.center,
-                                child: CircularProgressIndicator(),
-                              )),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(
-                      height: 40,
                     ),
                   ],
-                )),
-            Positioned(
-              bottom: 12,
-              left: 20,
-              right: 20.0,
-              child: new GestureDetector(
+                ),
+              ),
 
-                onTap: () {
-                  if (!showDialogBox) {
-                    setState(() {
-                      showDialogBox = true;
-                    });
-                  }
+              const SizedBox(height: 18),
 
-                  if (isLoading)
-                    CircularProgressIndicator();
-                  hitService("123456", context);
-                  // // _signInWithOTP();
-                },
-                // onTap: () {
-                //   if (!showDialogBox) {
-                //     setState(() {
-                //       showDialogBox = true;
-                //     });
-                //   }
-                //
-                //   if (isLoading)
-                //     CircularProgressIndicator();
-                //   // hitService("123456", context);
-                //   if(contact == "6397199758"){
-                //     print("First service hit");
-                //     hitService("123456", context);
-                //   }else{
-                //     print("Second service hit");
-                //     // verifyOtp();
-                //     hitService("123456", context);
-                //
-                //   }
-                //   // /*verifyOtp();*/
-                // },
+              Container(
+                height: 92,
+                width: 92,
+                decoration: BoxDecoration(
+                  color: Colors.black.withOpacity(.12),
+                  shape: BoxShape.circle,
+                  border: Border.all(color: Colors.white.withOpacity(.30)),
+                ),
+                child: const Icon(
+                  Icons.verified_user_rounded,
+                  color: Colors.black,
+                  size: 46,
+                ),
+              ),
+
+              const SizedBox(height: 18),
+
+              const Padding(
+                padding: EdgeInsets.symmetric(horizontal: 28),
+                child: Text(
+                  "Verify your phone number",
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    color: Colors.black,
+                    fontSize: 27,
+                    fontWeight: FontWeight.w900,
+                    height: 1.15,
+                  ),
+                ),
+              ),
+
+              const SizedBox(height: 8),
+
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 30),
+                child: Text(
+                  contact.isEmpty
+                      ? "Enter the OTP code sent to your mobile number."
+                      : "Enter the OTP code sent to +91 $contact",
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    color: Colors.black.withOpacity(.88),
+                    fontSize: 14.5,
+                    fontWeight: FontWeight.w500,
+                    height: 1.4,
+                  ),
+                ),
+              ),
+
+              const SizedBox(height: 30),
+
+              Expanded(
                 child: Container(
-                  alignment: Alignment.center,
-                  height: 52,
+                  width: double.infinity,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 22,
+                    vertical: 26,
+                  ),
                   decoration: BoxDecoration(
-                      borderRadius: BorderRadius.all(Radius.circular(50)),
-                      color: kMainColor),
+                    color: Colors.white,
+                    borderRadius: BorderRadius.vertical(
+                      top: Radius.circular(38),
+                    ),
+                    border: Border.all(width: 1, color: Colors.grey),
+                  ),
+                  child: SingleChildScrollView(
+                    child: Column(
+                      children: [
+                        Container(
+                          width: 48,
+                          height: 5,
+                          decoration: BoxDecoration(
+                            color: Colors.black,
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                        ),
 
-                  child: Text(
-                    'Verify',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontWeight: FontWeight.w300,
-                      color: kWhiteColor,
+                        const SizedBox(height: 32),
+
+                        const Text(
+                          "OTP Code",
+                          style: TextStyle(
+                            fontSize: 23,
+                            fontWeight: FontWeight.w900,
+                            color: Colors.black,
+                          ),
+                        ),
+
+                        const SizedBox(height: 8),
+
+                        Text(
+                          "Please enter 6 digit verification code",
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontSize: 14,
+                            color: Colors.grey.shade600,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+
+                        const SizedBox(height: 34),
+
+                        PinCodeTextField(
+                          autofocus: false,
+                          controller: _controller,
+                          hideCharacter: false,
+                          highlight: true,
+                          highlightColor: kButtonColor,
+                          defaultBorderColor: Colors.grey.shade300,
+                          hasTextBorderColor: kButtonColor,
+                          maxLength: 6,
+                          pinBoxRadius: 14,
+                          pinBoxWidth: 45,
+                          pinBoxHeight: 55,
+                          hasUnderline: false,
+                          wrapAlignment: WrapAlignment.spaceBetween,
+                          pinBoxDecoration:
+                              ProvidedPinBoxDecoration.defaultPinBoxDecoration,
+                          pinTextStyle: const TextStyle(
+                            fontSize: 22,
+                            fontWeight: FontWeight.w900,
+                            color: Colors.black,
+                          ),
+                          pinTextAnimatedSwitcherTransition:
+                              ProvidedPinBoxTextAnimation.scalingTransition,
+                          pinTextAnimatedSwitcherDuration: const Duration(
+                            milliseconds: 250,
+                          ),
+                          highlightAnimationBeginColor: kButtonColor,
+                          highlightAnimationEndColor: Colors.white,
+                          keyboardType: TextInputType.number,
+                          onDone: (text) {
+                            SystemChannels.textInput.invokeMethod(
+                              'TextInput.hide',
+                            );
+                            verificaitonPin = text;
+                            smsOTP = text;
+                          },
+                        ),
+
+                        const SizedBox(height: 28),
+
+                        Text(
+                          "Didn't receive any code?",
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: Colors.grey.shade700,
+                            fontSize: 15,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+
+                        const SizedBox(height: 6),
+
+                        InkWell(
+                          onTap: () {
+                            if (contact.isNotEmpty) {
+                              generateOtp('+91$contact');
+                              Fluttertoast.showToast(
+                                msg: "OTP sent again",
+                                backgroundColor: Colors.black87,
+                                textColor: Colors.white,
+                              );
+                            }
+                          },
+                          borderRadius: BorderRadius.circular(30),
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 18,
+                              vertical: 9,
+                            ),
+                            child: Text(
+                              "Resend OTP",
+                              style: TextStyle(
+                                color: kButtonColor,
+                                fontSize: 15,
+                                fontWeight: FontWeight.w900,
+                              ),
+                            ),
+                          ),
+                        ),
+
+                        const SizedBox(height: 30),
+
+                        GestureDetector(
+                          onTap: showDialogBox
+                              ? null
+                              : () {
+                                  if (_controller.text.trim().length < 6) {
+                                    Fluttertoast.showToast(
+                                      msg: "Please enter valid OTP",
+                                      toastLength: Toast.LENGTH_SHORT,
+                                      gravity: ToastGravity.BOTTOM,
+                                      backgroundColor: Colors.black87,
+                                      textColor: Colors.white,
+                                      fontSize: 14.0,
+                                    );
+                                    return;
+                                  }
+
+                                  setState(() {
+                                    showDialogBox = true;
+                                  });
+
+                                  hitService(_controller.text.trim(), context);
+                                },
+                          child: AnimatedContainer(
+                            duration: const Duration(milliseconds: 250),
+                            height: 56,
+                            width: double.infinity,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(35),
+                              gradient: LinearGradient(
+                                colors: showDialogBox
+                                    ? [
+                                        Colors.grey.shade400,
+                                        Colors.grey.shade500,
+                                      ]
+                                    : [kButtonColor, kButtonColor],
+                              ),
+                            ),
+                            child: Center(
+                              child: showDialogBox
+                                  ? SizedBox(
+                                      height: 23,
+                                      width: 23,
+                                      child: CircularProgressIndicator(
+                                        strokeWidth: 2.5,
+                                        color: kButtonColor,
+                                      ),
+                                    )
+                                  : const Text(
+                                      "Verify OTP",
+                                      style: TextStyle(
+                                        color: Colors.white,
+                                        fontSize: 16,
+                                        fontWeight: FontWeight.w900,
+                                      ),
+                                    ),
+                            ),
+                          ),
+                        ),
+
+                        const SizedBox(height: 22),
+
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Icon(
+                              Icons.lock_rounded,
+                              color: Colors.grey.shade500,
+                              size: 16,
+                            ),
+                            const SizedBox(width: 6),
+                            Text(
+                              "Your verification is secure",
+                              style: TextStyle(
+                                color: Colors.grey.shade600,
+                                fontSize: 13,
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
                     ),
                   ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
   }
 
+  Future<void> hitService(String verificationPin, BuildContext context) async {
+    try {
+      setState(() => showDialogBox = true);
 
-  void hitService(String verificaitonPin, BuildContext context) async {
-    if (token != null && token.length > 0) {
-      SharedPreferences prefs = await SharedPreferences.getInstance();
-      var url = driverlogin;
-      http.post(Uri.parse(url), body: {
-        'phone': prefs.getString('delivery_boy_phone'),
-        'otp': _controller.text,
-        'device_id': '${token}'
-      }).then((response) {
-        print("DATA " + response.body.toString());
-        if (response.statusCode == 200) {
-          var jsonData = jsonDecode(response.body);
-          if (jsonData['status'] == 1) {
-            DriverProfile profile = DriverProfile.fromJson(jsonData['data']);
-            prefs.setInt('duty', 0);
-            var delivery_id = int.parse('${profile.delivery_boy_id}');
-            prefs.setInt("delivery_boy_id", delivery_id);
-            prefs.setString("delivery_boy_name", profile.delivery_boy_name);
-            prefs.setString("delivery_boy_image", profile.delivery_boy_image);
-            prefs.setString("delivery_boy_phone", profile.delivery_boy_phone);
-            prefs.setString("delivery_boy_pass", profile.delivery_boy_pass);
-            prefs.setString("device_id", profile.device_id);
-            prefs.setString("delivery_boy_status", profile.delivery_boy_status);
-            prefs.setString("is_confirmed", profile.is_confirmed);
-            var cityadmin_id = int.parse(
-                '${(profile.cityadmin_id != null) ? profile.cityadmin_id : 0}');
-            prefs.setInt("cityadmin_id", cityadmin_id);
-            var phone_verify = int.parse('${profile.phone_verify}');
-            prefs.setInt("phoneverifed", phone_verify);
-            prefs.setBool("islogin", true);
-            if (jsonData['currency'] != null &&
-                jsonData['currency']
-                    .toString()
-                    .length > 2) {
-              CurrencyData currencyData =
-              CurrencyData.fromJson(jsonData['currency']);
-              prefs.setString("curency", '${currencyData.currency_sign}');
-            }
+      if (token == null || token.toString().isEmpty) {
+        token = await messaging?.getToken() ?? '';
+      }
 
-            // Navigator.push(
-            //   context,
-            //   MaterialPageRoute(
-            //     builder: (context) => AccountPage(
-            //
-            //     ),
-            //   ),
-            // );
-            widget.onVerificationDone();
+      if (token == null || token.toString().isEmpty) {
+        setState(() => showDialogBox = false);
+        Fluttertoast.showToast(msg: "Device token not found");
+        return;
+      }
 
+      final prefs = await SharedPreferences.getInstance();
 
-            Fluttertoast.showToast(
-                msg: jsonData['message'],
-                toastLength: Toast.LENGTH_SHORT,
-                gravity: ToastGravity.BOTTOM,
-                timeInSecForIosWeb: 1,
-                backgroundColor: Colors.black26,
-                textColor: Colors.white,
-                fontSize: 14.0
+      final response = await http.post(
+        Uri.parse(driverlogin),
+        body: {
+          'phone': prefs.getString('delivery_boy_phone') ?? '',
+          'otp': verificationPin, // âœ… yaha controller nahi
+          'device_id': token.toString(),
+        },
+      );
+
+      debugPrint("STATUS ${response.statusCode}");
+      debugPrint("BODY ${response.body}");
+
+      if (!mounted) return;
+
+      setState(() => showDialogBox = false);
+
+      final jsonData = jsonDecode(response.body);
+
+      if (response.statusCode == 200) {
+        if (jsonData['status'].toString() == "1") {
+          final data = jsonData['data'];
+
+          await prefs.setInt("duty", 0);
+          await prefs.setInt(
+            "delivery_boy_id",
+            int.tryParse("${data['delivery_boy_id']}") ?? 0,
+          );
+          await prefs.setString(
+            "delivery_boy_name",
+            "${data['delivery_boy_name'] ?? ''}",
+          );
+          await prefs.setString(
+            "delivery_boy_image",
+            "${data['delivery_boy_image'] ?? ''}",
+          );
+          await prefs.setString(
+            "delivery_boy_phone",
+            "${data['delivery_boy_phone'] ?? ''}",
+          );
+          await prefs.setString(
+            "delivery_boy_pass",
+            "${data['delivery_boy_pass'] ?? ''}",
+          );
+          await prefs.setString("device_id", "${data['device_id'] ?? ''}");
+          await prefs.setString(
+            "delivery_boy_status",
+            "${data['delivery_boy_status'] ?? ''}",
+          );
+          await prefs.setString(
+            "is_confirmed",
+            "${data['is_confirmed'] ?? '0'}",
+          );
+          await prefs.setInt(
+            "cityadmin_id",
+            int.tryParse("${data['cityadmin_id'] ?? 0}") ?? 0,
+          );
+          await prefs.setInt(
+            "phoneverifed",
+            int.tryParse("${data['phone_verify'] ?? 0}") ?? 0,
+          );
+          await prefs.setBool("islogin", true);
+
+          if (jsonData['currency'] != null) {
+            final currency = jsonData['currency'];
+            await prefs.setString(
+              "curency",
+              "${currency['currency_sign'] ?? ''}",
             );
-
-
-          } else {
-            prefs.setInt("phoneverifed", 0);
-            prefs.setBool("islogin", false);
-            Fluttertoast.showToast(
-                msg:jsonData['message'] ,
-                toastLength: Toast.LENGTH_SHORT,
-                gravity: ToastGravity.BOTTOM,
-                timeInSecForIosWeb: 1,
-                backgroundColor: Colors.black26,
-                textColor: Colors.white,
-                fontSize: 14.0
-            );
-            setState(() {
-              showDialogBox = false;
-            });
           }
+
+          widget.onVerificationDone();
+
+          // Navigator.of(context).pushAndRemoveUntil(
+          //   MaterialPageRoute(builder: (_) => AccountPage()),
+          //       (Route<dynamic> route) => false,
+          // );
+
+          Fluttertoast.showToast(
+            msg: jsonData['message'] ?? "Login successfully",
+            backgroundColor: Colors.black87,
+            textColor: Colors.white,
+          );
+        } else {
+          await prefs.setInt("phoneverifed", 0);
+          await prefs.setBool("islogin", false);
+
+          Fluttertoast.showToast(
+            msg: jsonData['message'] ?? "Invalid OTP",
+            backgroundColor: Colors.black87,
+            textColor: Colors.white,
+          );
         }
-      });
-    } else {
-      messaging?.getToken().then((value) {
-        token = value;
-        hitService(verificaitonPin, context);
-      });
+      } else {
+        Fluttertoast.showToast(
+          msg: jsonData['message'] ?? "Server error. Please try again.",
+          backgroundColor: Colors.black87,
+          textColor: Colors.white,
+        );
+      }
+    } catch (e) {
+      debugPrint("LOGIN ERROR: $e");
+
+      if (!mounted) return;
+
+      setState(() => showDialogBox = false);
+
+      Fluttertoast.showToast(
+        msg: "Something went wrong: $e",
+        backgroundColor: Colors.black87,
+        textColor: Colors.white,
+      );
     }
   }
 
-  //Method for generate otp from firebase
   Future<void> generateOtp(String contact) async {
     var smsOTPSent = (String verId, [int? forceCodeResend]) {
       verificationId = verId;
-      print("** " + verificationId!);
+      debugPrint("Verification Id: $verificationId");
     };
+
     try {
       await _auth.verifyPhoneNumber(
-          phoneNumber: contact,
-          codeAutoRetrievalTimeout: (String verId) {
-            verificationId = verId;
-          },
-          codeSent: smsOTPSent,
-          timeout: const Duration(seconds: 60),
-          verificationCompleted: (AuthCredential phoneAuthCredential) {
-            /////verifyOtp();
-          },
-          verificationFailed: (Exception exception) {
-            // Navigator.pop(context, exception.message);
-          });
+        phoneNumber: contact,
+        codeAutoRetrievalTimeout: (String verId) {
+          verificationId = verId;
+        },
+        codeSent: smsOTPSent,
+        timeout: const Duration(seconds: 60),
+        verificationCompleted: (AuthCredential phoneAuthCredential) {},
+        verificationFailed: (FirebaseAuthException exception) {
+          if (mounted) {
+            // handleError(exception);
+          }
+        },
+      );
     } catch (e) {
-      handleError(e as FirebaseAuthException);
-      // Navigator.pop(context, (e as PlatformException).message);
+      if (e is FirebaseAuthException) {
+        // handleError(e);
+      }
     }
   }
 
-  //Method for verify otp entered by user
-
-  //Method for handle the errors
   void handleError(FirebaseAuthException error) {
     switch (error.code) {
       case 'ERROR_INVALID_VERIFICATION_CODE':
+      case 'invalid-verification-code':
         FocusScope.of(context).requestFocus(FocusNode());
         setState(() {
           errorMessage = 'Invalid Code';
         });
         showAlertDialog(context, 'Invalid Code');
         break;
+
       default:
         showAlertDialog(context, error.message.toString());
         break;
     }
   }
 
-  //Basic alert dialogue for alert errors and confirmations
   void showAlertDialog(BuildContext context, String message) {
-    // set up the AlertDialog
     final CupertinoAlertDialog alert = CupertinoAlertDialog(
       title: const Text('Error'),
       content: Text('\n$message'),
@@ -427,15 +591,15 @@ class _OtpVerifyState extends State<OtpVerify> {
           onPressed: () {
             Navigator.of(context, rootNavigator: true).pop("Discard");
           },
-        )
+        ),
       ],
     );
-    // show the dialog
-    showDialog(
-      context: context,
-      builder: (BuildContext context) {
-        return alert;
-      },
-    );
+
+    // showDialog(
+    //   context: context,
+    //   builder: (BuildContext context) {
+    //     return alert;
+    //   },
+    // );
   }
 }

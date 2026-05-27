@@ -1,5 +1,4 @@
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import 'colors.dart';
@@ -12,17 +11,16 @@ final ThemeData appTheme = ThemeData(
   dividerColor: Color(0x1f000000),
   disabledColor: kDisabledColor,
   indicatorColor: kMainColor,
-  iconTheme: IconThemeData(
-    color: kMainColor,
-  ),
-  bottomAppBarTheme: BottomAppBarThemeData(color: kMainColor),
+  iconTheme: IconThemeData(color: kMainColor),
+  bottomAppBarTheme: BottomAppBarTheme(color: kMainColor),
   buttonTheme: ButtonThemeData(
     textTheme: ButtonTextTheme.normal,
     height: 33,
     padding: EdgeInsets.only(top: 0, bottom: 0, left: 16, right: 16),
     shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.all(Radius.circular(30.0)),
-        side: BorderSide(color: kMainColor)),
+      borderRadius: BorderRadius.all(Radius.circular(30.0)),
+      side: BorderSide(color: kMainColor),
+    ),
     alignedDropdown: false,
     buttonColor: kMainColor,
     disabledColor: kDisabledColor,
@@ -30,18 +28,13 @@ final ThemeData appTheme = ThemeData(
   appBarTheme: AppBarTheme(
     color: kTransparentColor,
     elevation: 0.0,
-    iconTheme: IconThemeData(
-      color: kMainColor,
-    ),
+    iconTheme: IconThemeData(color: kMainColor),
   ),
   //text theme which contains all text styles
   textTheme: GoogleFonts.openSansTextTheme().copyWith(
-//  TextTheme(
-//    //text style of 'Delivering almost everything' at phone_number page
-    bodyLarge: TextStyle(
-      fontWeight: FontWeight.bold,
-      fontSize: 18.3,
-    ),
+    //  TextTheme(
+    //    //text style of 'Delivering almost everything' at phone_number page
+    bodyLarge: TextStyle(fontWeight: FontWeight.bold, fontSize: 18.3),
 
     //text style of 'Everything.' at phone_number page
     bodyMedium: TextStyle(
@@ -51,10 +44,7 @@ final ThemeData appTheme = ThemeData(
     ),
 
     //text style of button at phone_number page
-    labelLarge: TextStyle(
-      fontSize: 13.3,
-      color: kWhiteColor,
-    ),
+    labelLarge: TextStyle(fontSize: 13.3, color: kWhiteColor),
 
     //text style of 'Got Delivered' at home page
     headlineMedium: TextStyle(
@@ -64,10 +54,7 @@ final ThemeData appTheme = ThemeData(
     ),
 
     //text style of we'll send verification code at register page
-    titleLarge: TextStyle(
-      color: kLightTextColor,
-      fontSize: 13.3,
-    ),
+    titleLarge: TextStyle(color: kLightTextColor, fontSize: 13.3),
 
     //text style of 'everything you need' at home page
     headlineSmall: TextStyle(
@@ -77,10 +64,7 @@ final ThemeData appTheme = ThemeData(
     ),
 
     //text entry text style
-    bodySmall: TextStyle(
-      color: Colors.black,
-      fontSize: 13.3,
-    ),
+    bodySmall: TextStyle(color: Colors.black, fontSize: 13.3),
 
     //text style of titles of card at home page
     displayMedium: TextStyle(
@@ -89,10 +73,7 @@ final ThemeData appTheme = ThemeData(
       fontWeight: FontWeight.bold,
       letterSpacing: 0.5,
     ),
-    titleSmall: TextStyle(
-      color: kLightTextColor,
-      fontSize: 15.0,
-    ),
+    titleSmall: TextStyle(color: kLightTextColor, fontSize: 15.0),
   ),
 );
 
@@ -104,10 +85,7 @@ final TextStyle bottomBarTextStyle = TextStyle(
 );
 
 //text style of text input and account page list
-final TextStyle inputTextStyle = TextStyle(
-  fontSize: 20.0,
-  color: Colors.black,
-);
+final TextStyle inputTextStyle = TextStyle(fontSize: 20.0, color: Colors.black);
 
 //text style of bottom navigation bar
 final TextStyle bottomNavigationTextStyle = TextStyle(

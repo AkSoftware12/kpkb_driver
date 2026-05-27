@@ -15,8 +15,9 @@ class Multistoreorder {
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     if (this.orderDetails != null) {
-      data['order_details'] =
-          this.orderDetails!.map((v) => v.toJson()).toList();
+      data['order_details'] = this.orderDetails!
+          .map((v) => v.toJson())
+          .toList();
     }
     return data;
   }
@@ -31,14 +32,15 @@ class OrderDetail {
   dynamic? vendorLng;
   List<Vendordetails>? vendordetails;
 
-  OrderDetail(
-      {this.vendorId,
-      this.vendorAddress,
-      this.vendorName,
-      this.vendorPhone,
-      this.vendorLat,
-      this.vendorLng,
-      this.vendordetails});
+  OrderDetail({
+    this.vendorId,
+    this.vendorAddress,
+    this.vendorName,
+    this.vendorPhone,
+    this.vendorLat,
+    this.vendorLng,
+    this.vendordetails,
+  });
 
   OrderDetail.fromJson(Map<String, dynamic> json) {
     vendorId = json['vendor_id'];
@@ -64,8 +66,9 @@ class OrderDetail {
     data['vendor_lat'] = this.vendorLat;
     data['vendor_lng'] = this.vendorLng;
     if (this.vendordetails != null) {
-      data['vendordetails'] =
-          this.vendordetails!.map((v) => v.toJson()).toList();
+      data['vendordetails'] = this.vendordetails!
+          .map((v) => v.toJson())
+          .toList();
     }
     return data;
   }
@@ -89,23 +92,24 @@ class Vendordetails {
   dynamic vendorPhone;
   dynamic totalItems;
 
-  Vendordetails(
-      {this.productName,
-      this.price,
-      this.unit,
-      this.quantity,
-      this.varientImage,
-      this.description,
-      this.varientId,
-      this.storeOrderId,
-      this.qty,
-      this.vendorId,
-      this.vendorName,
-      this.lat,
-      this.lng,
-      this.vendorLoc,
-      this.vendorPhone,
-      this.totalItems});
+  Vendordetails({
+    this.productName,
+    this.price,
+    this.unit,
+    this.quantity,
+    this.varientImage,
+    this.description,
+    this.varientId,
+    this.storeOrderId,
+    this.qty,
+    this.vendorId,
+    this.vendorName,
+    this.lat,
+    this.lng,
+    this.vendorLoc,
+    this.vendorPhone,
+    this.totalItems,
+  });
 
   Vendordetails.fromJson(Map<String, dynamic> json) {
     productName = json['product_name'];

@@ -10,8 +10,11 @@ import 'package:driver/Themes/colors.dart';
 import 'package:driver/baseurl/baseurl.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-
 class SupportPage extends StatefulWidget {
+  final String? number;
+
+  const SupportPage({super.key, this.number});
+
   @override
   State<StatefulWidget> createState() {
     return SupportPageState();
@@ -29,9 +32,9 @@ class SupportPageState extends State<SupportPage> {
   var messageController = TextEditingController();
   var numberController = TextEditingController();
 
-//  final String number;
-//
-//  SupportPage({this.number});
+  //  final String number;
+  //
+  //  SupportPage({this.number});
 
   @override
   void initState() {
@@ -54,7 +57,7 @@ class SupportPageState extends State<SupportPage> {
               Container(
                 color: kCardBackgroundColor,
                 child: Image(
-                  image: AssetImage("images/logos/logo_delivery.png"),
+                  image: AssetImage("images/logos/playstore.png"),
                   centerSlice: Rect.largest,
                   fit: BoxFit.fill,
                   //gomarketdelivery logo
@@ -86,7 +89,7 @@ class SupportPageState extends State<SupportPage> {
                       label: 'PHONE NUMBER',
                       maxLength: 10,
                       maxLines: 1,
-//                      initialValue: number,
+                      //                      initialValue: number,
                       controller: numberController,
                       readOnly: true,
                     ),
@@ -97,9 +100,7 @@ class SupportPageState extends State<SupportPage> {
                       controller: messageController,
                       maxLines: 5,
                     ),
-                    SizedBox(
-                      height: 15,
-                    ),
+                    SizedBox(height: 15),
                     Align(
                       alignment: Alignment.center,
                       child: _inProgress
@@ -111,19 +112,25 @@ class SupportPageState extends State<SupportPage> {
                                   : new CircularProgressIndicator(),
                             )
                           : Padding(
-                        padding: EdgeInsets.symmetric(
-                            vertical: 15, horizontal: 20),
-                            child: ElevatedButton(
+                              padding: EdgeInsets.symmetric(
+                                vertical: 15,
+                                horizontal: 20,
+                              ),
+                              child: ElevatedButton(
                                 child: Text(
                                   'Submit',
                                   style: TextStyle(
-                                      color: kWhiteColor,
-                                      fontSize: 17,
-                                      fontWeight: FontWeight.w400),
+                                    color: kWhiteColor,
+                                    fontSize: 17,
+                                    fontWeight: FontWeight.w400,
+                                  ),
                                 ),
-                                style: ElevatedButton.styleFrom(shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(30.0),
-                                ),backgroundColor: kMainColor, ),
+                                style: ElevatedButton.styleFrom(
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(30.0),
+                                  ),
+                                  backgroundColor: kMainColor,
+                                ),
                                 onPressed: () {
                                   setState(() {
                                     _inProgress = true;
@@ -131,11 +138,11 @@ class SupportPageState extends State<SupportPage> {
                                   handleSubmit();
                                 },
                               ),
-                          ),
-                    )
+                            ),
+                    ),
                   ],
                 ),
-              )
+              ),
             ],
           ),
         ),
@@ -159,74 +166,80 @@ class SupportPageState extends State<SupportPage> {
         messageController.text.length > 50) {
       var url = support;
       var client = http.Client();
-      client.post(Uri.parse(url), body: {
-        'user_id': '${userIds}',
-        'user_number': '${numberController.text}',
-        'message': '${messageController.text}',
-      }).then((value) {
-        print('${value.body}');
-        if (value.statusCode == 200) {
-          var jsonData = jsonDecode(value.body);
-          if (jsonData['status'] == "1") {
-            setState(() {
-              _inProgress = false;
-              messageController.clear();
-              Fluttertoast.showToast(
-                  msg: '${jsonData['message']}',
-                  toastLength: Toast.LENGTH_SHORT,
-                  gravity: ToastGravity.BOTTOM,
-                  timeInSecForIosWeb: 1,
-                  backgroundColor: Colors.black26,
-                  textColor: Colors.white,
-                  fontSize: 14.0
-              );
-            });
-          } else {
-            setState(() {
-              _inProgress = false;
-              Fluttertoast.showToast(
+      client
+          .post(
+            Uri.parse(url),
+            body: {
+              'user_id': '${userIds}',
+              'user_number': '${numberController.text}',
+              'message': '${messageController.text}',
+            },
+          )
+          .then((value) {
+            print('${value.body}');
+            if (value.statusCode == 200) {
+              var jsonData = jsonDecode(value.body);
+              if (jsonData['status'] == "1") {
+                setState(() {
+                  _inProgress = false;
+                  messageController.clear();
+                  Fluttertoast.showToast(
+                    msg: '${jsonData['message']}',
+                    toastLength: Toast.LENGTH_SHORT,
+                    gravity: ToastGravity.BOTTOM,
+                    timeInSecForIosWeb: 1,
+                    backgroundColor: Colors.black26,
+                    textColor: Colors.white,
+                    fontSize: 14.0,
+                  );
+                });
+              } else {
+                setState(() {
+                  _inProgress = false;
+                  Fluttertoast.showToast(
+                    msg: 'Please try again!',
+                    toastLength: Toast.LENGTH_SHORT,
+                    gravity: ToastGravity.BOTTOM,
+                    timeInSecForIosWeb: 1,
+                    backgroundColor: Colors.black26,
+                    textColor: Colors.white,
+                    fontSize: 14.0,
+                  );
+                });
+              }
+            } else {
+              setState(() {
+                _inProgress = false;
+                Fluttertoast.showToast(
                   msg: 'Please try again!',
                   toastLength: Toast.LENGTH_SHORT,
                   gravity: ToastGravity.BOTTOM,
                   timeInSecForIosWeb: 1,
                   backgroundColor: Colors.black26,
                   textColor: Colors.white,
-                  fontSize: 14.0
-              );
-
+                  fontSize: 14.0,
+                );
+              });
+            }
+          })
+          .catchError((e) {
+            setState(() {
+              _inProgress = false;
             });
-          }
-        } else {
-          setState(() {
-            _inProgress = false;
-            Fluttertoast.showToast(
-                msg: 'Please try again!',
-                toastLength: Toast.LENGTH_SHORT,
-                gravity: ToastGravity.BOTTOM,
-                timeInSecForIosWeb: 1,
-                backgroundColor: Colors.black26,
-                textColor: Colors.white,
-                fontSize: 14.0
-            );
           });
-        }
-      }).catchError((e) {
-        setState(() {
-          _inProgress = false;
-        });
-      });
     } else {
       setState(() {
         _inProgress = false;
       });
       Fluttertoast.showToast(
-          msg: 'Please enter valid mobile no. and message is not less then 100 words',
-          toastLength: Toast.LENGTH_SHORT,
-          gravity: ToastGravity.BOTTOM,
-          timeInSecForIosWeb: 1,
-          backgroundColor: Colors.black26,
-          textColor: Colors.white,
-          fontSize: 12.0
+        msg:
+            'Please enter valid mobile no. and message is not less then 100 words',
+        toastLength: Toast.LENGTH_SHORT,
+        gravity: ToastGravity.BOTTOM,
+        timeInSecForIosWeb: 1,
+        backgroundColor: Colors.black26,
+        textColor: Colors.white,
+        fontSize: 12.0,
       );
     }
   }

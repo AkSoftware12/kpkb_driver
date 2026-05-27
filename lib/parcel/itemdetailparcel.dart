@@ -3,17 +3,21 @@ import 'package:driver/parcel/parcelbean/orderdetailpageparcel.dart';
 import 'package:flutter/material.dart';
 
 class ItemDetailsParcel extends StatelessWidget {
-  dynamic cart_id;
-  TodayOrderParcel? orderDeatisSub;
-  dynamic currency;
+  final dynamic cartId;
+  final TodayOrderParcel? itemDetails;
+  final dynamic currency;
+
+  const ItemDetailsParcel({
+    super.key,
+    required this.cartId,
+    required this.itemDetails,
+    this.currency,
+  });
 
   @override
   Widget build(BuildContext context) {
-    final dynamic dataObject =
-        ModalRoute.of(context)?.settings.arguments;
-    cart_id = '${dataObject['cart_id']}';
-    orderDeatisSub = dataObject['itemDetails'];
-    currency = dataObject['currency'];
+    final cart_id = '$cartId';
+    final orderDeatisSub = itemDetails;
 
     return Scaffold(
       backgroundColor: kCardBackgroundColor,
@@ -24,11 +28,12 @@ class ItemDetailsParcel extends StatelessWidget {
           child: AppBar(
             backgroundColor: kWhiteColor,
             automaticallyImplyLeading: true,
-            title: Text('Order Item Detail\'s - #${cart_id}',
-                style: Theme.of(context)
-                    .textTheme
-                    .headlineMedium
-                    ?.copyWith(fontWeight: FontWeight.w500)),
+            title: Text(
+              'Order Item Detail\'s - #${cart_id}',
+              style: Theme.of(
+                context,
+              ).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w500),
+            ),
           ),
         ),
       ),
@@ -36,9 +41,7 @@ class ItemDetailsParcel extends StatelessWidget {
         primary: true,
         child: Column(
           children: [
-            SizedBox(
-              height: 10,
-            ),
+            SizedBox(height: 10),
             Card(
               margin: EdgeInsets.symmetric(horizontal: 5),
               child: Container(
@@ -75,21 +78,20 @@ class ItemDetailsParcel extends StatelessWidget {
                             Text(
                               'Parcel Description :-  ${orderDeatisSub?.parcel_description}',
                               style: TextStyle(
-                                  fontSize: 14,
-                                  color: kMainTextColor,
-                                  fontWeight: FontWeight.w300),
-                            )
+                                fontSize: 14,
+                                color: kMainTextColor,
+                                fontWeight: FontWeight.w300,
+                              ),
+                            ),
                           ],
                         ),
                       ),
-                    )
+                    ),
                   ],
                 ),
               ),
             ),
-            SizedBox(
-              height: 10,
-            ),
+            SizedBox(height: 10),
           ],
         ),
       ),

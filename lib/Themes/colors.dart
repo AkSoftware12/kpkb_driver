@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 
-Color kMainColor = Color(0xffeca53d);
+Color kWhiteColor = Colors.white;
+Color kButtonColor = Color(0xFF06087A);
+
+Color kMainColor = Color(0xFF06087A);
 Color kRed = Color(0xffff3939);
 Color kGreen = Color(0xff008000);
 Color kDisabledColor = Color(0xff616161);
-Color kWhiteColor = Colors.white;
 Color kLightTextColor = Colors.grey;
 Color kCardBackgroundColor = Color(0xfff8f9fd);
 Color kTransparentColor = Colors.transparent;

@@ -17,41 +17,43 @@ class DriverProfile {
   dynamic cityadmin_id;
 
   DriverProfile(
-      this.delivery_boy_id,
-      this.vendor_id,
-      this.delivery_boy_name,
-      this.delivery_boy_image,
-      this.delivery_boy_phone,
-      this.delivery_boy_pass,
-      this.lat,
-      this.lng,
-      this.device_id,
-      this.created_at,
-      this.updated_at,
-      this.delivery_boy_status,
-      this.is_confirmed,
-      this.otp,
-      this.phone_verify,
-      this.cityadmin_id);
+    this.delivery_boy_id,
+    this.vendor_id,
+    this.delivery_boy_name,
+    this.delivery_boy_image,
+    this.delivery_boy_phone,
+    this.delivery_boy_pass,
+    this.lat,
+    this.lng,
+    this.device_id,
+    this.created_at,
+    this.updated_at,
+    this.delivery_boy_status,
+    this.is_confirmed,
+    this.otp,
+    this.phone_verify,
+    this.cityadmin_id,
+  );
 
   factory DriverProfile.fromJson(dynamic json) {
     return DriverProfile(
-        json['delivery_boy_id'],
-        json['vendor_id'],
-        json['delivery_boy_name'],
-        json['delivery_boy_image'],
-        json['delivery_boy_phone'],
-        json['delivery_boy_pass'],
-        json['lat'],
-        json['lng'],
-        json['device_id'],
-        json['created_at'],
-        json['updated_at'],
-        json['delivery_boy_status'],
-        json['is_confirmed'],
-        json['otp'],
-        json['phone_verify'],
-        json['cityadmin_id']);
+      json['delivery_boy_id'],
+      json['vendor_id'],
+      json['delivery_boy_name'],
+      json['delivery_boy_image'],
+      json['delivery_boy_phone'],
+      json['delivery_boy_pass'],
+      json['lat'],
+      json['lng'],
+      json['device_id'],
+      json['created_at'],
+      json['updated_at'],
+      json['delivery_boy_status'],
+      json['is_confirmed'],
+      json['otp'],
+      json['phone_verify'],
+      json['cityadmin_id'],
+    );
   }
 
   @override
@@ -69,7 +71,10 @@ class CurrencyData {
 
   factory CurrencyData.fromJson(dynamic json) {
     return CurrencyData(
-        json['currency_id'], json['currency'], json['currency_sign']);
+      json['currency_id'],
+      json['currency'],
+      json['currency_sign'],
+    );
   }
 
   @override

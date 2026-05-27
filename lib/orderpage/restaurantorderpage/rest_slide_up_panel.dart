@@ -10,8 +10,14 @@ class OrderInfoContainerRest extends StatefulWidget {
   final dynamic currency;
   final List<AddonList> addons;
 
-  OrderInfoContainerRest(this.orderDeatisSub, this.remprice, this.paymentMethod,
-      this.paymentstatus, this.currency, this.addons);
+  OrderInfoContainerRest(
+    this.orderDeatisSub,
+    this.remprice,
+    this.paymentMethod,
+    this.paymentstatus,
+    this.currency,
+    this.addons,
+  );
 
   @override
   _OrderInfoContainerRestState createState() => _OrderInfoContainerRestState();
@@ -31,8 +37,9 @@ class _OrderInfoContainerRestState extends State<OrderInfoContainerRest> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
             Padding(
-                padding: EdgeInsets.only(left: 10.0, top: 10, bottom: 10.0),
-                child: Text('Products')),
+              padding: EdgeInsets.only(left: 10.0, top: 10, bottom: 10.0),
+              child: Text('Products'),
+            ),
             ListView.builder(
               itemCount: widget.orderDeatisSub.length,
               shrinkWrap: true,
@@ -43,30 +50,32 @@ class _OrderInfoContainerRestState extends State<OrderInfoContainerRest> {
                   child: ListTile(
                     title: Text(
                       widget.orderDeatisSub[index].product_name,
-                      style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                          fontWeight: FontWeight.w500, fontSize: 15.0),
+                      style: Theme.of(context).textTheme.headlineMedium
+                          ?.copyWith(
+                            fontWeight: FontWeight.w500,
+                            fontSize: 15.0,
+                          ),
                     ),
                     subtitle: Text(
                       '${widget.orderDeatisSub[index].quantity}${widget.orderDeatisSub[index].unit} x ${widget.orderDeatisSub[index].qty}',
-                      style: Theme.of(context)
-                          .textTheme
-                          .bodySmall
-                          ?.copyWith(fontSize: 13.3),
+                      style: Theme.of(
+                        context,
+                      ).textTheme.bodySmall?.copyWith(fontSize: 13.3),
                     ),
                     trailing: Text(
                       '${widget.currency} ${widget.orderDeatisSub[index].price}',
-                      style: Theme.of(context)
-                          .textTheme
-                          .bodySmall
-                          ?.copyWith(fontSize: 13.3),
+                      style: Theme.of(
+                        context,
+                      ).textTheme.bodySmall?.copyWith(fontSize: 13.3),
                     ),
                   ),
                 );
               },
             ),
             Padding(
-                padding: EdgeInsets.only(left: 10.0, top: 10, bottom: 10.0),
-                child: Text('Addons')),
+              padding: EdgeInsets.only(left: 10.0, top: 10, bottom: 10.0),
+              child: Text('Addons'),
+            ),
             Visibility(
               visible: (widget.addons != null && widget.addons.length > 0)
                   ? true
@@ -81,22 +90,23 @@ class _OrderInfoContainerRestState extends State<OrderInfoContainerRest> {
                     child: ListTile(
                       title: Text(
                         '${widget.addons[index].product_name}',
-                        style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                            fontWeight: FontWeight.w500, fontSize: 15.0),
+                        style: Theme.of(context).textTheme.headlineMedium
+                            ?.copyWith(
+                              fontWeight: FontWeight.w500,
+                              fontSize: 15.0,
+                            ),
                       ),
                       subtitle: Text(
                         '${widget.addons[index].addon_name}',
-                        style: Theme.of(context)
-                            .textTheme
-                            .bodySmall
-                            ?.copyWith(fontSize: 13.3),
+                        style: Theme.of(
+                          context,
+                        ).textTheme.bodySmall?.copyWith(fontSize: 13.3),
                       ),
                       trailing: Text(
                         '${widget.currency} ${widget.addons[index].addon_price}',
-                        style: Theme.of(context)
-                            .textTheme
-                            .bodySmall
-                            ?.copyWith(fontSize: 13.3),
+                        style: Theme.of(
+                          context,
+                        ).textTheme.bodySmall?.copyWith(fontSize: 13.3),
                       ),
                     ),
                   );
@@ -108,27 +118,26 @@ class _OrderInfoContainerRestState extends State<OrderInfoContainerRest> {
               color: kMainColor,
               padding: EdgeInsets.symmetric(vertical: 8.0, horizontal: 20.0),
               child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: <Widget>[
-                    Text(
-                      (widget.paymentMethod == "COD")
-                          ? 'Cash on Delivery'
-                          : 'Payment Status',
-                      style: Theme.of(context)
-                          .textTheme
-                          .headlineMedium
-                          ?.copyWith(color: kWhiteColor),
-                    ),
-                    Text(
-                      (widget.paymentMethod == "COD")
-                          ? '${widget.currency} ${widget.remprice}'
-                          : '${widget.paymentstatus}',
-                      style: Theme.of(context)
-                          .textTheme
-                          .bodySmall
-                          ?.copyWith(color: kWhiteColor),
-                    ),
-                  ]),
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: <Widget>[
+                  Text(
+                    (widget.paymentMethod == "COD")
+                        ? 'Cash on Delivery'
+                        : 'Payment Status',
+                    style: Theme.of(
+                      context,
+                    ).textTheme.headlineMedium?.copyWith(color: kWhiteColor),
+                  ),
+                  Text(
+                    (widget.paymentMethod == "COD")
+                        ? '${widget.currency} ${widget.remprice}'
+                        : '${widget.paymentstatus}',
+                    style: Theme.of(
+                      context,
+                    ).textTheme.bodySmall?.copyWith(color: kWhiteColor),
+                  ),
+                ],
+              ),
             ),
           ],
         ),

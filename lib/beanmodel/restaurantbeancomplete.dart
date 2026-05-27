@@ -22,55 +22,55 @@ class RestaurantBeanOrder {
   List<TodayRestaurantOrderDetails> order_details;
 
   RestaurantBeanOrder(
-      this.user_address,
-      this.order_status,
-      this.vendor_name,
-      this.vendor_lat,
-      this.vendor_lng,
-      this.user_lat,
-      this.user_lng,
-      this.dboy_lat,
-      this.dboy_lng,
-      this.cart_id,
-      this.user_name,
-      this.user_phone,
-      this.remaining_price,
-      this.delivery_boy_name,
-      this.delivery_boy_phone,
-      this.delivery_date,
-      this.time_slot,
-      this.order_details,
-      this.user_id
-
-      );
+    this.user_address,
+    this.order_status,
+    this.vendor_name,
+    this.vendor_lat,
+    this.vendor_lng,
+    this.user_lat,
+    this.user_lng,
+    this.dboy_lat,
+    this.dboy_lng,
+    this.cart_id,
+    this.user_name,
+    this.user_phone,
+    this.remaining_price,
+    this.delivery_boy_name,
+    this.delivery_boy_phone,
+    this.delivery_date,
+    this.time_slot,
+    this.order_details,
+    this.user_id,
+  );
 
   factory RestaurantBeanOrder.fromJson(dynamic json) {
     var jsData = json['order_details'] as List;
     List<TodayRestaurantOrderDetails> orderDetails = [];
     if (jsData != null && jsData.length > 2) {
-      orderDetails =
-          jsData.map((e) => TodayRestaurantOrderDetails.fromJson(e)).toList();
+      orderDetails = jsData
+          .map((e) => TodayRestaurantOrderDetails.fromJson(e))
+          .toList();
     }
     return RestaurantBeanOrder(
-        json['user_address'],
-        json['order_status'],
-        json['vendor_name'],
-        json['vendor_lat'],
-        json['vendor_lng'],
-        json['user_lat'],
-        json['user_lng'],
-        json['dboy_lat'],
-        json['dboy_lng'],
-        json['cart_id'],
-        json['user_name'],
-        json['user_phone'],
-        json['remaining_price'],
-        json['delivery_boy_name'],
-        json['delivery_boy_phone'],
-        json['delivery_date'],
-        json['time_slot'],
-        orderDetails,
-        json["user_id"]
+      json['user_address'],
+      json['order_status'],
+      json['vendor_name'],
+      json['vendor_lat'],
+      json['vendor_lng'],
+      json['user_lat'],
+      json['user_lng'],
+      json['dboy_lat'],
+      json['dboy_lng'],
+      json['cart_id'],
+      json['user_name'],
+      json['user_phone'],
+      json['remaining_price'],
+      json['delivery_boy_name'],
+      json['delivery_boy_phone'],
+      json['delivery_date'],
+      json['time_slot'],
+      orderDetails,
+      json["user_id"],
     );
   }
 

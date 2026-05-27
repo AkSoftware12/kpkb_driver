@@ -27,38 +27,39 @@ class TodayRestaurantOrder {
   List<AddonList> addons;
 
   TodayRestaurantOrder(
-      this.payment_method,
-      this.payment_status,
-      this.user_address,
-      this.order_status,
-      this.vendor_name,
-      this.vendor_lat,
-      this.vendor_lng,
-      this.vendor_address,
-      this.user_lat,
-      this.user_lng,
-      this.dboy_lat,
-      this.dboy_lng,
-      this.cart_id,
-      this.user_name,
-      this.user_phone,
-      this.remaining_price,
-      this.total_price,
-      this.delivery_boy_name,
-      this.delivery_boy_phone,
-      this.delivery_date,
-      this.time_slot,
-      this.order_details,
-      this.addons,
-      this.user_id
-      );
+    this.payment_method,
+    this.payment_status,
+    this.user_address,
+    this.order_status,
+    this.vendor_name,
+    this.vendor_lat,
+    this.vendor_lng,
+    this.vendor_address,
+    this.user_lat,
+    this.user_lng,
+    this.dboy_lat,
+    this.dboy_lng,
+    this.cart_id,
+    this.user_name,
+    this.user_phone,
+    this.remaining_price,
+    this.total_price,
+    this.delivery_boy_name,
+    this.delivery_boy_phone,
+    this.delivery_date,
+    this.time_slot,
+    this.order_details,
+    this.addons,
+    this.user_id,
+  );
 
   factory TodayRestaurantOrder.fromJson(dynamic json) {
     var jsData = json['order_details'] as List;
     List<TodayRestaurantOrderDetails> orderDetails = [];
     if (jsData != null) {
-      orderDetails =
-          jsData.map((e) => TodayRestaurantOrderDetails.fromJson(e)).toList();
+      orderDetails = jsData
+          .map((e) => TodayRestaurantOrderDetails.fromJson(e))
+          .toList();
     }
 
     var jaddons = json['addons'] as List;
@@ -68,31 +69,30 @@ class TodayRestaurantOrder {
     }
 
     return TodayRestaurantOrder(
-        json['payment_method'],
-        json['payment_status'],
-        json['user_address'],
-        json['order_status'],
-        json['vendor_name'],
-        json['vendor_lat'],
-        json['vendor_lng'],
-        json['vendor_address'],
-        json['user_lat'],
-        json['user_lng'],
-        json['dboy_lat'],
-        json['dboy_lng'],
-        json['cart_id'],
-        json['user_name'],
-        json['user_phone'],
-        json['remaining_price'],
-        json['total_price'],
-        json['delivery_boy_name'],
-        json['delivery_boy_phone'],
-        json['delivery_date'],
-        json['time_slot'],
-        orderDetails,
-        addonList,
-      json['user_id']
-
+      json['payment_method'],
+      json['payment_status'],
+      json['user_address'],
+      json['order_status'],
+      json['vendor_name'],
+      json['vendor_lat'],
+      json['vendor_lng'],
+      json['vendor_address'],
+      json['user_lat'],
+      json['user_lng'],
+      json['dboy_lat'],
+      json['dboy_lng'],
+      json['cart_id'],
+      json['user_name'],
+      json['user_phone'],
+      json['remaining_price'],
+      json['total_price'],
+      json['delivery_boy_name'],
+      json['delivery_boy_phone'],
+      json['delivery_date'],
+      json['time_slot'],
+      orderDetails,
+      addonList,
+      json['user_id'],
     );
   }
 
@@ -120,31 +120,30 @@ class TodayRestaurantOrderDetails {
   // dynamic total_items;
 
   TodayRestaurantOrderDetails(
-      this.product_name,
-      this.price,
-      this.unit,
-      this.quantity,
-      this.product_image,
-      this.description,
-      this.varient_id,
-      this.store_order_id,
-      this.qty,
-      this.user_id
-      );
+    this.product_name,
+    this.price,
+    this.unit,
+    this.quantity,
+    this.product_image,
+    this.description,
+    this.varient_id,
+    this.store_order_id,
+    this.qty,
+    this.user_id,
+  );
 
   factory TodayRestaurantOrderDetails.fromJson(dynamic json) {
     return TodayRestaurantOrderDetails(
-        json['product_name'],
-        json['price'],
-        json['unit'],
-        json['quantity'],
-        json['product_image'],
-        json['description'],
-        json['varient_id'],
-        json['store_order_id'],
-        json['qty'],
-        json['user_id'],
-
+      json['product_name'],
+      json['price'],
+      json['unit'],
+      json['quantity'],
+      json['product_image'],
+      json['description'],
+      json['varient_id'],
+      json['store_order_id'],
+      json['qty'],
+      json['user_id'],
     );
   }
 
@@ -161,11 +160,19 @@ class AddonList {
   dynamic product_name;
 
   AddonList(
-      this.addon_id, this.addon_price, this.addon_name, this.product_name);
+    this.addon_id,
+    this.addon_price,
+    this.addon_name,
+    this.product_name,
+  );
 
   factory AddonList.fromJson(dynamic json) {
-    return AddonList(json['addon_id'], json['addon_price'], json['addon_name'],
-        json['product_name']);
+    return AddonList(
+      json['addon_id'],
+      json['addon_price'],
+      json['addon_name'],
+      json['product_name'],
+    );
   }
 
   @override

@@ -11,16 +11,12 @@ class BuildListTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return ListTile(
       contentPadding: EdgeInsets.symmetric(vertical: 4.0, horizontal: 20.0),
-      leading: Image.asset(
-        image!,
-        height: 25.3,
-      ),
+      leading: Image.asset(image!, height: 25.3),
       title: Text(
         text!,
-        style: Theme.of(context)
-            .textTheme
-            .headlineMedium
-            ?.copyWith(fontWeight: FontWeight.w500),
+        style: Theme.of(
+          context,
+        ).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w500),
       ),
       onTap: onTap,
     );

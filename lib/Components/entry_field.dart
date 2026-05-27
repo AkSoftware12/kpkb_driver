@@ -2,19 +2,19 @@ import 'package:driver/Themes/colors.dart';
 import 'package:flutter/material.dart';
 
 class EntryField extends StatelessWidget {
-  final TextEditingController  ? controller;
-  final String ?label;
-  final String ?image;
+  final TextEditingController? controller;
+  final String? label;
+  final String? image;
   final String? initialValue;
   final bool? readOnly;
-  final TextInputType ?keyboardType;
+  final TextInputType? keyboardType;
   final int? maxLength;
-  final int ?maxLines;
+  final int? maxLines;
   final String? hint;
   final InputBorder? border;
   final Widget? suffixIcon;
-  final Function() ? onTap;
-  final TextCapitalization ? textCapitalization;
+  final Function()? onTap;
+  final TextCapitalization? textCapitalization;
 
   EntryField({
     this.controller,
@@ -55,11 +55,7 @@ class EntryField extends StatelessWidget {
           border: border,
           counter: Offstage(),
           icon: (image != null)
-              ? ImageIcon(
-                  AssetImage(image!),
-                  color: kMainColor,
-                  size: 20.0,
-                )
+              ? ImageIcon(AssetImage(image!), color: kMainColor, size: 20.0)
               : null,
         ),
       ),

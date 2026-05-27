@@ -24,19 +24,23 @@ class AboutUsPageState extends State<AboutUsPage> {
   void getTnc() async {
     var client = http.Client();
     var url = aboutus;
-    client.get(Uri.parse(url)).then((value) {
-      print('${value.body}');
-      if (value.statusCode == 200 && jsonDecode(value.body)['status'] == "1") {
-        var jsonData = jsonDecode(value.body);
-        var dataList = jsonData['data'] as List;
+    client
+        .get(Uri.parse(url))
+        .then((value) {
+          print('${value.body}');
+          if (value.statusCode == 200 &&
+              jsonDecode(value.body)['status'] == "1") {
+            var jsonData = jsonDecode(value.body);
+            var dataList = jsonData['data'] as List;
 
-        setState(() {
-          htmlString = dataList[0]['termcondition'];
+            setState(() {
+              htmlString = dataList[0]['termcondition'];
+            });
+          }
+        })
+        .catchError((e) {
+          print(e);
         });
-      }
-    }).catchError((e) {
-      print(e);
-    });
   }
 
   @override
@@ -54,7 +58,7 @@ class AboutUsPageState extends State<AboutUsPage> {
               Container(
                 color: kCardBackgroundColor,
                 child: Image(
-                  image: AssetImage("images/logos/logo_delivery.png"),
+                  image: AssetImage("images/logos/playstore.png"),
                   centerSlice: Rect.largest,
                   fit: BoxFit.fill,
                   height: 220,
@@ -67,14 +71,13 @@ class AboutUsPageState extends State<AboutUsPage> {
                   children: <Widget>[
                     Text(
                       '\n${htmlString}',
-                      style: Theme.of(context)
-                          .textTheme
-                          .bodySmall
-                          ?.copyWith(fontSize: 16),
+                      style: Theme.of(
+                        context,
+                      ).textTheme.bodySmall?.copyWith(fontSize: 16),
                     ),
                   ],
                 ),
-              )
+              ),
             ],
           ),
         ),

@@ -1,52 +1,26 @@
 {
   "project_info": {
-    "project_number": "723373261046",
-    "project_id": "jhatfatdriver-56f54",
-    "storage_bucket": "jhatfatdriver-56f54.firebasestorage.app"
+    "project_number": "397432293778",
+    "project_id": "kpkb-dfc71",
+    "storage_bucket": "kpkb-dfc71.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:723373261046:android:20f04ceac2910522a3ecd7",
+        "mobilesdk_app_id": "1:397432293778:android:1e4f36a6d719e1773d194b",
         "android_client_info": {
-          "package_name": "com.jhatfat.driver"
+          "package_name": "com.kpkb.driver"
         }
       },
-      "oauth_client": [
-        {
-          "client_id": "723373261046-aelbb5jcg2di9794lpokv2lq87681v78.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "com.jhatfat.driver",
-            "certificate_hash": "2e2c19d6932c33a814f25e4cdc1ecbd2afccb9b9"
-          }
-        },
-        {
-          "client_id": "723373261046-jf2tq0epc3f0htl34egl9i4tqk2oqsqj.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "com.jhatfat.driver",
-            "certificate_hash": "c24604fc82655b71e28890aafb28cd52054df26e"
-          }
-        },
-        {
-          "client_id": "723373261046-g234gv2lc532pd2fali23okm1aj80n2u.apps.googleusercontent.com",
-          "client_type": 3
-        }
-      ],
+      "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyAOn4ZgA0ZFZ9PC5g4iD1R4ZdGqo8mhrvU"
+          "current_key": "AIzaSyBKqYfO8j93m080n2I7kianw8WIV0i3sh8"
         }
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": [
-            {
-              "client_id": "723373261046-g234gv2lc532pd2fali23okm1aj80n2u.apps.googleusercontent.com",
-              "client_type": 3
-            }
-          ]
+          "other_platform_oauth_client": []
         }
       }
     }

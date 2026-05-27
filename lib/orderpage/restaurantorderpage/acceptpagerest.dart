@@ -1,12 +1,10 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:math';
-import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:driver/orderpage/restaurantorderpage/restonwaypage.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:location/location.dart' as loc;
 import 'package:driver/Components/bottom_bar.dart';
-import 'package:driver/Routes/routes.dart';
 import 'package:driver/Themes/colors.dart';
 import 'package:driver/Themes/style.dart';
 import 'package:driver/baseurl/baseurl.dart';
@@ -22,13 +20,124 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class AcceptedPageRest extends StatelessWidget {
+  final dynamic cartId;
+  final dynamic vendorName;
+  final dynamic vendorAddress;
+  final dynamic userName;
+  final dynamic userAddress;
+  final dynamic userphone;
+  final dynamic vendorlat;
+  final dynamic vendorlng;
+  final dynamic vendorPhone;
+  final dynamic dlat;
+  final dynamic dlng;
+  final dynamic userlat;
+  final dynamic userlng;
+  final dynamic remprice;
+  final dynamic totalPrice;
+  final dynamic paymentstatus;
+  final dynamic paymentMethod;
+  final dynamic userId;
+  final dynamic itemDetails;
+  final dynamic addons;
+
+  const AcceptedPageRest({
+    super.key,
+    this.cartId,
+    this.vendorName,
+    this.vendorAddress,
+    this.userName,
+    this.userAddress,
+    this.userphone,
+    this.vendorlat,
+    this.vendorlng,
+    this.vendorPhone,
+    this.dlat,
+    this.dlng,
+    this.userlat,
+    this.userlng,
+    this.remprice,
+    this.totalPrice,
+    this.paymentstatus,
+    this.paymentMethod,
+    this.userId,
+    this.itemDetails,
+    this.addons,
+  });
+
   @override
   Widget build(BuildContext context) {
-    return AcceptedBodyRest();
+    return AcceptedBodyRest(
+      cartId: cartId,
+      vendorName: vendorName,
+      vendorAddress: vendorAddress,
+      userName: userName,
+      userAddress: userAddress,
+      userphone: userphone,
+      vendorlat: vendorlat,
+      vendorlng: vendorlng,
+      vendorPhone: vendorPhone,
+      dlat: dlat,
+      dlng: dlng,
+      userlat: userlat,
+      userlng: userlng,
+      remprice: remprice,
+      totalPrice: totalPrice,
+      paymentstatus: paymentstatus,
+      paymentMethod: paymentMethod,
+      userId: userId,
+      itemDetails: itemDetails,
+      addons: addons,
+    );
   }
 }
 
 class AcceptedBodyRest extends StatefulWidget {
+  final dynamic cartId;
+  final dynamic vendorName;
+  final dynamic vendorAddress;
+  final dynamic userName;
+  final dynamic userAddress;
+  final dynamic userphone;
+  final dynamic vendorlat;
+  final dynamic vendorlng;
+  final dynamic vendorPhone;
+  final dynamic dlat;
+  final dynamic dlng;
+  final dynamic userlat;
+  final dynamic userlng;
+  final dynamic remprice;
+  final dynamic totalPrice;
+  final dynamic paymentstatus;
+  final dynamic paymentMethod;
+  final dynamic userId;
+  final dynamic itemDetails;
+  final dynamic addons;
+
+  const AcceptedBodyRest({
+    super.key,
+    this.cartId,
+    this.vendorName,
+    this.vendorAddress,
+    this.userName,
+    this.userAddress,
+    this.userphone,
+    this.vendorlat,
+    this.vendorlng,
+    this.vendorPhone,
+    this.dlat,
+    this.dlng,
+    this.userlat,
+    this.userlng,
+    this.remprice,
+    this.totalPrice,
+    this.paymentstatus,
+    this.paymentMethod,
+    this.userId,
+    this.itemDetails,
+    this.addons,
+  });
+
   @override
   _AcceptedRestBodyState createState() => _AcceptedRestBodyState();
 }
@@ -53,22 +162,22 @@ class _AcceptedRestBodyState extends State<AcceptedBodyRest> {
   dynamic paymentstatus;
   dynamic paymentMethod;
   dynamic user_id;
-  List<TodayRestaurantOrderDetails> ? orderDeatisSub;
-  List<AddonList> ? addons;
+  List<TodayRestaurantOrderDetails>? orderDeatisSub;
+  List<AddonList>? addons;
   dynamic distance;
   dynamic currency;
   final loc.Location location = loc.Location();
-  StreamSubscription<loc.LocationData>  ? _locationSubscription;
-  GoogleMapController ? _controller;
+  StreamSubscription<loc.LocationData>? _locationSubscription;
+  GoogleMapController? _controller;
   List<LatLng> polylineCoordinates = [];
   Map<MarkerId, Marker> markers = {};
   Map<PolylineId, Polyline> polylines = {};
   PolylinePoints polylinePoints = PolylinePoints();
   bool _added = false;
 
-  double latitude=0.0;
+  double latitude = 0.0;
 
-  double longitude=0.0;
+  double longitude = 0.0;
 
   @override
   void initState() {
@@ -86,7 +195,8 @@ class _AcceptedRestBodyState extends State<AcceptedBodyRest> {
   double calculateDistance(lat1, lon1, lat2, lon2) {
     var p = 0.017453292519943295;
     var c = cos;
-    var a = 0.5 -
+    var a =
+        0.5 -
         c((lat2 - lat1) * p) / 2 +
         c(lat1 * p) * c(lat2 * p) * (1 - c((lon2 - lon1) * p)) / 2;
     return 12742 * asin(sqrt(a));
@@ -96,51 +206,62 @@ class _AcceptedRestBodyState extends State<AcceptedBodyRest> {
 
   @override
   Widget build(BuildContext context) {
-    final ProgressDialog pr = ProgressDialog(context,
-        type: ProgressDialogType.normal, isDismissible: false, showLogs: true);
+    final ProgressDialog pr = ProgressDialog(
+      context,
+      type: ProgressDialogType.normal,
+      isDismissible: false,
+      showLogs: true,
+    );
     pr.style(
-        message: 'Loading please wait...',
-        borderRadius: 10.0,
-        backgroundColor: Colors.white,
-        progressWidget: CircularProgressIndicator(),
-        elevation: 10.0,
-        insetAnimCurve: Curves.easeInOut,
-        progress: 0.0,
-        maxProgress: 100.0,
-        padding: EdgeInsets.symmetric(horizontal: 20, vertical: 20),
-        progressTextStyle: TextStyle(
-            color: Colors.black, fontSize: 13.0, fontWeight: FontWeight.w400),
-        messageTextStyle: TextStyle(
-            color: Colors.black, fontSize: 19.0, fontWeight: FontWeight.w600));
-    final dynamic dataObject =
-        ModalRoute.of(context)?.settings.arguments;
+      message: 'Loading please wait...',
+      borderRadius: 10.0,
+      backgroundColor: Colors.white,
+      progressWidget: CircularProgressIndicator(),
+      elevation: 10.0,
+      insetAnimCurve: Curves.easeInOut,
+      progress: 0.0,
+      maxProgress: 100.0,
+      padding: EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+      progressTextStyle: TextStyle(
+        color: Colors.black,
+        fontSize: 13.0,
+        fontWeight: FontWeight.w400,
+      ),
+      messageTextStyle: TextStyle(
+        color: Colors.black,
+        fontSize: 19.0,
+        fontWeight: FontWeight.w600,
+      ),
+    );
     setState(() {
-      cart_id = dataObject['cart_id'];
-      vendorName = dataObject['vendorName'];
-      vendorAddress = dataObject['vendorAddress'];
-      userName = dataObject['userName'];
-      userAddress = dataObject['userAddress'];
-      userphone = dataObject['userphone'];
-      vendorlat = dataObject['vendorlat'];
-      vendorlng = dataObject['vendorlng'];
-      vendor_phone = dataObject['vendor_phone'];
-      dlat = dataObject['dlat'];
-      dlng = dataObject['dlng'];
-      userlat = dataObject['userlat'];
-      userlng = dataObject['userlng'];
-      remprice = dataObject['remprice'];
-      total_price = dataObject['total_price'];
-      paymentstatus = dataObject['paymentstatus'];
-      paymentMethod = dataObject['paymentMethod'];
-      user_id = dataObject['user_id'];
-      orderDeatisSub = dataObject['itemDetails'];
-      addons = dataObject['addons'];
+      cart_id = widget.cartId;
+      vendorName = widget.vendorName;
+      vendorAddress = widget.vendorAddress;
+      userName = widget.userName;
+      userAddress = widget.userAddress;
+      userphone = widget.userphone;
+      vendorlat = widget.vendorlat;
+      vendorlng = widget.vendorlng;
+      vendor_phone = widget.vendorPhone;
+      dlat = widget.dlat;
+      dlng = widget.dlng;
+      userlat = widget.userlat;
+      userlng = widget.userlng;
+      remprice = widget.remprice;
+      total_price = widget.totalPrice;
+      paymentstatus = widget.paymentstatus;
+      paymentMethod = widget.paymentMethod;
+      user_id = widget.userId;
+      orderDeatisSub = widget.itemDetails;
+      addons = widget.addons;
       distance = calculateDistance(
-          double.parse(vendorlat), double.parse(vendorlng), double.parse(userlat), double.parse(userlng))
-          .toStringAsFixed(2);
-      latitude=double.parse(vendorlat);
-      longitude=double.parse(vendorlng);
-
+        double.parse(vendorlat),
+        double.parse(vendorlng),
+        double.parse(userlat),
+        double.parse(userlng),
+      ).toStringAsFixed(2);
+      latitude = double.parse(vendorlat);
+      longitude = double.parse(vendorlng);
     });
 
     return Scaffold(
@@ -150,11 +271,12 @@ class _AcceptedRestBodyState extends State<AcceptedBodyRest> {
           padding: const EdgeInsets.only(top: 12.0),
           child: AppBar(
             automaticallyImplyLeading: true,
-            title: Text('Order - #${cart_id}',
-                style: Theme.of(context)
-                    .textTheme
-                    .headlineMedium
-                    ?.copyWith(fontWeight: FontWeight.w500)),
+            title: Text(
+              'Order - #${cart_id}',
+              style: Theme.of(
+                context,
+              ).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w500),
+            ),
             actions: <Widget>[
               Padding(
                 padding: EdgeInsets.symmetric(vertical: 8.0, horizontal: 20.0),
@@ -164,11 +286,13 @@ class _AcceptedRestBodyState extends State<AcceptedBodyRest> {
                     color: kMainColor,
                     size: 13.0,
                   ),
-                  label: Text(isOpen ? 'Close' : 'Order Info',
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                            fontSize: 11.7,
-                            fontWeight: FontWeight.bold,
-                          )),
+                  label: Text(
+                    isOpen ? 'Close' : 'Order Info',
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      fontSize: 11.7,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
                   onPressed: () {
                     setState(() {
                       if (isOpen)
@@ -178,7 +302,7 @@ class _AcceptedRestBodyState extends State<AcceptedBodyRest> {
                     });
                   },
                 ),
-              )
+              ),
             ],
           ),
         ),
@@ -188,24 +312,37 @@ class _AcceptedRestBodyState extends State<AcceptedBodyRest> {
           Column(
             children: <Widget>[
               Expanded(
-                child:
-                GoogleMap(
+                child: GoogleMap(
                   mapType: MapType.normal,
                   markers: Set<Marker>.of(markers.values),
                   polylines: Set<Polyline>.of(polylines.values),
                   initialCameraPosition: CameraPosition(
-                      target: LatLng(double.parse(vendorlat),double.parse(vendorlng)),
-                      zoom: 14),
+                    target: LatLng(
+                      double.parse(vendorlat),
+                      double.parse(vendorlng),
+                    ),
+                    zoom: 14,
+                  ),
                   onMapCreated: (GoogleMapController controller) async {
-                    _addMarker(LatLng(double.parse(vendorlat), double.parse(vendorlng)), "source", BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueRed));
-                    _addMarker(LatLng(double.parse(userlat), double.parse(userlng)), "dest", BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueGreen));
+                    _addMarker(
+                      LatLng(double.parse(vendorlat), double.parse(vendorlng)),
+                      "source",
+                      BitmapDescriptor.defaultMarkerWithHue(
+                        BitmapDescriptor.hueRed,
+                      ),
+                    );
+                    _addMarker(
+                      LatLng(double.parse(userlat), double.parse(userlng)),
+                      "dest",
+                      BitmapDescriptor.defaultMarkerWithHue(
+                        BitmapDescriptor.hueGreen,
+                      ),
+                    );
                     getDirections();
 
                     setState(() {
                       _controller = controller;
                     });
-
-
                   },
                 ),
               ),
@@ -228,30 +365,29 @@ class _AcceptedRestBodyState extends State<AcceptedBodyRest> {
                             title: Text(
                               '${vendorName}',
                               style: orderMapAppBarTextStyle.copyWith(
-                                  letterSpacing: 0.07),
+                                letterSpacing: 0.07,
+                              ),
                             ),
                             subtitle: Row(
                               children: <Widget>[
                                 Text(
                                   '${distance}km ',
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .titleLarge
+                                  style: Theme.of(context).textTheme.titleLarge
                                       ?.copyWith(
-                                          fontSize: 11.7,
-                                          letterSpacing: 0.06,
-                                          color: kMainColor,
-                                          fontWeight: FontWeight.bold),
+                                        fontSize: 11.7,
+                                        letterSpacing: 0.06,
+                                        color: kMainColor,
+                                        fontWeight: FontWeight.bold,
+                                      ),
                                 ),
                                 Text(
                                   '(20 min)',
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .titleLarge
+                                  style: Theme.of(context).textTheme.titleLarge
                                       ?.copyWith(
-                                          fontSize: 11.7,
-                                          letterSpacing: 0.06,
-                                          color: Color(0xffc1c1c1)),
+                                        fontSize: 11.7,
+                                        letterSpacing: 0.06,
+                                        color: Color(0xffc1c1c1),
+                                      ),
                                 ),
                               ],
                             ),
@@ -262,9 +398,12 @@ class _AcceptedRestBodyState extends State<AcceptedBodyRest> {
                           child: TextButton(
                             onPressed: () {
                               _getDirection(
-                                  'https://www.google.com/maps/search/?api=1&query=${vendorlat},${vendorlng}');
+                                'https://www.google.com/maps/search/?api=1&query=${vendorlat},${vendorlng}',
+                              );
                             },
-                            style: TextButton.styleFrom(backgroundColor: kMainColor,),
+                            style: TextButton.styleFrom(
+                              backgroundColor: kMainColor,
+                            ),
                             child: Row(
                               children: <Widget>[
                                 Icon(
@@ -272,19 +411,16 @@ class _AcceptedRestBodyState extends State<AcceptedBodyRest> {
                                   color: kWhiteColor,
                                   size: 14.0,
                                 ),
-                                SizedBox(
-                                  width: 4.0,
-                                ),
+                                SizedBox(width: 4.0),
                                 Text(
                                   'Direction',
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .bodySmall
+                                  style: Theme.of(context).textTheme.bodySmall
                                       ?.copyWith(
-                                          color: kWhiteColor,
-                                          fontWeight: FontWeight.bold,
-                                          fontSize: 11.7,
-                                          letterSpacing: 0.06),
+                                        color: kWhiteColor,
+                                        fontWeight: FontWeight.bold,
+                                        fontSize: 11.7,
+                                        letterSpacing: 0.06,
+                                      ),
                                 ),
                               ],
                             ),
@@ -292,15 +428,16 @@ class _AcceptedRestBodyState extends State<AcceptedBodyRest> {
                         ),
                       ],
                     ),
-                    Divider(
-                      color: kCardBackgroundColor,
-                      thickness: 1.0,
-                    ),
+                    Divider(color: kCardBackgroundColor, thickness: 1.0),
                     Row(
                       children: <Widget>[
                         Padding(
                           padding: EdgeInsets.only(
-                              left: 36.0, bottom: 6.0, top: 6.0, right: 20.0),
+                            left: 36.0,
+                            bottom: 6.0,
+                            top: 6.0,
+                            right: 20.0,
+                          ),
                           child: ImageIcon(
                             AssetImage('images/custom/ic_pickup_pointact.png'),
                             size: 13.3,
@@ -314,18 +451,18 @@ class _AcceptedRestBodyState extends State<AcceptedBodyRest> {
                               Text(
                                 '${vendorName}',
                                 style: orderMapAppBarTextStyle.copyWith(
-                                    fontSize: 10.0, letterSpacing: 0.05),
+                                  fontSize: 10.0,
+                                  letterSpacing: 0.05,
+                                ),
                               ),
-                              SizedBox(
-                                height: 5.0,
-                              ),
+                              SizedBox(height: 5.0),
                               Text(
                                 '${vendorAddress}',
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .bodySmall
+                                style: Theme.of(context).textTheme.bodySmall
                                     ?.copyWith(
-                                        fontSize: 10.0, letterSpacing: 0.05),
+                                      fontSize: 10.0,
+                                      letterSpacing: 0.05,
+                                    ),
                               ),
                             ],
                           ),
@@ -350,14 +487,16 @@ class _AcceptedRestBodyState extends State<AcceptedBodyRest> {
                         ),
                       ],
                     ),
-                    SizedBox(
-                      height: 5.0,
-                    ),
+                    SizedBox(height: 5.0),
                     Row(
                       children: <Widget>[
                         Padding(
                           padding: EdgeInsets.only(
-                              left: 36.0, bottom: 12.0, top: 12.0, right: 20.0),
+                            left: 36.0,
+                            bottom: 12.0,
+                            top: 12.0,
+                            right: 20.0,
+                          ),
                           child: ImageIcon(
                             AssetImage('images/custom/ic_droppointact.png'),
                             size: 13.3,
@@ -371,20 +510,21 @@ class _AcceptedRestBodyState extends State<AcceptedBodyRest> {
                               Text(
                                 '${userName}',
                                 style: orderMapAppBarTextStyle.copyWith(
-                                    fontSize: 10.0, letterSpacing: 0.05),
+                                  fontSize: 10.0,
+                                  letterSpacing: 0.05,
+                                ),
                               ),
-                              SizedBox(
-                                height: 5.0,
-                              ),
+                              SizedBox(height: 5.0),
                               SizedBox(
                                 width: 230,
                                 child: Text(
-                                  '${userAddress}',maxLines: 2,
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .bodySmall
+                                  '${userAddress}',
+                                  maxLines: 2,
+                                  style: Theme.of(context).textTheme.bodySmall
                                       ?.copyWith(
-                                          fontSize: 10.0, letterSpacing: 0.05),
+                                        fontSize: 10.0,
+                                        letterSpacing: 0.05,
+                                      ),
                                 ),
                               ),
                             ],
@@ -403,30 +543,37 @@ class _AcceptedRestBodyState extends State<AcceptedBodyRest> {
                                 ),
                                 onPressed: () {
                                   _getDirection(
-                                      'https://www.google.com/maps/search/?api=1&query=${userlat},${userlng}');                                },
+                                    'https://www.google.com/maps/search/?api=1&query=${userlat},${userlng}',
+                                  );
+                                },
                               ),
                             ],
                           ),
                         ),
-
-
                       ],
                     ),
                     BottomBar(
-                        text: "Marked as Picked",
-                        onTap: () {
-                          pr.show();
-                          print("cart_id is : $cart_id");
-                          hitService(cart_id, pr);
-                        }),
+                      text: "Marked as Picked",
+                      onTap: () {
+                        pr.show();
+                        print("cart_id is : $cart_id");
+                        hitService(cart_id, pr);
+                      },
+                    ),
                   ],
                 ),
-              )
+              ),
             ],
           ),
           isOpen
-              ? OrderInfoContainerRest(orderDeatisSub!, remprice, paymentMethod,
-                  paymentstatus, currency, addons!)
+              ? OrderInfoContainerRest(
+                  orderDeatisSub!,
+                  remprice,
+                  paymentMethod,
+                  paymentstatus,
+                  currency,
+                  addons!,
+                )
               : SizedBox.shrink(),
         ],
       ),
@@ -459,7 +606,6 @@ class _AcceptedRestBodyState extends State<AcceptedBodyRest> {
   //
   //         Fluttertoast.showToast(msg: "Order Picked");
   //
-  //         Navigator.popAndPushNamed(context, PageRoutes.restonway, arguments: {
   //           "cart_id": cart_id,
   //           "vendorName": vendorName,
   //           "vendorAddress": vendorAddress,
@@ -498,87 +644,95 @@ class _AcceptedRestBodyState extends State<AcceptedBodyRest> {
   //   }
   // }
 
-
-  void hitService(cartid,
-      ProgressDialog pr) async {
-
+  void hitService(cartid, ProgressDialog pr) async {
     var url = resturant_delivery_out;
     var client = http.Client();
-    client.post(Uri.parse(url), body: {'cart_id': '${cartid}'}).then((value) {
-      if (value.statusCode == 200) {
-        var jsonData = jsonDecode(value.body);
-        if (jsonData['status'] == "1") {
+    client
+        .post(Uri.parse(url), body: {'cart_id': '${cartid}'})
+        .then((value) {
+          if (value.statusCode == 200) {
+            var jsonData = jsonDecode(value.body);
+            if (jsonData['status'] == "1") {
+              pr.hide();
+              Fluttertoast.showToast(
+                msg: 'Order Picked',
+                toastLength: Toast.LENGTH_SHORT,
+                gravity: ToastGravity.BOTTOM,
+                timeInSecForIosWeb: 1,
+                backgroundColor: Colors.black26,
+                textColor: Colors.white,
+                fontSize: 14.0,
+              );
+              Navigator.pushReplacement(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => OnWayPageRest(
+                    cartId: cart_id,
+                    vendorName: vendorName,
+                    vendorAddress: vendorAddress,
+                    vendorlat: vendorlat,
+                    vendorlng: vendorlng,
+                    vendorPhone: vendor_phone,
+                    dlat: dlat,
+                    dlng: dlng,
+                    userlat: userlat,
+                    userlng: userlng,
+                    userName: userName,
+                    userAddress: userAddress,
+                    userphone: userphone,
+                    itemDetails: orderDeatisSub,
+                    remprice: remprice,
+                    totalPrice: total_price,
+                    paymentstatus: paymentstatus,
+                    paymentMethod: paymentMethod,
+                    userId: user_id,
+                    addons: addons,
+                  ),
+                ),
+              );
+            } else {
+              pr.hide();
+              Fluttertoast.showToast(
+                msg: 'Some error occurred please contact with store.',
+                toastLength: Toast.LENGTH_SHORT,
+                gravity: ToastGravity.BOTTOM,
+                timeInSecForIosWeb: 1,
+                backgroundColor: Colors.black26,
+                textColor: Colors.white,
+                fontSize: 14.0,
+              );
+            }
+          }
+        })
+        .catchError((e) {
           pr.hide();
-          Fluttertoast.showToast(
-              msg: 'Order Picked',
-              toastLength: Toast.LENGTH_SHORT,
-              gravity: ToastGravity.BOTTOM,
-              timeInSecForIosWeb: 1,
-              backgroundColor: Colors.black26,
-              textColor: Colors.white,
-              fontSize: 14.0
-          );
-          Navigator.popAndPushNamed(context, PageRoutes.restonway, arguments: {
-            "cart_id": cart_id,
-            "vendorName": vendorName,
-            "vendorAddress": vendorAddress,
-            "vendorlat": vendorlat,
-            "vendorlng": vendorlng,
-            "vendor_phone": vendor_phone,
-            "dlat": dlat,
-            "dlng": dlng,
-            "userlat": userlat,
-            "userlng": userlng,
-            "userName": userName,
-            "userAddress": userAddress,
-            "userphone": userphone,
-            "itemDetails": orderDeatisSub,
-            "remprice": remprice,
-            "total_price": total_price,
-            "paymentstatus": paymentstatus,
-            "paymentMethod": paymentMethod,
-            "user_id": user_id,
-            "ui_type": "2",
-            "addons": addons
-          });
-        } else {
-          pr.hide();
-          Fluttertoast.showToast(
-              msg: 'Some error occurred please contact with store.',
-              toastLength: Toast.LENGTH_SHORT,
-              gravity: ToastGravity.BOTTOM,
-              timeInSecForIosWeb: 1,
-              backgroundColor: Colors.black26,
-              textColor: Colors.white,
-              fontSize: 14.0
-          );
-        }
-      }
-    }).catchError((e) {
-      pr.hide();
-      print(e);
-    });
+          print(e);
+        });
   }
 
   _launchURL(url) async {
-  try {
-  launch(url);
-} catch (error, stack) {
-  // log error
-}
+    try {
+      launch(url);
+    } catch (error, stack) {
+      // log error
+    }
   }
 
   _getDirection(url) async {
-  try {
-  launch(url);
-} catch (error, stack) {
-  // log error
-}
+    try {
+      launch(url);
+    } catch (error, stack) {
+      // log error
+    }
   }
+
   _addMarker(LatLng position, String id, BitmapDescriptor descriptor) {
     MarkerId markerId = MarkerId(id);
-    Marker marker =
-    Marker(markerId: markerId, icon: descriptor, position: position);
+    Marker marker = Marker(
+      markerId: markerId,
+      icon: descriptor,
+      position: position,
+    );
     markers[markerId] = marker;
   }
 
@@ -612,5 +766,4 @@ class _AcceptedRestBodyState extends State<AcceptedBodyRest> {
     polylines[id] = polyline;
     setState(() {});
   }
-
 }
