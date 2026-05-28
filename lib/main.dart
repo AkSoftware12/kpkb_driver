@@ -20,19 +20,18 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'baseurl/baseurl.dart';
 
-const String notificationChannelId = 'order_channel_v5';
+const String notificationChannelId = '1233';
 
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 
 final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
-    FlutterLocalNotificationsPlugin();
+FlutterLocalNotificationsPlugin();
 
 const AndroidInitializationSettings androidInitSettings =
-    AndroidInitializationSettings('@mipmap/ic_launcher');
+AndroidInitializationSettings('@mipmap/ic_launcher');
 
-const InitializationSettings notificationInitSettings = InitializationSettings(
-  android: androidInitSettings,
-);
+const InitializationSettings notificationInitSettings =
+InitializationSettings(android: androidInitSettings);
 
 class MyHttpOverrides extends HttpOverrides {
   @override
@@ -45,30 +44,46 @@ class MyHttpOverrides extends HttpOverrides {
 
 @pragma('vm:entry-point')
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
-  if (Firebase.apps.isEmpty) {
-    await Firebase.initializeApp(
-      options: const FirebaseOptions(
-        apiKey: 'AIzaSyBKqYfO8j93m080n2I7kianw8WIV0i3sh8',
-        appId: '1:397432293778:android:1e4f36a6d719e1773d194b',
-        messagingSenderId: '397432293778',
-        projectId: 'kpkb-dfc71',
-        storageBucket: 'kpkb-dfc71.firebasestorage.app',
-      ),
-    );
+  try {
+    if (Firebase.apps.isEmpty) {
+      await Firebase.initializeApp(
+        options: const FirebaseOptions(
+          apiKey: 'AIzaSyBKqYfO8j93m080n2I7kianw8WIV0i3sh8',
+          appId: '1:397432293778:android:1e4f36a6d719e1773d194b',
+          messagingSenderId: '397432293778',
+          projectId: 'kpkb-dfc71',
+          storageBucket: 'kpkb-dfc71.firebasestorage.app',
+        ),
+      );
+    }
+
+    debugPrint("🟡 BACKGROUND FCM RECEIVED");
+    debugPrint("🟡 MESSAGE ID => ${message.messageId}");
+    debugPrint("🟡 DATA => ${message.data}");
+    debugPrint("🟡 NOTIFICATION TITLE => ${message.notification?.title}");
+    debugPrint("🟡 NOTIFICATION BODY => ${message.notification?.body}");
+
+    await setupNotificationChannel(requestPermission: false, isBackground: true);
+
+    // Firebase auto-shows system notification when message has notification payload.
+    // Only show local notification for data-only messages to avoid duplicates.
+    if (message.notification == null) {
+      final String title = message.data['title'] ?? 'New Order';
+      final String body = message.data['body'] ?? 'New order received';
+
+      await showOrderNotification(
+        title: title,
+        body: body,
+        source: 'BACKGROUND',
+      );
+    }
+  } catch (e) {
+    debugPrint("❌ BACKGROUND HANDLER ERROR => $e");
   }
-
-  debugPrint("BACKGROUND MESSAGE RECEIVED 👉 ${message.messageId}");
-
-  // IMPORTANT:
-  // Yaha local notification show MAT karo.
-  // Background/terminated me Firebase khud system notification show karta hai
-  // (payload ke 'notification' block se). Agar yaha bhi local notification
-  // show karenge to DUPLICATE aayega. Isliye yaha kuch show nahi karte.
 }
 
 Future<void> main() async {
   HttpOverrides.global = MyHttpOverrides();
-
   WidgetsFlutterBinding.ensureInitialized();
 
   if (Firebase.apps.isEmpty) {
@@ -85,7 +100,7 @@ Future<void> main() async {
 
   FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
 
-  await setupNotificationChannel();
+  await setupNotificationChannel(requestPermission: true);
 
   final SharedPreferences prefs = await SharedPreferences.getInstance();
   final bool? result = prefs.getBool('islogin');
@@ -102,7 +117,13 @@ Future<void> main() async {
   runApp(const MyApp());
 }
 
-Future<void> setupNotificationChannel() async {
+Future<void> setupNotificationChannel({
+  bool requestPermission = true,
+  bool isBackground = false,
+}) async {
+  debugPrint("🔔 SETUP NOTIFICATION CHANNEL START");
+  debugPrint("🔔 REQUEST PERMISSION => $requestPermission");
+
   const AndroidNotificationChannel channel = AndroidNotificationChannel(
     notificationChannelId,
     'Order Notification',
@@ -113,25 +134,73 @@ Future<void> setupNotificationChannel() async {
   );
 
   final AndroidFlutterLocalNotificationsPlugin? androidImplementation =
-      flutterLocalNotificationsPlugin
-          .resolvePlatformSpecificImplementation<
-            AndroidFlutterLocalNotificationsPlugin
-          >();
+  flutterLocalNotificationsPlugin
+      .resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>();
 
-  await androidImplementation?.requestNotificationsPermission();
+  if (requestPermission) {
+    await androidImplementation?.requestNotificationsPermission();
+  }
+
   await androidImplementation?.createNotificationChannel(channel);
 
   await flutterLocalNotificationsPlugin.initialize(
     notificationInitSettings,
-    onDidReceiveNotificationResponse: (NotificationResponse response) {
-      final Map<String, dynamic> data = _decodePayload(response.payload);
+    // Background isolate has no navigator, so skip the tap callback
+    onDidReceiveNotificationResponse: isBackground
+        ? null
+        : (NotificationResponse response) {
+            debugPrint("🔵 LOCAL NOTIFICATION CLICKED");
+            debugPrint("🔵 PAYLOAD => ${response.payload}");
 
-      openNewOrderScreen(
-        data['title']?.toString() ?? 'New Order',
-        data['body']?.toString() ?? 'New order received',
-      );
-    },
+            final Map<String, dynamic> data = _decodePayload(response.payload);
+
+            openNewOrderScreen(
+              data['title']?.toString() ?? 'New Order',
+              data['body']?.toString() ?? 'New order received',
+            );
+          },
   );
+
+  debugPrint("✅ SETUP NOTIFICATION CHANNEL DONE");
+}
+
+Future<void> showOrderNotification({
+  required String title,
+  required String body,
+  required String source,
+}) async {
+  debugPrint("🔔 SHOW LOCAL NOTIFICATION FROM => $source");
+  debugPrint("🔔 TITLE => $title");
+  debugPrint("🔔 BODY => $body");
+
+  try {
+    await flutterLocalNotificationsPlugin.show(
+      DateTime.now().millisecondsSinceEpoch % 2147483647,
+      title,
+      body,
+      const NotificationDetails(
+        android: AndroidNotificationDetails(
+          notificationChannelId,
+          'Order Notification',
+          channelDescription: 'Order notification channel with custom ringtone',
+          importance: Importance.max,
+          priority: Priority.high,
+          playSound: true,
+          sound: RawResourceAndroidNotificationSound('ringtone'),
+          icon: '@mipmap/ic_launcher',
+        ),
+      ),
+      payload: jsonEncode({
+        'title': title,
+        'body': body,
+        'source': source,
+      }),
+    );
+
+    debugPrint("✅ LOCAL NOTIFICATION SUCCESS FROM => $source");
+  } catch (e) {
+    debugPrint("❌ LOCAL NOTIFICATION ERROR FROM $source => $e");
+  }
 }
 
 Map<String, dynamic> _decodePayload(String? payload) {
@@ -141,7 +210,7 @@ Map<String, dynamic> _decodePayload(String? payload) {
     final decoded = jsonDecode(payload);
     if (decoded is Map<String, dynamic>) return decoded;
   } catch (e) {
-    debugPrint("PAYLOAD DECODE ERROR 👉 $e");
+    debugPrint("❌ PAYLOAD DECODE ERROR => $e");
   }
 
   return {};
@@ -151,7 +220,7 @@ void openNewOrderScreen(String title, String body) {
   final navigator = navigatorKey.currentState;
 
   if (navigator == null) {
-    debugPrint("Navigator is null");
+    debugPrint("❌ NAVIGATOR NULL");
     return;
   }
 
@@ -164,7 +233,6 @@ void openNewOrderScreen(String title, String body) {
 
 Future<String?> getDeviceId() async {
   final DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
-
   String? deviceId = '';
 
   if (Platform.isAndroid) {
@@ -175,7 +243,7 @@ Future<String?> getDeviceId() async {
     deviceId = iosInfo.identifierForVendor ?? '';
   }
 
-  debugPrint("FCM DEVICE TOKEN 👉 $deviceId");
+  debugPrint("📱 FCM DEVICE TOKEN => $deviceId");
   return deviceId;
 }
 
@@ -191,8 +259,8 @@ Future<void> updateDeviceId(String deviceId) async {
     }),
   );
 
-  debugPrint("UPDATE DEVICE RESPONSE CODE 👉 ${response.statusCode}");
-  debugPrint("UPDATE DEVICE RESPONSE BODY 👉 ${response.body}");
+  debugPrint("UPDATE DEVICE RESPONSE CODE => ${response.statusCode}");
+  debugPrint("UPDATE DEVICE RESPONSE BODY => ${response.body}");
 }
 
 class MyApp extends StatelessWidget {
@@ -254,7 +322,7 @@ class _HomeState extends State<Home> {
   Future<void> getShared() async {
     final SharedPreferences prefs = await SharedPreferences.getInstance();
     result = prefs.getBool('islogin');
-    debugPrint("IS LOGIN 👉 $result");
+    debugPrint("IS LOGIN => $result");
   }
 
   Future<void> setupNotification() async {
@@ -269,59 +337,79 @@ class _HomeState extends State<Home> {
       sound: true,
     );
 
-    debugPrint("NOTIFICATION PERMISSION 👉 ${settings.authorizationStatus}");
+    debugPrint("🔔 NOTIFICATION PERMISSION => ${settings.authorizationStatus}");
 
-    // FIX: Foreground me bhi system notification hi dikhe (alert: true).
-    // Hum apni local notification show NAHI karenge, isliye duplicate nahi aayega.
-    await FirebaseMessaging.instance
-        .setForegroundNotificationPresentationOptions(
-          alert: true,
-          badge: true,
-          sound: true,
-        );
+    await FirebaseMessaging.instance.setForegroundNotificationPresentationOptions(
+      alert: false,
+      badge: true,
+      sound: false,
+    );
 
-    final RemoteMessage? initialMessage = await FirebaseMessaging.instance
-        .getInitialMessage();
+    final RemoteMessage? initialMessage =
+    await FirebaseMessaging.instance.getInitialMessage();
 
     if (initialMessage != null) {
+      debugPrint("🔴 TERMINATED NOTIFICATION OPENED");
+      debugPrint("🔴 MESSAGE ID => ${initialMessage.messageId}");
+      debugPrint("🔴 DATA => ${initialMessage.data}");
+      debugPrint("🔴 TITLE => ${initialMessage.notification?.title}");
+      debugPrint("🔴 BODY => ${initialMessage.notification?.body}");
+
       Future.delayed(const Duration(seconds: 3), () {
         final String title =
             initialMessage.notification?.title ??
-            initialMessage.data['title'] ??
-            'New Order';
+                initialMessage.data['title'] ??
+                'New Order';
 
         final String body =
             initialMessage.notification?.body ??
-            initialMessage.data['body'] ??
-            'New order received';
+                initialMessage.data['body'] ??
+                'New order received';
 
         openNewOrderScreen(title, body);
       });
+    } else {
+      debugPrint("🔴 TERMINATED INITIAL MESSAGE NULL");
     }
 
-    // FIX: onMessage me ab flutterLocalNotificationsPlugin.show(...) HATA DIYA.
-    // Foreground me Firebase khud system notification dikhayega (alert: true).
-    // Sirf order screen open karte hain — koi duplicate notification nahi.
-    FirebaseMessaging.onMessage.listen((RemoteMessage message) {
+    FirebaseMessaging.onMessage.listen((RemoteMessage message) async {
+      debugPrint("🟢 FOREGROUND FCM RECEIVED");
+      debugPrint("🟢 MESSAGE ID => ${message.messageId}");
+      debugPrint("🟢 DATA => ${message.data}");
+      debugPrint("🟢 NOTIFICATION TITLE => ${message.notification?.title}");
+      debugPrint("🟢 NOTIFICATION BODY => ${message.notification?.body}");
+
       final String title =
           message.notification?.title ?? message.data['title'] ?? 'New Order';
 
       final String body =
           message.notification?.body ??
-          message.data['body'] ??
-          'New order received';
+              message.data['body'] ??
+              'New order received';
+
+      await showOrderNotification(
+        title: title,
+        body: body,
+        source: 'FOREGROUND',
+      );
 
       openNewOrderScreen(title, body);
     });
 
     FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
+      debugPrint("🔵 BACKGROUND NOTIFICATION CLICKED");
+      debugPrint("🔵 MESSAGE ID => ${message.messageId}");
+      debugPrint("🔵 DATA => ${message.data}");
+      debugPrint("🔵 TITLE => ${message.notification?.title}");
+      debugPrint("🔵 BODY => ${message.notification?.body}");
+
       final String title =
           message.notification?.title ?? message.data['title'] ?? 'New Order';
 
       final String body =
           message.notification?.body ??
-          message.data['body'] ??
-          'New order received';
+              message.data['body'] ??
+              'New order received';
 
       openNewOrderScreen(title, body);
     });
@@ -331,7 +419,7 @@ class _HomeState extends State<Home> {
     final bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
 
     if (!serviceEnabled) {
-      debugPrint("LOCATION STATUS 👉 Location services are disabled.");
+      debugPrint("LOCATION STATUS => Location services are disabled.");
       return;
     }
 
@@ -341,17 +429,17 @@ class _HomeState extends State<Home> {
       permission = await Geolocator.requestPermission();
 
       if (permission == LocationPermission.denied) {
-        debugPrint("LOCATION STATUS 👉 Location permission denied.");
+        debugPrint("LOCATION STATUS => Location permission denied.");
         return;
       }
     }
 
     if (permission == LocationPermission.deniedForever) {
-      debugPrint("LOCATION STATUS 👉 Location permission permanently denied.");
+      debugPrint("LOCATION STATUS => Location permission permanently denied.");
       return;
     }
 
-    debugPrint("LOCATION STATUS 👉 Location permission granted.");
+    debugPrint("LOCATION STATUS => Location permission granted.");
   }
 
   @override

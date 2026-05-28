@@ -3,15 +3,15 @@
 // var imageBaseUrl = "https://kpkb.amenjspa.in/";
 
 // local url
-var baseUrl = "http://192.168.1.8/kpkb/api/";
-var imageBaseUrl = "http://192.168.1.8/kpkb/";
+// var baseUrl = "http://192.168.1.8/kpkb/api/";
+// var imageBaseUrl = "http://192.168.1.8/kpkb/";
 
 // var baseUrl = "http://10.210.212.163/kpkb/api/";
 // var imageBaseUrl = "http://10.210.212.163/kpkb/";
 
 // Live url
-// var baseUrl = "https://kpkbdehradun.in/api/";
-// var imageBaseUrl = "https://kpkbdehradun.in/";
+var baseUrl = "https://kpkbdehradun.in/api/";
+var imageBaseUrl = "https://kpkbdehradun.in/";
 
 var driverlogin = baseUrl + "driverlogin";
 var delievery_boy_phone_verify = baseUrl + "delievery_boy_phone_verify";
